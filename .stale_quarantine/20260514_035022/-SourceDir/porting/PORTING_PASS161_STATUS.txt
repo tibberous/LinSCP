@@ -1,0 +1,12 @@
+# PORTING PASS 161 STATUS — Source audit and status consolidation
+
+Pass 161 adds a native `porting-audit` / `port-audit` command with strict zero-source verification.
+
+Current source-porting state:
+- `/porting/source`: 0 files / 0 lines expected.
+- Remaining porting material is notes, provenance, final status, and removed-reference summaries only.
+- Historical pass-by-pass status files were consolidated into `porting-notes/HISTORICAL_PASS_STATUS_LOG.txt` to reduce grep noise for future codebots.
+
+Next work is not source-porting. The next real phase is live backend proof, GUI polish, docs, and release packaging.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

@@ -1,0 +1,938 @@
+LinSCP cleaned WinSCP porting reference - historical cleanup log
+========================================================================
+
+Purpose: keep breadcrumbs from the pruning passes without leaving dozens of separate files that confuse future grep/search results.
+For current instructions, read /porting/PORTING_FINAL_STATUS.txt and /START_HERE_FOR_CODEBOT.txt first.
+
+
+========================================================================
+porting-notes/pass10-removed-files.txt
+========================================================================
+Pass 10 removed files
+=====================
+
+Removed:
+  source/core/Queue.cpp
+  source/core/Queue.h
+
+Reason:
+  LinSCP pass 126 now has a native queue reorder/order implementation plus a large SQLite-backed queue command surface. The upstream Queue.* files are implementation-heavy Windows/VCL terminal-thread code and are likely to mislead a codebot into porting the wrong architecture.
+
+Summary retained at:
+  porting-notes/removed-reference-summaries/core-queue-reference-summary.txt
+
+========================================================================
+porting-notes/pass10-stats.txt
+========================================================================
+Pass 10 stats
+=============
+Generated: 2026-05-04
+Remaining files: 151
+Remaining source files: 115
+Remaining source/core files: 51
+
+========================================================================
+porting-notes/pass11-removed-files.txt
+========================================================================
+Pass 11 removed high-risk password/crypto implementation references.
+
+Removed files:
+- source/core/Cryptography.cpp
+- source/core/Cryptography.h
+- source/core/Security.cpp
+- source/core/Security.h
+
+Reason:
+These files are WinSCP/PuTTY/OpenSSL/VCL-era password/crypto implementation references. LinSCP should not port them. LinSCP's saved-secret policy should remain Linux-native and explicit, with DB password material handled through the existing Argon2-oriented direction rather than legacy WinSCP obfuscation.
+
+Summary note:
+porting-notes/removed-reference-summaries/winscp-crypto-security-summary.txt
+
+========================================================================
+porting-notes/pass11-stats.txt
+========================================================================
+Pass 11 file count: 149
+Legacy word occurrence rough count: 928
+Removed files count: 4
+
+========================================================================
+porting-notes/pass12-removed-files.txt
+========================================================================
+Pass 12 removed files
+Date: 2026-05-04
+
+source/core/Terminal.cpp
+source/core/Terminal.h
+
+Reason: removed upstream WinSCP TTerminal/PuTTY orchestration reference because LinSCP already has Linux-native session, terminal, connection-test, and queue execution paths. Future work should use AppCore/ProtocolFacade/SessionStore/Queue in /linscp, not port WinSCP Terminal.*.
+
+Also removed stale current-tree snapshots from pass 10/11 so grep/search does not keep finding older inventories.
+
+========================================================================
+porting-notes/pass12-stats.txt
+========================================================================
+Pass 12 stats
+Date: 2026-05-04
+file_count=151
+byte_count=2634017
+
+Remaining top-level directories:
+.
+porting-notes
+porting-notes/removed-reference-summaries
+source
+source/core
+source/forms
+source/resource
+source/windows
+
+Remaining source/core files:
+Bookmarks.cpp
+Bookmarks.h
+Common.cpp
+Common.h
+Configuration.cpp
+Configuration.h
+CopyParam.cpp
+CopyParam.h
+Exceptions.cpp
+Exceptions.h
+FileBuffer.cpp
+FileBuffer.h
+FileInfo.cpp
+FileInfo.h
+FileMasks.cpp
+FileMasks.h
+FileOperationProgress.cpp
+FileOperationProgress.h
+FileSystems.cpp
+FileSystems.h
+Global.cpp
+Global.h
+HierarchicalStorage.cpp
+HierarchicalStorage.h
+Http.cpp
+Http.h
+Interface.h
+NamedObjs.cpp
+NamedObjs.h
+NeonIntf.cpp
+NeonIntf.h
+Option.cpp
+Option.h
+RemoteFiles.cpp
+RemoteFiles.h
+S3FileSystem.cpp
+S3FileSystem.h
+Script.cpp
+Script.h
+SessionData.cpp
+SessionData.h
+SessionInfo.cpp
+SessionInfo.h
+WebDAVFileSystem.cpp
+WebDAVFileSystem.h
+
+========================================================================
+porting-notes/pass13-removed-files.txt
+========================================================================
+Pass 13 removed upstream configuration/storage bootstrap references that are more likely to confuse a LinSCP codebot than help it.
+
+Removed files:
+- source/core/Configuration.cpp
+- source/core/Configuration.h
+- source/core/HierarchicalStorage.cpp
+- source/core/HierarchicalStorage.h
+
+Reason:
+LinSCP already has its own Linux-native configuration/settings/session/profile storage architecture using config.ini plus SQLite-backed project storage. The upstream WinSCP Configuration/HierarchicalStorage layer is tightly tied to Windows registry/INI compatibility, VCL/UnicodeString helpers, WinSCP-specific upgrade paths, and legacy PuTTY/FileZilla import logic. Keeping it in the porting tree makes grep/search results look like LinSCP should port registry/FileZilla/PuTTY configuration behavior, which is not the project direction.
+
+What to use instead:
+- LinSCP repo: native settings, site/session, profile export/import, queue export/import, and doctor/diff/snapshot code.
+- Remaining /porting references: SessionData.* for saved-site option names/semantics, Preferences.* and Login/SiteAdvanced forms for UI wording/field coverage, Script.* for CLI/script compatibility behavior.
+
+========================================================================
+porting-notes/pass13-stats.txt
+========================================================================
+Pass 13 stats
+=============
+Remaining files in /porting: 150
+Remaining source files with PuTTY/FileZilla text: 6
+Removed configuration/storage bootstrap files that should not be ported directly.
+
+========================================================================
+porting-notes/pass14-removed-files.txt
+========================================================================
+Pass 14 removed files
+=====================
+
+Removed:
+- source/core/Bookmarks.cpp
+- source/core/Bookmarks.h
+
+Reason:
+LinSCP already has native bookmark/location-profile behavior in the real repo, including CLI commands (`bookmark-save`, `bookmark-list`, `bookmark-open`, `bookmark-delete`), profile export/import preservation, and SQLite-backed storage. Keeping the upstream WinSCP bookmark object/list implementation in `/porting` is more likely to make a future codebot port old C++ object/container behavior than improve LinSCP.
+
+Do not port directly:
+- WinSCP `TBookmark`, `TBookmarkList`, or `TBookmarks` ownership/container model.
+- VCL/WinSCP bookmark movement/list implementation.
+- WinSCP storage assumptions for bookmarks.
+
+Where to look instead:
+- `/linscp/src/app/AppCore.cpp` for CLI/profile/export/import bookmark commands.
+- `/linscp/src/core/Bookmarks.cpp` and `/linscp/src/core/Bookmarks.h` for the LinSCP-native bookmark model.
+- `/linscp/src/core/SessionStore.cpp` and `/linscp/include/linscp/SessionStore.h` for persisted bookmark records.
+
+Remaining useful reference:
+The selected forms and resource text can still be used as wording/UX inspiration for location profiles, but the upstream core bookmark implementation is retired from the reference tree.
+
+========================================================================
+porting-notes/pass14-stats.txt
+========================================================================
+Pass 14 stats
+=============
+Generated: 2026-05-04T06:30:13Z
+Porting file count: 152
+Porting byte size: 2426739
+Removed this pass: source/core/Bookmarks.cpp, source/core/Bookmarks.h
+
+========================================================================
+porting-notes/pass15-removed-files.txt
+========================================================================
+Pass 15 removed files
+=====================
+
+Removed from /porting:
+- source/forms/LocationProfiles.cpp
+- source/forms/LocationProfiles.h
+
+Reason:
+These files are the upstream Windows/VCL Location Profiles / bookmark dialog. LinSCP already has native bookmark CLI/storage/profile support. The remaining useful behavior has been summarized in removed-reference-summaries/location-profiles-vcl-bookmark-dialog-summary.txt.
+
+Do not port directly:
+- VCL TForm/TTreeView UI
+- WinSCP TTerminal dependency
+- WinConfiguration/shared-profile storage assumptions
+- Windows help/resource IDs
+- VCL drag/drop event handlers
+
+Possible future native LinSCP tasks:
+- GUI bookmark manager using existing SQLite bookmark store
+- bookmark groups/folders
+- bookmark drag/drop reorder
+- shortcut labels
+
+========================================================================
+porting-notes/pass15-stats.txt
+========================================================================
+Pass 15 stats
+=============
+
+Porting files: 151
+Porting bytes: 2380399
+Removed this pass: 2
+
+========================================================================
+porting-notes/pass16-removed-files.txt
+========================================================================
+Pass 16 removed upstream utility/scaffolding files that are not useful as LinSCP porting targets.
+
+Removed files:
+- source/core/Common.cpp
+- source/core/Common.h
+- source/core/Exceptions.cpp
+- source/core/Exceptions.h
+- source/core/Global.cpp
+- source/core/Global.h
+- source/core/NamedObjs.cpp
+- source/core/NamedObjs.h
+- source/core/Option.cpp
+- source/core/Option.h
+- source/core/Http.cpp
+- source/core/Http.h
+- source/core/NeonIntf.cpp
+- source/core/NeonIntf.h
+
+Reason:
+These are WinSCP support/glue abstractions, not portable feature behavior. LinSCP already has native Linux/C++ equivalents in /linscp/src/core and /linscp/include/linscp, with unit tests. Keeping the upstream versions in /porting makes grep/AST search noisy and can trick a codebot into re-porting helper scaffolding instead of real behavior.
+
+Preserved references:
+High-value behavior references remain, including Script.*, SessionData.*, SessionInfo.*, CopyParam.*, FileMasks.*, FileOperationProgress.*, FileSystems.*, RemoteFiles.*, S3/WebDAV behavior, sync forms, copy/properties/preferences/login forms, and English help/resource text.
+
+========================================================================
+porting-notes/pass16-stats.txt
+========================================================================
+# Pass 16 stats
+Date: 2026-05-04
+Files remaining: 142
+Removed upstream utility/scaffolding files: Common, Exceptions, Global, NamedObjs, Option, Http, NeonIntf.
+
+========================================================================
+porting-notes/pass17-removed-stale-notes.txt
+========================================================================
+Pass 17 stale-note cleanup
+==========================
+
+Goal
+----
+Complete the cleaned porting reference by removing notes that had become inaccurate after later delete-as-you-go passes.
+
+Removed stale breadcrumb files
+------------------------------
+- porting-notes/pass4-mixed-file-ignore-index.txt
+  Reason: it listed files such as Common.*, Configuration.*, Cryptography.*, HierarchicalStorage.*, Queue.*, Terminal.*, and other references that were removed in later passes. Keeping it would make grep/search lie to the next codebot.
+
+- porting-notes/pass5-remaining-legacy-reference-index.txt
+  Reason: it was a historical snapshot. Later passes removed most of those targets and replaced them with focused removed-reference summaries.
+
+- porting-notes/pass6-remaining-reference-map.txt
+  Reason: it was superseded by the final completion report and current inventory.
+
+- porting-notes/current-tree-pass15.txt
+- porting-notes/current-tree-pass16.txt
+  Reason: stale current-tree snapshots. The final current file list now lives in PORTING_FINAL_STATUS.txt and PORTING_INVENTORY.md.
+
+Deleted source references
+-------------------------
+- source/core/FileInfo.cpp
+- source/core/FileInfo.h
+
+Reason: this was Windows executable version-info metadata handling built around <Windows.hpp> and translation tables. LinSCP already has its own PE icon/.lnk tests and Linux-native file handling; this upstream file-info helper is not a useful behavior reference and was creating Windows/translation grep noise.
+
+Breadcrumb
+----------
+If LinSCP later needs metadata extraction for Windows executables, implement that under LinSCP's native PE/icon metadata path, not by porting WinSCP FileInfo.*.
+
+========================================================================
+porting-notes/pass17-stats.txt
+========================================================================
+Final /porting files: 140
+Final /porting bytes: 2097450
+
+========================================================================
+porting-notes/pass2-removed-files.txt
+========================================================================
+source/forms/Animations96.cpp
+source/forms/Animations96.dfm
+source/forms/Animations96.h
+source/forms/Animations120.cpp
+source/forms/Animations120.dfm
+source/forms/Animations120.h
+source/forms/Animations144.cpp
+source/forms/Animations144.dfm
+source/forms/Animations144.h
+source/forms/Animations192.cpp
+source/forms/Animations192.dfm
+source/forms/Animations192.h
+source/forms/Glyphs.cpp
+source/forms/Glyphs.dfm
+source/forms/Glyphs.h
+source/forms/Glyphs120.cpp
+source/forms/Glyphs120.dfm
+source/forms/Glyphs120.h
+source/forms/Glyphs144.cpp
+source/forms/Glyphs144.dfm
+source/forms/Glyphs144.h
+source/forms/Glyphs192.cpp
+source/forms/Glyphs192.dfm
+source/forms/Glyphs192.h
+source/components/ThemePageControl.cpp
+source/components/ThemePageControl.h
+source/components/UnixDirView.cpp
+source/components/UnixDirView.h
+source/components/UnixDriveView.cpp
+source/components/UnixDriveView.h
+source/resource/Application.ico
+source/resource/Site.ico
+source/resource/SiteFolder.ico
+source/resource/Workspace.ico
+source/resource/LicenseExpat.txt
+source/resource/UpdatesRootCA.pem
+source/resource/Propagation.rc
+source/windows/WinSCP.exe.manifest
+source/windows/Windows.rc
+source/windows/WinApi.h
+source/windows/Setup.cpp
+source/windows/Setup.h
+source/windows/VCLCommon.cpp
+source/windows/VCLCommon.h
+source/windows/WinMain.cpp
+source/windows/WinHelp.cpp
+source/windows/WinInterface.cpp
+source/windows/WinInterface.h
+source/windows/CustomWinConfiguration.cpp
+source/windows/CustomWinConfiguration.h
+source/windows/GUIConfiguration.cpp
+source/windows/GUIConfiguration.h
+source/windows/WinConfiguration.cpp
+source/windows/WinConfiguration.h
+source/windows/UserInterface.cpp
+
+========================================================================
+porting-notes/pass3-removed-files.txt
+========================================================================
+Pass 3 removed files
+====================
+
+Date: 2026-05-04
+
+Goal: reduce remaining search noise and remove Windows/PuTTY/FileZilla-adjacent scaffolding while keeping behavior references.
+
+Removed entries: 24 path entries, 24 files, 631.9 KB.
+
+- porting-notes/preclean-inventory.txt
+  Files: 1; size: 9.2 KB
+  Decision: stale raw inventory note; replaced by compact pass3 current inventory
+  Breadcrumb: Avoids making future codebots search old PuTTY/FileZilla references that are no longer in the useful tree.
+
+- porting-notes/current-clean-tree-snapshot.txt
+  Files: 1; size: 5.8 KB
+  Decision: stale raw inventory note; replaced by compact pass3 current inventory
+  Breadcrumb: Avoids making future codebots search old PuTTY/FileZilla references that are no longer in the useful tree.
+
+- porting-notes/remaining-files.txt
+  Files: 1; size: 7.1 KB
+  Decision: stale raw inventory note; replaced by compact pass3 current inventory
+  Breadcrumb: Avoids making future codebots search old PuTTY/FileZilla references that are no longer in the useful tree.
+
+- porting-notes/remaining-putty-filezilla-reference-files.txt
+  Files: 1; size: 1.6 KB
+  Decision: stale raw inventory note; replaced by compact pass3 current inventory
+  Breadcrumb: Avoids making future codebots search old PuTTY/FileZilla references that are no longer in the useful tree.
+
+- source/forms/About.cpp
+  Files: 1; size: 14.2 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/forms/About.h
+  Files: 1; size: 2.5 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/forms/About.dfm
+  Files: 1; size: 4.7 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/forms/License.cpp
+  Files: 1; size: 1.4 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/forms/License.h
+  Files: 1; size: 0.7 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/forms/License.dfm
+  Files: 1; size: 0.9 KB
+  Decision: upstream branding/license dialog, not LinSCP behavior
+  Breadcrumb: Root license.txt remains for provenance; LinSCP should have its own About/License UI.
+
+- source/core/CoreMain.cpp
+  Files: 1; size: 7.7 KB
+  Decision: WinSCP startup/bootstrap reference tied to removed PuTTY/FileZilla initialization
+  Breadcrumb: Do not port. LinSCP has its own start.py/app bootstrap and Linux-native backend wiring.
+
+- source/core/CoreMain.h
+  Files: 1; size: 1.1 KB
+  Decision: WinSCP startup/bootstrap reference tied to removed PuTTY/FileZilla initialization
+  Breadcrumb: Do not port. LinSCP has its own start.py/app bootstrap and Linux-native backend wiring.
+
+- source/core/Usage.cpp
+  Files: 1; size: 10.4 KB
+  Decision: upstream usage/telemetry accounting, not needed for LinSCP porting
+  Breadcrumb: If LinSCP needs analytics later, implement project-native telemetry/logging, not WinSCP counters.
+
+- source/core/Usage.h
+  Files: 1; size: 2.9 KB
+  Decision: upstream usage/telemetry accounting, not needed for LinSCP porting
+  Breadcrumb: If LinSCP needs analytics later, implement project-native telemetry/logging, not WinSCP counters.
+
+- source/windows/GUITools.cpp
+  Files: 1; size: 83.2 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/GUITools.h
+  Files: 1; size: 9.5 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/Tools.cpp
+  Files: 1; size: 55.6 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/Tools.h
+  Files: 1; size: 5.5 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/TerminalManager.cpp
+  Files: 1; size: 73.2 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/TerminalManager.h
+  Files: 1; size: 12.5 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/windows/ConsoleRunner.cpp
+  Files: 1; size: 94.9 KB
+  Decision: Windows-only GUI/shell/PuTTY utility mechanics; summarize instead of porting
+  Breadcrumb: Linux-native LinSCP should use its existing Qt/CLI process/file helpers. Retained source/windows/QueueController.* and SynchronizeController.* for high-value queue/sync workflow behavior.
+
+- source/forms/NonVisual.cpp
+  Files: 1; size: 90.0 KB
+  Decision: VCL global action/menu resource with lots of Windows/PuTTY noise
+  Breadcrumb: Keep actual behavior dialogs instead: Login, Preferences, Queue/Sync/Copy/Progress/Properties forms.
+
+- source/forms/NonVisual.h
+  Files: 1; size: 29.0 KB
+  Decision: VCL global action/menu resource with lots of Windows/PuTTY noise
+  Breadcrumb: Keep actual behavior dialogs instead: Login, Preferences, Queue/Sync/Copy/Progress/Properties forms.
+
+- source/forms/NonVisual.dfm
+  Files: 1; size: 108.2 KB
+  Decision: VCL global action/menu resource with lots of Windows/PuTTY noise
+  Breadcrumb: Keep actual behavior dialogs instead: Login, Preferences, Queue/Sync/Copy/Progress/Properties forms.
+
+========================================================================
+porting-notes/pass4-removed-files.txt
+========================================================================
+Pass 4 removed files
+====================
+
+Date: 2026-05-04
+
+Goal: remove Windows console IPC and generic VCL dialog scaffolding that could mislead a codebot, while keeping actual behavior references.
+
+Removed entries: 12 path entries, 13 files, 349.2 KB.
+
+- source/console
+  Files: 2; size: 31.4 KB
+  Decision: Windows console helper process / shared-memory IPC wrapper; not script semantics.
+  Breadcrumb: Do not port. LinSCP has its own Linux-native CLI; use source/core/Script.* for script command behavior.
+  Sample files:
+    - source/console/Console.h
+    - source/console/Main.cpp
+
+- source/forms/Console.cpp
+  Files: 1; size: 11.7 KB
+  Decision: WinSCP VCL console window implementation; UI wrapper not behavior reference.
+  Breadcrumb: Script/console behavior remains in source/core/Script.*. LinSCP should keep Qt/CLI-native console/log UI.
+
+- source/forms/Console.h
+  Files: 1; size: 3.1 KB
+  Decision: WinSCP VCL console window header; UI wrapper not behavior reference.
+  Breadcrumb: Script/console behavior remains in source/core/Script.*. LinSCP should keep Qt/CLI-native console/log UI.
+
+- source/forms/Console.dfm
+  Files: 1; size: 153.8 KB
+  Decision: WinSCP VCL console form resource; layout is Windows/VCL-specific.
+  Breadcrumb: Do not port VCL form resources. Recreate any needed console/log view in LinSCP Qt.
+
+- source/forms/Custom.cpp
+  Files: 1; size: 62.8 KB
+  Decision: Generic VCL base form/helper scaffolding; not product behavior.
+  Breadcrumb: Do not port. LinSCP already has its own GUI framework/layout classes.
+
+- source/forms/Custom.h
+  Files: 1; size: 2.7 KB
+  Decision: Generic VCL base form/helper scaffolding; not product behavior.
+  Breadcrumb: Do not port. LinSCP already has its own GUI framework/layout classes.
+
+- source/forms/Custom.dfm
+  Files: 1; size: 1.1 KB
+  Decision: Generic VCL base form resource; not product behavior.
+  Breadcrumb: Do not port. LinSCP already has its own GUI framework/layout classes.
+
+- source/forms/MessageDlg.cpp
+  Files: 1; size: 41.1 KB
+  Decision: Generic VCL message dialog implementation; not WinSCP-specific transfer behavior.
+  Breadcrumb: Do not port. Use LinSCP native warning/error/dialog surfaces.
+
+- source/forms/MessageDlg.h
+  Files: 1; size: 3.1 KB
+  Decision: Generic VCL message dialog header; not WinSCP-specific transfer behavior.
+  Breadcrumb: Do not port. Use LinSCP native warning/error/dialog surfaces.
+
+- source/forms/MessageDlg.dfm
+  Files: 1; size: 0.5 KB
+  Decision: Generic VCL message dialog layout; not behavior reference.
+  Breadcrumb: Do not port VCL modal chrome.
+
+- source/forms/InputDlg.cpp
+  Files: 1; size: 3.8 KB
+  Decision: Generic VCL input dialog helper; behavior is trivial and not worth preserving as source.
+  Breadcrumb: If LinSCP needs an input prompt, implement it natively in Qt/CLI.
+
+- source/resource/License.txt
+  Files: 1; size: 34.0 KB
+  Decision: Duplicate upstream license text under resource; root license.txt remains for provenance.
+  Breadcrumb: Keep only root license.txt; do not port upstream license dialog/resource UI.
+
+========================================================================
+porting-notes/pass5-legacy-line-scrub.txt
+========================================================================
+Pass 5 legacy PuTTY/FileZilla line scrub
+Date: 2026-05-03
+
+The actual PuTTY and FileZilla source trees were already removed in earlier passes. This pass also removed standalone legacy UI/resource lines containing PuTTY/FileZilla wording from selected form/resource text files so search results do not trick the next model into porting removed backends.
+
+Important: mixed core behavior files may still mention PuTTY/FileZilla inside comments, import code, or compatibility constants. Do not port those sections. See porting-notes/pass5-remaining-legacy-reference-index.txt.
+
+========================================================================
+porting-notes/pass5-removed-files.txt
+========================================================================
+Pass 5 removals - low-risk confusion cleanup
+Date: 2026-05-03
+
+Deleted from the cleaned WinSCP porting reference:
+
+1. source/windows/ProgParams.cpp
+2. source/windows/ProgParams.h
+   Reason: Windows/VCL command-line wrapper around TOptions/CmdLine. LinSCP already has its own CLI parser and command surface. Keep source/core/Option.* and source/core/Script.* for script/option semantics instead.
+
+3. source/windows/EditorManager.cpp
+4. source/windows/EditorManager.h
+   Reason: Windows editor-launch/session-manager glue. LinSCP should use Linux-native editor/open behavior later (xdg-open, configured editor command, or in-app Qt editor). The upstream file is mostly VCL/Windows integration, not transfer/session behavior.
+
+No queue/session/sync/script behavior files were deleted in this pass.
+
+========================================================================
+porting-notes/pass5-scrubbed-legacy-lines.txt
+========================================================================
+Lines removed because they contained legacy PuTTY/FileZilla text.
+This reference tree is intentionally not buildable; it is a behavior/reference subset.
+
+## source/resource/HelpWin.h
+56: #define HELP_KEY_TYPE_UNSUPPORTED    "ui_puttygen#other_formats"
+69: #define HELP_PUTTY_SETTINGS          "ui_login_environment#putty"
+
+## source/resource/TextsCore1.rc
+141:   KEY_TYPE_UNSUPPORTED2, "**Private key file '%s' contains key in %s format. WinSCP supports only PuTTY format.**"
+227:   FILEZILLA_SITE_MANAGER_NOT_FOUND, "FileZilla site manager file not found (%s)."
+228:   FILEZILLA_NO_SITES, "No sites found in FileZilla site manager file (%s)."
+229:   FILEZILLA_SITE_NOT_EXIST, "FileZilla site \"%s\" was not found."
+317:   KEY_TYPE_CONVERT4, "**Do you want to convert %s private key to PuTTY format?**\n\n%s"
+526:   PUTTY_BASED_ON, "SSH and SCP code based on PuTTY %s"
+528:   PUTTY_URL, "https://www.chiark.greenend.org.uk/~sgtatham/putty/"
+529:   FILEZILLA_BASED_ON2, "FTP code based on FileZilla"
+531:   FILEZILLA_URL, "https://filezilla-project.org/"
+540:   PUTTY_LICENSE_URL, "https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html"
+
+## source/resource/TextsCore2.rc
+40:     "  -filezilla         Load <site> from FileZilla site manager\n"
+
+## source/resource/TextsWin.h
+709: // 2xxx is reserved for TextsFileZilla.h
+
+## source/resource/TextsWin1.rc
+153:         IMPORT_SESSIONS2, "**You have stored sessions/sites in %s.\n\nDo you want to import them into WinSCP?**\n\n(You can import them anytime later from Login dialog)|PuTTY SSH client|FileZilla FTP client|%s and %s"
+308:         PUTTY_SETTINGS_INSTRUCTIONS, "**Edit terminal settings in PuTTY.**\n\nPuTTY will be started. Edit terminal settings of a temporary site %s. WinSCP will remember these settings after you close PuTTY."
+444:         PREFERENCES_SELECT_PUTTY2, "Find PuTTY/Terminal client executable."
+445:         PREFERENCES_PUTTY_FILTER2, "PuTTY/Terminal client executable|%s|Executable files (*.exe)|*.exe|All files (*.*)|*.*"
+575:         CONVERTKEY_SAVE_FILTER, "PuTTY Private Key Files (*.ppk)|*.ppk|All files (*.*)|*.*"
+622:         LOGIN_PUBLIC_KEY_FILTER, "PuTTY Private Key Files (*.ppk)|*.ppk|All Private Key Files (*.ppk;*.pem;*.key;id_*)|*.ppk;*.pem;*.key;id_*|All Files (*.*)|*.*"
+
+## source/forms/Login.dfm
+657:     object RunPuttygenAction: TAction
+659:       Caption = 'Run PuTTY&gen'
+660:       OnExecute = RunPuttygenActionExecute
+697:     object PuttyAction: TAction
+699:       Caption = 'Open in &PuTTY'
+704:       OnExecute = PuttyActionExecute
+776:     object Puttygen1: TMenuItem
+777:       Action = RunPuttygenAction
+1251:     object OpeninPuTTY2: TMenuItem
+1252:       Action = PuttyAction
+1332:     object OpeninPuTTY4: TMenuItem
+1333:       Action = PuttyAction
+1395:     object OpeninPuTTY3: TMenuItem
+1396:       Action = PuttyAction
+1602:         Name = 'Open current session in PuTTY'
+2025:     object OpeninPuTTY1: TMenuItem
+2026:       Action = PuttyAction
+2550:         Name = 'Open current session in PuTTY'
+4031:         Name = 'Open current session in PuTTY'
+4581:         Name = 'Open current session in PuTTY'
+
+## source/forms/Login.h
+64:   TMenuItem *Puttygen1;
+66:   TAction *RunPuttygenAction;
+156:   TAction *PuttyAction;
+159:   TMenuItem *OpeninPuTTY1;
+168:   TMenuItem *OpeninPuTTY2;
+169:   TMenuItem *OpeninPuTTY3;
+219:   TMenuItem *OpeninPuTTY4;
+277:   void __fastcall RunPuttygenActionExecute(TObject *Sender);
+295:   void __fastcall PuttyActionExecute(TObject *Sender);
+
+## source/forms/Preferences.dfm
+2827:           object SshHostCAsFromPuTTYCheck: TCheckBox
+2832:             Caption = '&Load authorities from PuTTY'
+2834:             OnClick = SshHostCAsFromPuTTYCheckClick
+2842:             Caption = '&Edit in PuTTY...'
+2869:           object PuttyPathLabel: TLabel
+2874:             Caption = 'PuTTY/Terminal &client path:'
+2875:             FocusControl = PuttyPathEdit
+2877:           object PuttyRegistryStorageKeyLabel: TLabel
+2882:             Caption = 'PuTTY registry &key:'
+2883:             FocusControl = PuttyRegistryStorageKeyEdit
+2885:           object PuttyPathEdit: THistoryComboBox
+2892:             OnChange = PuttyPathEditChange
+2893:             OnExit = PuttyPathEditExit
+2895:           object PuttyPasswordCheck2: TCheckBox
+2901:             Caption = '&Remember session password and pass it to PuTTY (SSH)'
+2904:           object AutoOpenInPuttyCheck: TCheckBox
+2910:             Caption = 'Automatically &open new sessions in PuTTY'
+2913:           object PuttyPathBrowseButton: TButton
+2921:             OnClick = PuttyPathBrowseButtonClick
+2923:           object TelnetForFtpInPuttyCheck: TCheckBox
+2929:             Caption = 'Open &Telnet sessions in PuTTY for FTP sessions'
+2932:           object PuttyPathHintText: TStaticText
+2944:           object PuttyRegistryStorageKeyEdit: THistoryComboBox
+
+## source/forms/Preferences.h
+183:   TLabel *PuttyPathLabel;
+184:   THistoryComboBox *PuttyPathEdit;
+185:   TCheckBox *PuttyPasswordCheck2;
+186:   TCheckBox *AutoOpenInPuttyCheck;
+187:   TButton *PuttyPathBrowseButton;
+188:   TCheckBox *TelnetForFtpInPuttyCheck;
+245:   TStaticText *PuttyPathHintText;
+246:   TLabel *PuttyRegistryStorageKeyLabel;
+247:   THistoryComboBox *PuttyRegistryStorageKeyEdit;
+354:   TCheckBox *SshHostCAsFromPuTTYCheck;
+407:   void __fastcall PuttyPathBrowseButtonClick(TObject *Sender);
+428:   void __fastcall PuttyPathEditChange(TObject *Sender);
+453:   void __fastcall PuttyPathEditExit(TObject *Sender);
+475:   void __fastcall SshHostCAsFromPuTTYCheckClick(TObject *Sender);
+524:   void __fastcall SelectPuttyRegistryStorageKey(const UnicodeString & Key);
+
+## source/forms/SiteAdvanced.dfm
+221:         object PuttyGroup: TGroupBox
+227:           Caption = 'PuTTY'
+232:           object PuttySettingsLabel: TLabel
+237:             Caption = '&PuTTY terminal settings:'
+240:           object PuttySettingsButton: TButton
+246:             Caption = '&Edit in PuTTY...'
+248:             OnClick = PuttySettingsButtonClick
+250:           object PuttySettingsEdit: TEdit
+258:             Text = 'PuttySettingsEdit'
+1924:               'PuTTY Private Key Files (*.ppk)|*.ppk|All Private Key Files (*.p' +
+2387:               'PuTTY Private Key Files (*.ppk)|*.ppk|All Private Key Files (*.p' +
+3999:       Caption = '&Generate New Key Pair with PuTTYgen...'
+
+## source/forms/SiteAdvanced.h
+270:   TGroupBox *PuttyGroup;
+271:   TButton *PuttySettingsButton;
+272:   TLabel *PuttySettingsLabel;
+273:   TEdit *PuttySettingsEdit;
+331:   void __fastcall PuttySettingsButtonClick(TObject *Sender);
+361:   std::unique_ptr<TStrings> FPuttyRegSettings;
+362:   std::unique_ptr<TTimer> FPuttySettingsTimer;
+383:   void __fastcall PuttySettingsTimer(TObject * Sender);
+384:   UnicodeString __fastcall GetPuttySiteName();
+385:   UnicodeString __fastcall GetPuttySiteKey();
+386:   void __fastcall ClosePuttySettings();
+387:   void SerializePuttyRegistry(const UnicodeString & Key, TStrings * Values);
+
+========================================================================
+porting-notes/pass6-removed-files.txt
+========================================================================
+Pass 6 removals: internal VCL editor subsystem
+=================================================
+
+Removed files:
+- source/forms/Editor.cpp
+- source/forms/Editor.h
+- source/forms/Editor.dfm
+- source/forms/EditorPreferences.cpp
+- source/forms/EditorPreferences.h
+- source/forms/EditorPreferences.dfm
+
+Why these were removed:
+- This is WinSCP's Windows/VCL internal text editor window and editor preferences UI.
+- LinSCP should not burn porting time recreating a Windows VCL editor.
+- For Linux-native behavior, prefer external editor integration later: $EDITOR, VISUAL, xdg-open, sensible-editor, or an explicit LinSCP preference.
+- If a future LinSCP feature needs inline text editing, implement a small native Qt/Linux editor from LinSCP requirements, not by porting this VCL subsystem.
+
+What to reference later if needed:
+- The removed subsystem mainly proves that WinSCP has an edit/temporary-download/upload-save workflow.
+- The behavior to port is not the VCL editor itself, but the workflow: open remote file -> download temp -> open editor -> detect save -> upload back -> warn on conflicts/failures.
+- That workflow can be reconstructed from LinSCP's transfer/session/queue code plus external-editor launching.
+
+Risk level:
+- Low for current porting reference.
+- Worst case, reupload upstream WinSCP master and inspect Editor.* if inline editor behavior becomes a hard requirement.
+
+========================================================================
+porting-notes/pass6-stats.txt
+========================================================================
+Pass 6 stats
+============
+Generated: 2026-05-04 04:07:05 UTC
+Files: 180
+Directories: 8
+Size: 5.3M
+
+========================================================================
+porting-notes/pass7-removed-files.txt
+========================================================================
+Pass 7 removed high-risk Windows/VCL main-window shell references.
+
+Deleted:
+source/forms/CustomScpExplorer.cpp
+source/forms/CustomScpExplorer.h
+source/forms/CustomScpExplorer.dfm
+source/forms/ScpExplorer.cpp
+source/forms/ScpExplorer.h
+source/forms/ScpExplorer.dfm
+source/forms/ScpCommander.cpp
+source/forms/ScpCommander.h
+source/forms/ScpCommander.dfm
+
+Rationale:
+These are not modal/workflow references; they are the large WinSCP Windows/VCL main application shell. They are likely to mislead a future LinSCP codebot into porting UI plumbing, taskbar behavior, toolbar persistence, and VCL panel widgets. The useful behavior is summarized in removed-reference-summaries/main-explorer-vcl-shell-summary.txt.
+
+========================================================================
+porting-notes/pass7-stats.txt
+========================================================================
+Pass 7 stats
+Files: 177
+Size: 4.7M
+
+========================================================================
+porting-notes/pass8-removed-files.txt
+========================================================================
+Pass 8 cleanup: removed VCL .dfm layout files.
+
+Reason: .dfm files are Delphi/C++Builder VCL binary/text form-layout resources. They are useful to the original Windows GUI, but they are dangerous for LinSCP because a codebot may waste time porting widgets instead of implementing Linux-native behavior.
+
+Policy: keep the paired .cpp/.h form logic as behavior/label reference for now, but remove .dfm layout resources. If exact layout text is ever needed again, re-upload WinSCP master.
+
+Removed files:
+source/forms/Authenticate.dfm
+source/forms/Copy.dfm
+source/forms/CopyLocal.dfm
+source/forms/CopyParamCustom.dfm
+source/forms/CopyParamPreset.dfm
+source/forms/CopyParams.dfm
+source/forms/CreateDirectory.dfm
+source/forms/CustomCommand.dfm
+source/forms/EditMask.dfm
+source/forms/FileFind.dfm
+source/forms/FileSystemInfo.dfm
+source/forms/FullSynchronize.dfm
+source/forms/GenerateUrl.dfm
+source/forms/LocationProfiles.dfm
+source/forms/Login.dfm
+source/forms/OpenDirectory.dfm
+source/forms/Preferences.dfm
+source/forms/Progress.dfm
+source/forms/Properties.dfm
+source/forms/RemoteTransfer.dfm
+source/forms/Rights.dfm
+source/forms/SelectMask.dfm
+source/forms/SiteAdvanced.dfm
+source/forms/Symlink.dfm
+source/forms/Synchronize.dfm
+source/forms/SynchronizeChecklist.dfm
+source/forms/SynchronizeProgress.dfm
+
+========================================================================
+porting-notes/pass8-removed-stale-notes.txt
+========================================================================
+Pass 8 cleanup: removed stale tree/snapshot notes.
+
+Reason: old current-tree snapshots and legacy-search snapshots preserved outdated FileZilla/PuTTY/VCL references after the actual source was already removed. Keeping every historical snapshot made grep noisy. The delete-as-you-go log and pass-specific removed-files notes remain.
+
+Removed stale note files:
+porting-notes/current-tree-pass3.txt
+porting-notes/current-tree-pass4.txt
+porting-notes/current-tree-pass5.txt
+porting-notes/current-tree-pass6.txt
+porting-notes/current-tree-pass7.txt
+porting-notes/pass6-legacy-search-snapshot.txt
+porting-notes/pass7-legacy-search-snapshot.txt
+
+========================================================================
+porting-notes/pass8-stats.txt
+========================================================================
+porting_files=147
+dfm_remaining=0
+putty_filezilla_hits=24
+
+========================================================================
+porting-notes/pass9-removed-files.txt
+========================================================================
+Pass 9 removed files
+====================
+
+Removed:
+- source/windows/QueueController.cpp
+- source/windows/QueueController.h
+
+Decision:
+Removed because LinSCP already has a native queue backend and GUI/CLI queue control surface through pass 126. The upstream QueueController is Windows/VCL ListView glue and can mislead future bots into porting framework code instead of behavior.
+
+Breadcrumb:
+A summary was saved at porting-notes/removed-reference-summaries/queue-controller-ui-summary.txt. If exact upstream code is ever needed, re-upload WinSCP master.
+
+Kept:
+- source/core/Queue.* for remaining queue status/engine semantics.
+- source/windows/SynchronizeController.* for now, because keep-up-to-date/live synchronization behavior is still a possible future reference and has not been fully ported.
+
+========================================================================
+porting-notes/pass9-stats.txt
+========================================================================
+Pass 9 stats
+============
+files=150
+bytes=3135038
+
+========================================================================
+porting-notes/postclean-summary.txt
+========================================================================
+Pass 5 post-clean summary
+Date: 2026-05-03
+Files: 181
+Directories: 8
+
+Remaining top-level directories:
+.
+porting-notes
+porting-notes/removed-reference-summaries
+source
+source/core
+source/forms
+source/resource
+source/windows
+
+========================================================================
+porting-notes/remaining-directories.txt
+========================================================================
+/source
+/source/console
+/source/core
+/source/forms
+/source/resource
+/source/windows
+
+## Pass 19 — S3/WebDAV upstream protocol source retired
+Removed source/core/S3FileSystem.* and source/core/WebDAVFileSystem.* from /porting because LinSCP already has native curl-backed S3/WebDAV files in /linscp. See porting-notes/removed-reference-summaries/s3-webdav-upstream-protocol-summary.txt.
+
+Pass 128 note:
+- LinSCP /linscp now implements deeper WinSCP script compatibility: ascii/binary/automatic, mput/mget/send/recv, rmdir, option include/exclude/synchdelete/failonnomatch, option listing, and keepuptodate preview mapping.
+- Keep /porting/source/core/Script.* for deeper edge cases only; do not port Windows terminal plumbing or old implementation structure.
+
+Pass 129 note:
+- Added native LinSCP `key-copy-id`, `session-copy-id`, and script `copyid` using Linux OpenSSH `ssh-copy-id` command construction.
+- Do not port WinSCP's TScript::CopyIdProc or terminal-specific public-key upload plumbing directly; the Linux-native implementation lives in /linscp/src/app/AppCore.cpp.
+
+Pass 130: added native filemask-test/mask-test preview in LinSCP and GUI Mask Test; retained FileMasks.* only for future edge-case reference.

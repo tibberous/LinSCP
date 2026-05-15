@@ -1,0 +1,4 @@
+pass174: post-source-port GUI proof hardening.
+
+/source remains fully retired: 0 files / 0 lines.
+The app now includes gui-proof-script and linscp-gui --smoke to produce/validate clean desktop GUI smoke logs for the final ship gate.

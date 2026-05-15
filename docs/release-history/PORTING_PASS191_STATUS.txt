@@ -1,0 +1,20 @@
+LinSCP pass 191 status
+
+Focus: make plain `make` truly enter the build path and own Fedora dependency installation before g++ is needed.
+
+Changed:
+- .DEFAULT_GOAL is now `build`, not `first-run`.
+- `build` runs the Fedora build/run helper.
+- `first-run` aliases to `build`.
+- Fedora helper installs required packages one at a time so optional package failures cannot skip gcc-c++.
+- Added gcc to the required Fedora package list.
+- Added explicit g++ verification/retry through gcc/gcc-c++ before compiling.
+- Updated quick-start docs to say `make` / `make build` are the one-command path.
+- Updated version/schema to 0.191.0 / 191.
+
+User flow:
+  make
+
+Still not proven in this container:
+- Real live SSH/SFTP server operations.
+- Visible Fedora GUI open/connect/list proof.

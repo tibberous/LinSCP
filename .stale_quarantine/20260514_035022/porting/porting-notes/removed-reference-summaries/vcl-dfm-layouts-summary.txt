@@ -1,0 +1,14 @@
+Summary of removed VCL .dfm layouts
+====================================
+
+Deleted in pass 8. Do not port these as UI code. Use LinSCP's existing GTK/CLI/Linux-native UI surfaces instead.
+
+What they represented:
+- Authenticate: password/key/certificate prompt layout
+- Copy/CopyLocal/CopyParams/CopyParamCustom/CopyParamPreset: transfer option dialogs
+- CreateDirectory/OpenDirectory/Symlink/Rights/Properties: file operation dialogs
+- FileFind/EditMask/SelectMask: search and mask-entry dialogs
+- FullSynchronize/Synchronize/SynchronizeChecklist/SynchronizeProgress: sync workflow dialogs
+- GenerateUrl/RemoteTransfer/LocationProfiles/Login/SiteAdvanced/Preferences/Progress/FileSystemInfo: site, transfer, and settings dialogs
+
+Porting rule: port behavior and user-facing concepts, not VCL layout resources.

@@ -1,0 +1,13 @@
+LinSCP ship proof bundle
+
+Generate:
+  ./linscp ship-proof-bundle sftp://USER@HOST/tmp --dir build/ship-proof-bundle --force
+
+Run on proof machine:
+  bash build/ship-proof-bundle/run-all-proof.sh
+
+Strict final gate:
+  ./linscp ship-proof-audit --live-log build/ship-proof-bundle/live-smoke-bundle/live-smoke.log --gui-log build/ship-proof-bundle/gui-smoke.log --strict
+
+Real proof note:
+  Regenerate with --real only against a disposable SSH/SFTP target, and set LINSCP_REQUIRE_REAL=1 before running verify-ship-proof.sh.

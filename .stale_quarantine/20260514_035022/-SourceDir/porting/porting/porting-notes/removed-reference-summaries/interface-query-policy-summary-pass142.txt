@@ -1,0 +1,15 @@
+Removed upstream reference: source/core/Interface.h
+
+Why removed:
+- The file mostly described WinSCP/VCL-facing query buttons, prompt kinds, batch flags, clipboard helpers and GUI operation visualizers.
+- LinSCP should not port WinSCP dialog/prompt UI.
+
+What was preserved in LinSCP pass 142:
+- query-preview / answer-map / prompt-map / batch-policy commands.
+- Answer masks and captions: yes/no/ok/cancel/yes-to-all/no-to-all/abort/retry/ignore/skip/all/help/report.
+- Batch policy notes for abort/continue/off behavior.
+- Query param mapping: fatal-abort, never-ask-again, allow-continue-on-error, ignore-abort, wait-in-batch.
+- Auth/password prompt categories and LinSCP-native secret handling guidance.
+
+Do not port:
+- VCL dialogs, MessageDlg, old closure event hooks, busy cursor visualizers, or Windows prompt UI.

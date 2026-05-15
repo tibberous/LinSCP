@@ -1,0 +1,592 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fontMetadata fileName="NotoColorEmoji-Regular.ttf" path="C:\Users\moren\Desktop\claude\fonts\NotoColorEmoji-Regular.ttf" stem="NotoColorEmoji-Regular" extension=".ttf" faceName="CutiePy PS Color" flavor="sfnt" generatedAt="2026-04-29T02:44:39" sizeBytes="25111640">
+  <tables>
+    <table tag="GlyphOrder" present="true" />
+    <table tag="head" present="true" offset="3591204" length="54" checkSum="768113162" />
+    <table tag="hhea" present="true" offset="3758660" length="36" checkSum="146123663" />
+    <table tag="maxp" present="true" offset="3423716" length="32" checkSum="2792961380" />
+    <table tag="OS/2" present="true" offset="3758696" length="96" checkSum="1140521083" />
+    <table tag="hmtx" present="true" offset="3591260" length="167400" checkSum="3042157363" />
+    <table tag="cmap" present="true" offset="3758792" length="8380" checkSum="3472971951" />
+    <table tag="loca" present="true" offset="3423748" length="167456" checkSum="3319826819" />
+    <table tag="glyf" present="true" offset="268" length="3423447" checkSum="3035052930" />
+    <table tag="name" present="true" offset="3767172" length="1418" checkSum="2061216638" />
+    <table tag="post" present="true" offset="3768592" length="32" checkSum="4290117683" />
+    <table tag="COLR" present="true" offset="3768624" length="1101244" checkSum="804938390" />
+    <table tag="CPAL" present="true" offset="4869868" length="24798" checkSum="3256080838" />
+    <table tag="GSUB" present="true" offset="4894668" length="31292" checkSum="2801541932" />
+    <table tag="SVG" present="true" offset="4925960" length="20101916" checkSum="4140590962" />
+    <table tag="vhea" present="true" offset="25111604" length="36" checkSum="120586903" />
+    <table tag="vmtx" present="true" offset="25027876" length="83728" checkSum="81920000" />
+  </tables>
+  <names present="true">
+    <name nameID="0" platformID="3" encodingID="1" languageID="1033">Copyright 2022 Google Inc.</name>
+    <name nameID="1" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="2" platformID="3" encodingID="1" languageID="1033">Regular</name>
+    <name nameID="3" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="4" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="5" platformID="3" encodingID="1" languageID="1033">Version 2.051;GOOG;noto-emoji:20250818:e92753bfa55fd449e427d4d325f9c8c40408c74e</name>
+    <name nameID="6" platformID="3" encodingID="1" languageID="1033">NotoColorEmoji</name>
+    <name nameID="7" platformID="3" encodingID="1" languageID="1033">Noto is a trademark of Google Inc.</name>
+    <name nameID="8" platformID="3" encodingID="1" languageID="1033">Google, Inc.</name>
+    <name nameID="9" platformID="3" encodingID="1" languageID="1033">Google, Inc.</name>
+    <name nameID="10" platformID="3" encodingID="1" languageID="1033">Color emoji font using COLRv1.</name>
+    <name nameID="11" platformID="3" encodingID="1" languageID="1033">https://github.com/googlefonts/noto-emoji</name>
+    <name nameID="12" platformID="3" encodingID="1" languageID="1033">https://github.com/googlefonts/noto-emoji</name>
+    <name nameID="13" platformID="3" encodingID="1" languageID="1033">This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.</name>
+    <name nameID="14" platformID="3" encodingID="1" languageID="1033">http://scripts.sil.org/OFL</name>
+  </names>
+  <metrics>
+    <head unitsPerEm="1024" xMin="35" yMin="-250" xMax="1242" yMax="950" flags="3" macStyle="0" />
+    <maxp numGlyphs="41863" tableVersion="65536" />
+    <hhea ascent="950" descent="-250" lineGap="0" advanceWidthMax="1275" minLeftSideBearing="35" minRightSideBearing="33" xMaxExtent="1242" numberOfHMetrics="41837" />
+    <OS_2 version="4" xAvgCharWidth="1275" usWeightClass="400" usWidthClass="5" sTypoAscender="950" sTypoDescender="-250" sTypoLineGap="0" usWinAscent="950" usWinDescent="250" sxHeight="512" sCapHeight="717" achVendID="NONE" />
+    <post formatType="3.0" isFixedPitch="0" italicAngle="0.0" underlinePosition="-77" underlineThickness="51" />
+    <hmtx glyphMetricCount="41863" minAdvanceWidth="0" maxAdvanceWidth="1275" uniqueAdvanceWidthCount="2" uniqueAdvanceWidthsPreview="0,1275" dominantAdvanceWidth="1275" dominantAdvanceWidthCount="41825" zeroWidthGlyphCount="38" nonZeroAllSame="true" minLeftSideBearing="0" maxLeftSideBearing="1223" targetAdvanceWidth="1275">
+      <samples>
+        <glyph codepoint="U+0020" name="space" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="U+0030" name="zero" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name=".notdef" advanceWidth="1275" leftSideBearing="51" />
+        <glyph codepoint="glyph-order" name="space" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="H18543" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="H18551" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="arrowboth" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="arrowupdn" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="exclamdbl" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00007" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00008" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00009" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00010" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00011" advanceWidth="1275" leftSideBearing="0" />
+      </samples>
+    </hmtx>
+  </metrics>
+  <cmap present="true" mergedCodepointCount="1499">
+    <subtable platformID="0" encodingID="3" language="0" format="4" length="185">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+200D" glyph="uni200D" />
+      <map codepoint="U+203C" glyph="exclamdbl" />
+      <map codepoint="U+2049" glyph="uni2049" />
+      <map codepoint="U+20E3" glyph="uni20E3" />
+      <map codepoint="U+2122" glyph="trademark" />
+      <map codepoint="U+2139" glyph="uni2139" />
+      <map codepoint="U+2194" glyph="arrowboth" />
+      <map codepoint="U+2195" glyph="arrowupdn" />
+      <map codepoint="U+2196" glyph="uni2196" />
+      <map codepoint="U+2197" glyph="uni2197" />
+      <map codepoint="U+2198" glyph="uni2198" />
+      <map codepoint="U+2199" glyph="uni2199" />
+      <map codepoint="U+21A9" glyph="uni21A9" />
+      <map codepoint="U+21AA" glyph="uni21AA" />
+      <map codepoint="U+231A" glyph="uni231A" />
+      <map codepoint="U+231B" glyph="uni231B" />
+      <map codepoint="U+2328" glyph="uni2328" />
+      <map codepoint="U+23CF" glyph="uni23CF" />
+      <map codepoint="U+23E9" glyph="uni23E9" />
+      <map codepoint="U+23EA" glyph="uni23EA" />
+      <map codepoint="U+23EB" glyph="uni23EB" />
+      <map codepoint="U+23EC" glyph="uni23EC" />
+      <map codepoint="U+23ED" glyph="uni23ED" />
+      <map codepoint="U+23EE" glyph="uni23EE" />
+      <map codepoint="U+23EF" glyph="uni23EF" />
+      <map codepoint="U+23F0" glyph="uni23F0" />
+      <map codepoint="U+23F1" glyph="uni23F1" />
+      <map codepoint="U+23F2" glyph="uni23F2" />
+      <map codepoint="U+23F3" glyph="uni23F3" />
+      <map codepoint="U+23F8" glyph="uni23F8" />
+      <map codepoint="U+23F9" glyph="uni23F9" />
+      <map codepoint="U+23FA" glyph="uni23FA" />
+      <map codepoint="U+24C2" glyph="uni24C2" />
+      <map codepoint="U+25AA" glyph="H18543" />
+      <map codepoint="U+25AB" glyph="H18551" />
+      <map codepoint="U+25B6" glyph="uni25B6" />
+      <map codepoint="U+25C0" glyph="uni25C0" />
+      <map codepoint="U+25FB" glyph="uni25FB" />
+      <map codepoint="U+25FC" glyph="uni25FC" />
+      <map codepoint="U+25FD" glyph="uni25FD" />
+      <map codepoint="U+25FE" glyph="uni25FE" />
+      <map codepoint="U+2600" glyph="uni2600" />
+      <map codepoint="U+2601" glyph="uni2601" />
+      <map codepoint="U+2602" glyph="uni2602" />
+      <map codepoint="U+2603" glyph="uni2603" />
+      <map codepoint="U+2604" glyph="uni2604" />
+      <map codepoint="U+260E" glyph="uni260E" />
+      <map codepoint="U+2611" glyph="uni2611" />
+      <map codepoint="U+2614" glyph="uni2614" />
+      <map codepoint="U+2615" glyph="uni2615" />
+      <map codepoint="U+2618" glyph="uni2618" />
+      <map codepoint="U+261D" glyph="uni261D" />
+      <map codepoint="U+2620" glyph="uni2620" />
+      <map codepoint="U+2622" glyph="uni2622" />
+      <map codepoint="U+2623" glyph="uni2623" />
+      <map codepoint="U+2626" glyph="uni2626" />
+      <map codepoint="U+262A" glyph="uni262A" />
+      <map codepoint="U+262E" glyph="uni262E" />
+      <map codepoint="U+262F" glyph="uni262F" />
+      <map codepoint="U+2638" glyph="uni2638" />
+      <map codepoint="U+2639" glyph="uni2639" />
+      <map codepoint="U+263A" glyph="smileface" />
+      <map codepoint="U+2640" glyph="female" />
+      <map codepoint="U+2642" glyph="male" />
+      <map codepoint="U+2648" glyph="uni2648" />
+      <map codepoint="U+2649" glyph="uni2649" />
+      <map codepoint="U+264A" glyph="uni264A" />
+      <map codepoint="U+264B" glyph="uni264B" />
+      <map codepoint="U+264C" glyph="uni264C" />
+      <map codepoint="U+264D" glyph="uni264D" />
+      <map codepoint="U+264E" glyph="uni264E" />
+      <map codepoint="U+264F" glyph="uni264F" />
+      <map codepoint="U+2650" glyph="uni2650" />
+      <map codepoint="U+2651" glyph="uni2651" />
+      <map codepoint="U+2652" glyph="uni2652" />
+      <map codepoint="U+2653" glyph="uni2653" />
+      <map codepoint="U+265F" glyph="uni265F" />
+      <map codepoint="U+2660" glyph="spade" />
+      <map codepoint="U+2663" glyph="club" />
+      <map codepoint="U+2665" glyph="heart" />
+      <map codepoint="U+2666" glyph="diamond" />
+      <map codepoint="U+2668" glyph="uni2668" />
+      <map codepoint="U+267B" glyph="uni267B" />
+      <map codepoint="U+267E" glyph="uni267E" />
+      <map codepoint="U+267F" glyph="uni267F" />
+      <map codepoint="U+2692" glyph="uni2692" />
+      <map codepoint="U+2693" glyph="uni2693" />
+      <map codepoint="U+2694" glyph="uni2694" />
+      <map codepoint="U+2695" glyph="uni2695" />
+      <map codepoint="U+2696" glyph="uni2696" />
+      <map codepoint="U+2697" glyph="uni2697" />
+      <map codepoint="U+2699" glyph="uni2699" />
+      <map codepoint="U+269B" glyph="uni269B" />
+      <map codepoint="U+269C" glyph="uni269C" />
+      <map codepoint="U+26A0" glyph="uni26A0" />
+      <map codepoint="U+26A1" glyph="uni26A1" />
+      <map codepoint="U+26A7" glyph="uni26A7" />
+      <map codepoint="U+26AA" glyph="uni26AA" />
+      <map codepoint="U+26AB" glyph="uni26AB" />
+      <map codepoint="U+26B0" glyph="uni26B0" />
+      <map codepoint="U+26B1" glyph="uni26B1" />
+      <map codepoint="U+26BD" glyph="uni26BD" />
+      <map codepoint="U+26BE" glyph="uni26BE" />
+      <map codepoint="U+26C4" glyph="uni26C4" />
+      <map codepoint="U+26C5" glyph="uni26C5" />
+      <map codepoint="U+26C8" glyph="uni26C8" />
+      <map codepoint="U+26CE" glyph="uni26CE" />
+      <map codepoint="U+26CF" glyph="uni26CF" />
+      <map codepoint="U+26D1" glyph="uni26D1" />
+      <map codepoint="U+26D3" glyph="uni26D3" />
+      <map codepoint="U+26D4" glyph="uni26D4" />
+      <map codepoint="U+26E9" glyph="uni26E9" />
+      <map codepoint="U+26EA" glyph="uni26EA" />
+    </subtable>
+    <subtable platformID="0" encodingID="4" language="0" format="12" length="1499">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+200D" glyph="uni200D" />
+      <map codepoint="U+203C" glyph="exclamdbl" />
+      <map codepoint="U+2049" glyph="uni2049" />
+      <map codepoint="U+20E3" glyph="uni20E3" />
+      <map codepoint="U+2122" glyph="trademark" />
+      <map codepoint="U+2139" glyph="uni2139" />
+      <map codepoint="U+2194" glyph="arrowboth" />
+      <map codepoint="U+2195" glyph="arrowupdn" />
+      <map codepoint="U+2196" glyph="uni2196" />
+      <map codepoint="U+2197" glyph="uni2197" />
+      <map codepoint="U+2198" glyph="uni2198" />
+      <map codepoint="U+2199" glyph="uni2199" />
+      <map codepoint="U+21A9" glyph="uni21A9" />
+      <map codepoint="U+21AA" glyph="uni21AA" />
+      <map codepoint="U+231A" glyph="uni231A" />
+      <map codepoint="U+231B" glyph="uni231B" />
+      <map codepoint="U+2328" glyph="uni2328" />
+      <map codepoint="U+23CF" glyph="uni23CF" />
+      <map codepoint="U+23E9" glyph="uni23E9" />
+      <map codepoint="U+23EA" glyph="uni23EA" />
+      <map codepoint="U+23EB" glyph="uni23EB" />
+      <map codepoint="U+23EC" glyph="uni23EC" />
+      <map codepoint="U+23ED" glyph="uni23ED" />
+      <map codepoint="U+23EE" glyph="uni23EE" />
+      <map codepoint="U+23EF" glyph="uni23EF" />
+      <map codepoint="U+23F0" glyph="uni23F0" />
+      <map codepoint="U+23F1" glyph="uni23F1" />
+      <map codepoint="U+23F2" glyph="uni23F2" />
+      <map codepoint="U+23F3" glyph="uni23F3" />
+      <map codepoint="U+23F8" glyph="uni23F8" />
+      <map codepoint="U+23F9" glyph="uni23F9" />
+      <map codepoint="U+23FA" glyph="uni23FA" />
+      <map codepoint="U+24C2" glyph="uni24C2" />
+      <map codepoint="U+25AA" glyph="H18543" />
+      <map codepoint="U+25AB" glyph="H18551" />
+      <map codepoint="U+25B6" glyph="uni25B6" />
+      <map codepoint="U+25C0" glyph="uni25C0" />
+      <map codepoint="U+25FB" glyph="uni25FB" />
+      <map codepoint="U+25FC" glyph="uni25FC" />
+      <map codepoint="U+25FD" glyph="uni25FD" />
+      <map codepoint="U+25FE" glyph="uni25FE" />
+      <map codepoint="U+2600" glyph="uni2600" />
+      <map codepoint="U+2601" glyph="uni2601" />
+      <map codepoint="U+2602" glyph="uni2602" />
+      <map codepoint="U+2603" glyph="uni2603" />
+      <map codepoint="U+2604" glyph="uni2604" />
+      <map codepoint="U+260E" glyph="uni260E" />
+      <map codepoint="U+2611" glyph="uni2611" />
+      <map codepoint="U+2614" glyph="uni2614" />
+      <map codepoint="U+2615" glyph="uni2615" />
+      <map codepoint="U+2618" glyph="uni2618" />
+      <map codepoint="U+261D" glyph="uni261D" />
+      <map codepoint="U+2620" glyph="uni2620" />
+      <map codepoint="U+2622" glyph="uni2622" />
+      <map codepoint="U+2623" glyph="uni2623" />
+      <map codepoint="U+2626" glyph="uni2626" />
+      <map codepoint="U+262A" glyph="uni262A" />
+      <map codepoint="U+262E" glyph="uni262E" />
+      <map codepoint="U+262F" glyph="uni262F" />
+      <map codepoint="U+2638" glyph="uni2638" />
+      <map codepoint="U+2639" glyph="uni2639" />
+      <map codepoint="U+263A" glyph="smileface" />
+      <map codepoint="U+2640" glyph="female" />
+      <map codepoint="U+2642" glyph="male" />
+      <map codepoint="U+2648" glyph="uni2648" />
+      <map codepoint="U+2649" glyph="uni2649" />
+      <map codepoint="U+264A" glyph="uni264A" />
+      <map codepoint="U+264B" glyph="uni264B" />
+      <map codepoint="U+264C" glyph="uni264C" />
+      <map codepoint="U+264D" glyph="uni264D" />
+      <map codepoint="U+264E" glyph="uni264E" />
+      <map codepoint="U+264F" glyph="uni264F" />
+      <map codepoint="U+2650" glyph="uni2650" />
+      <map codepoint="U+2651" glyph="uni2651" />
+      <map codepoint="U+2652" glyph="uni2652" />
+      <map codepoint="U+2653" glyph="uni2653" />
+      <map codepoint="U+265F" glyph="uni265F" />
+      <map codepoint="U+2660" glyph="spade" />
+      <map codepoint="U+2663" glyph="club" />
+      <map codepoint="U+2665" glyph="heart" />
+      <map codepoint="U+2666" glyph="diamond" />
+      <map codepoint="U+2668" glyph="uni2668" />
+      <map codepoint="U+267B" glyph="uni267B" />
+      <map codepoint="U+267E" glyph="uni267E" />
+      <map codepoint="U+267F" glyph="uni267F" />
+      <map codepoint="U+2692" glyph="uni2692" />
+      <map codepoint="U+2693" glyph="uni2693" />
+      <map codepoint="U+2694" glyph="uni2694" />
+      <map codepoint="U+2695" glyph="uni2695" />
+      <map codepoint="U+2696" glyph="uni2696" />
+      <map codepoint="U+2697" glyph="uni2697" />
+      <map codepoint="U+2699" glyph="uni2699" />
+      <map codepoint="U+269B" glyph="uni269B" />
+      <map codepoint="U+269C" glyph="uni269C" />
+      <map codepoint="U+26A0" glyph="uni26A0" />
+      <map codepoint="U+26A1" glyph="uni26A1" />
+      <map codepoint="U+26A7" glyph="uni26A7" />
+      <map codepoint="U+26AA" glyph="uni26AA" />
+      <map codepoint="U+26AB" glyph="uni26AB" />
+      <map codepoint="U+26B0" glyph="uni26B0" />
+      <map codepoint="U+26B1" glyph="uni26B1" />
+      <map codepoint="U+26BD" glyph="uni26BD" />
+      <map codepoint="U+26BE" glyph="uni26BE" />
+      <map codepoint="U+26C4" glyph="uni26C4" />
+      <map codepoint="U+26C5" glyph="uni26C5" />
+      <map codepoint="U+26C8" glyph="uni26C8" />
+      <map codepoint="U+26CE" glyph="uni26CE" />
+      <map codepoint="U+26CF" glyph="uni26CF" />
+      <map codepoint="U+26D1" glyph="uni26D1" />
+      <map codepoint="U+26D3" glyph="uni26D3" />
+      <map codepoint="U+26D4" glyph="uni26D4" />
+      <map codepoint="U+26E9" glyph="uni26E9" />
+      <map codepoint="U+26EA" glyph="uni26EA" />
+    </subtable>
+    <subtable platformID="3" encodingID="1" language="0" format="4" length="185">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+200D" glyph="uni200D" />
+      <map codepoint="U+203C" glyph="exclamdbl" />
+      <map codepoint="U+2049" glyph="uni2049" />
+      <map codepoint="U+20E3" glyph="uni20E3" />
+      <map codepoint="U+2122" glyph="trademark" />
+      <map codepoint="U+2139" glyph="uni2139" />
+      <map codepoint="U+2194" glyph="arrowboth" />
+      <map codepoint="U+2195" glyph="arrowupdn" />
+      <map codepoint="U+2196" glyph="uni2196" />
+      <map codepoint="U+2197" glyph="uni2197" />
+      <map codepoint="U+2198" glyph="uni2198" />
+      <map codepoint="U+2199" glyph="uni2199" />
+      <map codepoint="U+21A9" glyph="uni21A9" />
+      <map codepoint="U+21AA" glyph="uni21AA" />
+      <map codepoint="U+231A" glyph="uni231A" />
+      <map codepoint="U+231B" glyph="uni231B" />
+      <map codepoint="U+2328" glyph="uni2328" />
+      <map codepoint="U+23CF" glyph="uni23CF" />
+      <map codepoint="U+23E9" glyph="uni23E9" />
+      <map codepoint="U+23EA" glyph="uni23EA" />
+      <map codepoint="U+23EB" glyph="uni23EB" />
+      <map codepoint="U+23EC" glyph="uni23EC" />
+      <map codepoint="U+23ED" glyph="uni23ED" />
+      <map codepoint="U+23EE" glyph="uni23EE" />
+      <map codepoint="U+23EF" glyph="uni23EF" />
+      <map codepoint="U+23F0" glyph="uni23F0" />
+      <map codepoint="U+23F1" glyph="uni23F1" />
+      <map codepoint="U+23F2" glyph="uni23F2" />
+      <map codepoint="U+23F3" glyph="uni23F3" />
+      <map codepoint="U+23F8" glyph="uni23F8" />
+      <map codepoint="U+23F9" glyph="uni23F9" />
+      <map codepoint="U+23FA" glyph="uni23FA" />
+      <map codepoint="U+24C2" glyph="uni24C2" />
+      <map codepoint="U+25AA" glyph="H18543" />
+      <map codepoint="U+25AB" glyph="H18551" />
+      <map codepoint="U+25B6" glyph="uni25B6" />
+      <map codepoint="U+25C0" glyph="uni25C0" />
+      <map codepoint="U+25FB" glyph="uni25FB" />
+      <map codepoint="U+25FC" glyph="uni25FC" />
+      <map codepoint="U+25FD" glyph="uni25FD" />
+      <map codepoint="U+25FE" glyph="uni25FE" />
+      <map codepoint="U+2600" glyph="uni2600" />
+      <map codepoint="U+2601" glyph="uni2601" />
+      <map codepoint="U+2602" glyph="uni2602" />
+      <map codepoint="U+2603" glyph="uni2603" />
+      <map codepoint="U+2604" glyph="uni2604" />
+      <map codepoint="U+260E" glyph="uni260E" />
+      <map codepoint="U+2611" glyph="uni2611" />
+      <map codepoint="U+2614" glyph="uni2614" />
+      <map codepoint="U+2615" glyph="uni2615" />
+      <map codepoint="U+2618" glyph="uni2618" />
+      <map codepoint="U+261D" glyph="uni261D" />
+      <map codepoint="U+2620" glyph="uni2620" />
+      <map codepoint="U+2622" glyph="uni2622" />
+      <map codepoint="U+2623" glyph="uni2623" />
+      <map codepoint="U+2626" glyph="uni2626" />
+      <map codepoint="U+262A" glyph="uni262A" />
+      <map codepoint="U+262E" glyph="uni262E" />
+      <map codepoint="U+262F" glyph="uni262F" />
+      <map codepoint="U+2638" glyph="uni2638" />
+      <map codepoint="U+2639" glyph="uni2639" />
+      <map codepoint="U+263A" glyph="smileface" />
+      <map codepoint="U+2640" glyph="female" />
+      <map codepoint="U+2642" glyph="male" />
+      <map codepoint="U+2648" glyph="uni2648" />
+      <map codepoint="U+2649" glyph="uni2649" />
+      <map codepoint="U+264A" glyph="uni264A" />
+      <map codepoint="U+264B" glyph="uni264B" />
+      <map codepoint="U+264C" glyph="uni264C" />
+      <map codepoint="U+264D" glyph="uni264D" />
+      <map codepoint="U+264E" glyph="uni264E" />
+      <map codepoint="U+264F" glyph="uni264F" />
+      <map codepoint="U+2650" glyph="uni2650" />
+      <map codepoint="U+2651" glyph="uni2651" />
+      <map codepoint="U+2652" glyph="uni2652" />
+      <map codepoint="U+2653" glyph="uni2653" />
+      <map codepoint="U+265F" glyph="uni265F" />
+      <map codepoint="U+2660" glyph="spade" />
+      <map codepoint="U+2663" glyph="club" />
+      <map codepoint="U+2665" glyph="heart" />
+      <map codepoint="U+2666" glyph="diamond" />
+      <map codepoint="U+2668" glyph="uni2668" />
+      <map codepoint="U+267B" glyph="uni267B" />
+      <map codepoint="U+267E" glyph="uni267E" />
+      <map codepoint="U+267F" glyph="uni267F" />
+      <map codepoint="U+2692" glyph="uni2692" />
+      <map codepoint="U+2693" glyph="uni2693" />
+      <map codepoint="U+2694" glyph="uni2694" />
+      <map codepoint="U+2695" glyph="uni2695" />
+      <map codepoint="U+2696" glyph="uni2696" />
+      <map codepoint="U+2697" glyph="uni2697" />
+      <map codepoint="U+2699" glyph="uni2699" />
+      <map codepoint="U+269B" glyph="uni269B" />
+      <map codepoint="U+269C" glyph="uni269C" />
+      <map codepoint="U+26A0" glyph="uni26A0" />
+      <map codepoint="U+26A1" glyph="uni26A1" />
+      <map codepoint="U+26A7" glyph="uni26A7" />
+      <map codepoint="U+26AA" glyph="uni26AA" />
+      <map codepoint="U+26AB" glyph="uni26AB" />
+      <map codepoint="U+26B0" glyph="uni26B0" />
+      <map codepoint="U+26B1" glyph="uni26B1" />
+      <map codepoint="U+26BD" glyph="uni26BD" />
+      <map codepoint="U+26BE" glyph="uni26BE" />
+      <map codepoint="U+26C4" glyph="uni26C4" />
+      <map codepoint="U+26C5" glyph="uni26C5" />
+      <map codepoint="U+26C8" glyph="uni26C8" />
+      <map codepoint="U+26CE" glyph="uni26CE" />
+      <map codepoint="U+26CF" glyph="uni26CF" />
+      <map codepoint="U+26D1" glyph="uni26D1" />
+      <map codepoint="U+26D3" glyph="uni26D3" />
+      <map codepoint="U+26D4" glyph="uni26D4" />
+      <map codepoint="U+26E9" glyph="uni26E9" />
+      <map codepoint="U+26EA" glyph="uni26EA" />
+    </subtable>
+    <subtable platformID="3" encodingID="10" language="0" format="12" length="1499">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+200D" glyph="uni200D" />
+      <map codepoint="U+203C" glyph="exclamdbl" />
+      <map codepoint="U+2049" glyph="uni2049" />
+      <map codepoint="U+20E3" glyph="uni20E3" />
+      <map codepoint="U+2122" glyph="trademark" />
+      <map codepoint="U+2139" glyph="uni2139" />
+      <map codepoint="U+2194" glyph="arrowboth" />
+      <map codepoint="U+2195" glyph="arrowupdn" />
+      <map codepoint="U+2196" glyph="uni2196" />
+      <map codepoint="U+2197" glyph="uni2197" />
+      <map codepoint="U+2198" glyph="uni2198" />
+      <map codepoint="U+2199" glyph="uni2199" />
+      <map codepoint="U+21A9" glyph="uni21A9" />
+      <map codepoint="U+21AA" glyph="uni21AA" />
+      <map codepoint="U+231A" glyph="uni231A" />
+      <map codepoint="U+231B" glyph="uni231B" />
+      <map codepoint="U+2328" glyph="uni2328" />
+      <map codepoint="U+23CF" glyph="uni23CF" />
+      <map codepoint="U+23E9" glyph="uni23E9" />
+      <map codepoint="U+23EA" glyph="uni23EA" />
+      <map codepoint="U+23EB" glyph="uni23EB" />
+      <map codepoint="U+23EC" glyph="uni23EC" />
+      <map codepoint="U+23ED" glyph="uni23ED" />
+      <map codepoint="U+23EE" glyph="uni23EE" />
+      <map codepoint="U+23EF" glyph="uni23EF" />
+      <map codepoint="U+23F0" glyph="uni23F0" />
+      <map codepoint="U+23F1" glyph="uni23F1" />
+      <map codepoint="U+23F2" glyph="uni23F2" />
+      <map codepoint="U+23F3" glyph="uni23F3" />
+      <map codepoint="U+23F8" glyph="uni23F8" />
+      <map codepoint="U+23F9" glyph="uni23F9" />
+      <map codepoint="U+23FA" glyph="uni23FA" />
+      <map codepoint="U+24C2" glyph="uni24C2" />
+      <map codepoint="U+25AA" glyph="H18543" />
+      <map codepoint="U+25AB" glyph="H18551" />
+      <map codepoint="U+25B6" glyph="uni25B6" />
+      <map codepoint="U+25C0" glyph="uni25C0" />
+      <map codepoint="U+25FB" glyph="uni25FB" />
+      <map codepoint="U+25FC" glyph="uni25FC" />
+      <map codepoint="U+25FD" glyph="uni25FD" />
+      <map codepoint="U+25FE" glyph="uni25FE" />
+      <map codepoint="U+2600" glyph="uni2600" />
+      <map codepoint="U+2601" glyph="uni2601" />
+      <map codepoint="U+2602" glyph="uni2602" />
+      <map codepoint="U+2603" glyph="uni2603" />
+      <map codepoint="U+2604" glyph="uni2604" />
+      <map codepoint="U+260E" glyph="uni260E" />
+      <map codepoint="U+2611" glyph="uni2611" />
+      <map codepoint="U+2614" glyph="uni2614" />
+      <map codepoint="U+2615" glyph="uni2615" />
+      <map codepoint="U+2618" glyph="uni2618" />
+      <map codepoint="U+261D" glyph="uni261D" />
+      <map codepoint="U+2620" glyph="uni2620" />
+      <map codepoint="U+2622" glyph="uni2622" />
+      <map codepoint="U+2623" glyph="uni2623" />
+      <map codepoint="U+2626" glyph="uni2626" />
+      <map codepoint="U+262A" glyph="uni262A" />
+      <map codepoint="U+262E" glyph="uni262E" />
+      <map codepoint="U+262F" glyph="uni262F" />
+      <map codepoint="U+2638" glyph="uni2638" />
+      <map codepoint="U+2639" glyph="uni2639" />
+      <map codepoint="U+263A" glyph="smileface" />
+      <map codepoint="U+2640" glyph="female" />
+      <map codepoint="U+2642" glyph="male" />
+      <map codepoint="U+2648" glyph="uni2648" />
+      <map codepoint="U+2649" glyph="uni2649" />
+      <map codepoint="U+264A" glyph="uni264A" />
+      <map codepoint="U+264B" glyph="uni264B" />
+      <map codepoint="U+264C" glyph="uni264C" />
+      <map codepoint="U+264D" glyph="uni264D" />
+      <map codepoint="U+264E" glyph="uni264E" />
+      <map codepoint="U+264F" glyph="uni264F" />
+      <map codepoint="U+2650" glyph="uni2650" />
+      <map codepoint="U+2651" glyph="uni2651" />
+      <map codepoint="U+2652" glyph="uni2652" />
+      <map codepoint="U+2653" glyph="uni2653" />
+      <map codepoint="U+265F" glyph="uni265F" />
+      <map codepoint="U+2660" glyph="spade" />
+      <map codepoint="U+2663" glyph="club" />
+      <map codepoint="U+2665" glyph="heart" />
+      <map codepoint="U+2666" glyph="diamond" />
+      <map codepoint="U+2668" glyph="uni2668" />
+      <map codepoint="U+267B" glyph="uni267B" />
+      <map codepoint="U+267E" glyph="uni267E" />
+      <map codepoint="U+267F" glyph="uni267F" />
+      <map codepoint="U+2692" glyph="uni2692" />
+      <map codepoint="U+2693" glyph="uni2693" />
+      <map codepoint="U+2694" glyph="uni2694" />
+      <map codepoint="U+2695" glyph="uni2695" />
+      <map codepoint="U+2696" glyph="uni2696" />
+      <map codepoint="U+2697" glyph="uni2697" />
+      <map codepoint="U+2699" glyph="uni2699" />
+      <map codepoint="U+269B" glyph="uni269B" />
+      <map codepoint="U+269C" glyph="uni269C" />
+      <map codepoint="U+26A0" glyph="uni26A0" />
+      <map codepoint="U+26A1" glyph="uni26A1" />
+      <map codepoint="U+26A7" glyph="uni26A7" />
+      <map codepoint="U+26AA" glyph="uni26AA" />
+      <map codepoint="U+26AB" glyph="uni26AB" />
+      <map codepoint="U+26B0" glyph="uni26B0" />
+      <map codepoint="U+26B1" glyph="uni26B1" />
+      <map codepoint="U+26BD" glyph="uni26BD" />
+      <map codepoint="U+26BE" glyph="uni26BE" />
+      <map codepoint="U+26C4" glyph="uni26C4" />
+      <map codepoint="U+26C5" glyph="uni26C5" />
+      <map codepoint="U+26C8" glyph="uni26C8" />
+      <map codepoint="U+26CE" glyph="uni26CE" />
+      <map codepoint="U+26CF" glyph="uni26CF" />
+      <map codepoint="U+26D1" glyph="uni26D1" />
+      <map codepoint="U+26D3" glyph="uni26D3" />
+      <map codepoint="U+26D4" glyph="uni26D4" />
+      <map codepoint="U+26E9" glyph="uni26E9" />
+      <map codepoint="U+26EA" glyph="uni26EA" />
+    </subtable>
+  </cmap>
+  <layoutFeatures>
+    <table tag="GSUB" present="true">
+      <feature tag="ccmp" />
+    </table>
+    <table tag="GPOS" present="false" />
+  </layoutFeatures>
+</fontMetadata>

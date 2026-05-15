@@ -1,0 +1,2 @@
+094fc0fe20c652be848ab2a8b3793eb03bc4327140ebd232145356352004e6c0  debs/libfido2-1_1.15.0-1+b1_amd64.deb
+e6bbb079e06539ecebd598b74f7725299ba61cebd64a2cfb09f2bab8fbe25d18  debs/openssh-client_10.0p1-7+deb13u2_amd64.deb

@@ -1,0 +1,18 @@
+[
+  "Claude VSCode",
+  "Claude Code launching...",
+  "Failed to activate Claude Code extension: {0}",
+  "Claude Code Execution",
+  "Execute",
+  "Cancel",
+  "Failed to start MCP server: {0}",
+  "Successfully logged out from Claude",
+  "Failed to logout completely. Some credentials may remain.",
+  "Session is already open. Your prompt was not applied — enter it manually.",
+  "Failed to run Claude Code: {0}",
+  "An update to our Consumer Terms and Privacy Policy has taken effect on October 8, 2025. You must run claude in the terminal to review the updated terms.",
+  "Resolve in Terminal",
+  "Invalid plugin installation URL. The plugin parameter is required.",
+  "After installing plugins, reload this extension to use them here.",
+  "plugin@marketplace (e.g. my-plugin@https://github.com/org/repo)"
+]

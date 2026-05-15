@@ -1,0 +1,27 @@
+PASS 162 STATUS - LIVE TEST DOCTOR
+
+State: post-port hardening after /porting/source reached 0 files.
+
+Added in /linscp:
+- live-test-doctor
+- live-doctor
+- integration-doctor
+- integration-test-doctor
+- sftp-live-doctor
+- live-test-plan
+
+Purpose:
+- Bridge completed source porting to real runtime proof.
+- Check backend commands needed for SSH/SFTP/SCP/curl-backed protocols.
+- Read LINSCP_TEST_URL, LINSCP_TEST_SESSION, LINSCP_TEST_LOCAL_DIR, LINSCP_TEST_REMOTE_DIR, LINSCP_TEST_IDENTITY, LINSCP_TEST_KNOWN_HOSTS, and LINSCP_TEST_PASSWORD_FILE.
+- Emit a concrete dry-run/live smoke plan for connection, mkdir, upload, download, rename, and delete.
+
+Porting count remains:
+- /porting/source files: 0
+- /porting/source lines: 0
+
+Next useful work:
+- Add optional localhost/container SFTP server fixture or Windows-user documented smoke target.
+- Run live-test-doctor with real credentials and remove --dry-run from the generated plan step by step.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

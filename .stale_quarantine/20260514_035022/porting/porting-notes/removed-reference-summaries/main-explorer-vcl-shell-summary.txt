@@ -1,0 +1,37 @@
+PASS 7 SUMMARY: removed WinSCP main Explorer/Commander VCL shell
+
+Removed files:
+- source/forms/CustomScpExplorer.cpp/.h/.dfm
+- source/forms/ScpExplorer.cpp/.h/.dfm
+- source/forms/ScpCommander.cpp/.h/.dfm
+
+Decision:
+These files are the large Windows/VCL main-window shell for WinSCP's Explorer/Commander interface. They mix UI framework code, menu/action wiring, toolbar layout persistence, Windows drag/drop/taskbar behavior, panel navigation, queue visualization, custom command menus, and operation progress display.
+
+Why not keep them as live reference:
+- LinSCP already has its own native GUI direction and should not port the VCL main shell.
+- Queue behavior is better referenced from source/core/Queue.* and source/windows/QueueController.*.
+- Synchronize behavior is better referenced from source/forms/Synchronize* and source/windows/SynchronizeController.*.
+- Copy/dialog behavior is better referenced from source/forms/Copy*.*/CopyParam*.*/source/core/CopyParam.*.
+- File-mask/search behavior is better referenced from source/core/FileMasks.* and source/forms/FileFind.*.
+- Keeping the giant shell files makes a future codebot likely to port Windows UI plumbing instead of behavior.
+
+Useful behavior ideas to remember:
+- Main UI has two styles: Explorer-like and Commander/two-panel-like.
+- Operations update a visible queue/progress area and can show aggregate progress titles.
+- Queue UI should support item updates, queue status labels, progress state, and context menu actions.
+- Copy/transfer confirmation behavior can be skipped or remembered as a user preference.
+- Local/remote history menus exist and are separate from the actual transfer backend.
+- Custom commands can apply to local files, remote files, paired files, or both sides; port this as a LinSCP feature only if explicitly requested.
+- File operation completion should clear or preserve selection intentionally.
+
+Where to look instead:
+- Queue model: source/core/Queue.*
+- Queue UI/controller behavior: source/windows/QueueController.*
+- Sync workflow: source/forms/Synchronize* and source/windows/SynchronizeController.*
+- Copy options: source/core/CopyParam.* and source/forms/Copy*.*/CopyParam*.*
+- Masks/search: source/core/FileMasks.* and source/forms/FileFind.*
+- Progress: source/core/FileOperationProgress.* and source/forms/Progress.*
+
+Recovery:
+If exact upstream UI shell behavior is ever needed again, re-upload WinSCP master. Do not reconstruct it from memory.

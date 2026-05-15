@@ -1,0 +1,19 @@
+# Removed upstream SessionInfo.* summary
+
+WinSCP SessionInfo.* contained several categories:
+
+- session status/session info structs
+- filesystem capability enum/structs
+- TSessionUI prompting/display callbacks
+- XML/action log record classes for transfer actions
+- application/session log helpers
+- Windows/VCL/SSPI/system startup logging helpers
+
+LinSCP replacements now live natively in the app/core surface:
+
+- protocol/filesystem capability preview: `protocol-capabilities`, `session-capabilities`
+- query/batch/prompt behavior: `query-preview`, `batch-policy`, `answer-map`
+- session defaults/diff/security/import: `session-defaults-preview`, `session-diff`, `session-security-preview`, import preview/plan/apply/verify
+- action log XML preview: `session-log-preview`
+
+Do not re-port WinSCP's VCL session UI, SSPI/system info collection, log-file plumbing, or C++Builder action wrappers directly. Rebuild only the needed Linux-native behavior behind LinSCP commands and tests.

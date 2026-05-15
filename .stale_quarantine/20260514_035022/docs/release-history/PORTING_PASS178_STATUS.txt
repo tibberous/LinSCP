@@ -1,0 +1,30 @@
+LinSCP pass 178 status
+Version: 0.178.0
+Schema: 178
+
+Changed:
+- Added release-manifest / artifact-manifest / ship-manifest / final-release-manifest.
+- Added GUI Release Manifest action.
+- Release manifest records required app artifacts, proof-bundle artifacts, version/schema audit, post-port audit, proof-folder audit, and proof-certificate state.
+- --require-proof correctly blocks final manifest certification until live and GUI proof logs exist.
+
+Port count:
+- Remaining /porting/source: 0 files / 0 lines.
+- Native C++/header/test files: 132.
+- Native C++/header/test lines: 37,905.
+
+Validation summary:
+- AST passed.
+- Clang build passed after cached resumes.
+- version-schema-audit --strict passed.
+- release-manifest passed in ready-pending-proof mode.
+- release-manifest --require-proof correctly fails until real proof logs exist.
+- test_appcore passed.
+- make check-core passed.
+- Focused core smoke tests passed.
+- desktop/RPM/AppImage/PE icon/.lnk checks passed.
+- GUI/tools Python compile passed.
+
+Known remaining blockers:
+- Real live SSH/SFTP proof against a disposable server is still not done.
+- Visible clean Linux GUI open/connect/list proof is still not done.

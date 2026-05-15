@@ -1,0 +1,16 @@
+Ubuntu build/run entry point
+
+Run exactly this from the extracted root folder:
+
+  cd linscp
+  ./build.sh
+
+The script now writes a full log to:
+
+  linscp-build.log
+
+The log is overwritten each run. If the script fails, send the last block:
+
+  tail -n 160 linscp-build.log
+
+The first-run helper checks/installs Ubuntu packages, verifies g++, make, python3, sqlite3, ssh, sftp, curl, python3-tk, and sqlite3.h before compiling the app.

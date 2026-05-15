@@ -1,0 +1,25 @@
+LinSCP release checklist
+release-checklist=start
+LinSCP core runner 0.180.0
+porting-pass=180
+bundle-dir=build/ship-proof-bundle
+checklist.01-version-schema=done version and schema metadata match the current release pass
+checklist.02-source-port=done /porting/source is retired at 0 files / 0 lines
+checklist.03-proof-bundle=done ship proof bundle scripts are present and executable-ready
+checklist.04-live-log=todo real SSH/SFTP live smoke log exists
+checklist.05-gui-log=todo clean GUI smoke log exists
+checklist.06-certificate=todo ship proof certificate is pass/certified
+checklist.07-release-manifest=done release manifest command passes
+checklist.08-written-manifest=todo release manifest artifact has been written to disk
+checklist.09-written-certificate=todo ship proof certificate artifact has been written to disk
+version-schema-audit-exit=0
+post-port-audit-exit=0
+ship-proof-folder-audit-exit=0
+ship-proof-certificate-exit=0
+release-manifest-exit=0
+release-checklist-state=ready-pending-proof
+next.01=./linscp ship-proof-bundle sftp://USER@HOST/tmp --dir build/ship-proof-bundle --force
+next.02=bash build/ship-proof-bundle/run-all-proof.sh
+next.03=./linscp ship-proof-certificate build/ship-proof-bundle --require-logs --write build/SHIP_PROOF_CERTIFICATE.txt
+next.04=./linscp release-manifest --bundle build/ship-proof-bundle --require-proof --write build/LINSCP_RELEASE_MANIFEST.txt
+next.05=./linscp release-checklist --bundle build/ship-proof-bundle --require-proof --write build/LINSCP_RELEASE_CHECKLIST.txt

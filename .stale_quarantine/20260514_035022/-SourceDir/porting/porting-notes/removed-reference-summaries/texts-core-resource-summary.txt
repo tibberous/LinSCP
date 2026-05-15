@@ -1,0 +1,5 @@
+TextsCore.h / TextsCore1.rc / TextsCore2.rc were the final upstream core resource wording files.
+
+Useful categories preserved natively: host-key/auth errors, transfer/query prompts, script help/errors, chmod/rights, keygen/passphrase, editor/remote-exec failures, metadata/tag validation, and do-not-port Windows/PuTTY/updater/master-password strings.
+
+Replacement commands: core-text-map, resource-map, help-map, query-preview, script-doctor, compat-map.

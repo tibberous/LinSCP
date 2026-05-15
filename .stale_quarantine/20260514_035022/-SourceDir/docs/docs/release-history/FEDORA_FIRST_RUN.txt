@@ -1,0 +1,37 @@
+LinSCP Fedora first-run
+=======================
+
+Primary command from the extracted LinSCP folder:
+
+  make
+
+Equivalent fallback when you only notice build.sh in the folder view:
+
+  ./build.sh
+
+Both commands run the same first-run path:
+
+  1. Detect Fedora/dnf.
+  2. Install required packages one at a time: gcc, gcc-c++, make, sqlite,
+     sqlite-devel, python3, python3-tkinter, openssh-clients, and curl.
+  3. Verify g++, make, python3, sqlite3, ssh, sftp, curl, and tkinter.
+  4. Build LinSCP.
+  5. Run smoke checks.
+  6. Launch ./linscp-gui when DISPLAY is available, otherwise print CLI status.
+
+If this still tells you gcc-c++ is missing, that means automatic dnf install
+failed. On an old Fedora VM, first run:
+
+  sudo dnf upgrade --refresh
+
+Then retry:
+
+  make
+
+or:
+
+  ./build.sh
+
+
+SQLite header note:
+The first-run helper now checks for sqlite3.h before compiling. On Fedora this header comes from sqlite-devel and the helper attempts to install it automatically.

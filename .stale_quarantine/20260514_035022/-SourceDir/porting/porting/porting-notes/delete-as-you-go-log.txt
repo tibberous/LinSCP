@@ -1,0 +1,161 @@
+LinSCP Delete-As-You-Go Porting Log
+
+Use this file whenever a /porting reference file is deleted after being ported, summarized, or ruled out.
+
+Template:
+
+DATE: YYYY-MM-DD
+REFERENCE: source/path/FileName.cpp
+DECISION: ported | not-needed | obsolete | replaced-by-linux-native | kept-summary-only
+LINSCP LOCATION: /linscp/path-or-command-or-test
+SUMMARY:
+  Short explanation of the behavior or concept.
+DETAILS TO REMEMBER:
+  - Any option names, user workflow, edge case, or UI behavior worth keeping.
+  - Any difference between WinSCP and LinSCP.
+DELETE SAFE BECAUSE:
+  Explain why the full upstream file is no longer needed.
+RECOVERY:
+  Re-upload WinSCP master if the exact upstream code is ever needed again.
+
+---
+
+DATE: 2026-05-04
+REFERENCE: pass2 low-risk pruning batch
+DECISION: not-needed | obsolete | replaced-by-linux-native | kept-summary-only
+LINSCP LOCATION: /linscp existing Linux-native build/package/config/GUI systems
+SUMMARY:
+  Removed visual asset forms, VCL-only component wrappers, Windows bootstrap/configuration/setup scaffolding, icon/certificate/resource artifacts, and the original upstream readme build instructions from the active reference surface.
+DETAILS TO REMEMBER:
+  - Animation/Glyph DFM files are image/UI resource baggage, not file-transfer behavior.
+  - ThemePageControl/UnixDirView/UnixDriveView are VCL component implementation details, not portable LinSCP behavior.
+  - Windows Setup/WinMain/WinConfiguration/VCLCommon/WinInterface/UserInterface/manifest/Windows.rc files are Windows/VCL/bootstrap mechanics.
+  - English help/resource text files TextsCore*, TextsWin*, HelpCore.h, and HelpWin.h were kept.
+  - High-value behavior references such as Script, SessionData, CopyParam, Queue, FileMasks, Synchronize, Login, Preferences, Properties, Progress, LocationProfiles, QueueController, SynchronizeController, TerminalManager, and ConsoleRunner were kept.
+DELETE SAFE BECAUSE:
+  These files primarily cause codebots to port UI skin/build/platform mechanics instead of LinSCP behavior. The useful high-level workflow references remain in /porting.
+RECOVERY:
+  Re-upload WinSCP master if exact upstream VCL/resource/bootstrap files are needed.
+
+
+
+DATE: 2026-05-04
+REFERENCE: pass3 cleanup batch
+DECISION: not-needed / kept-summary-only
+LINSCP LOCATION: existing Linux-native /linscp codebase; no direct port needed
+SUMMARY:
+  Removed stale raw inventories, upstream branding/license UI, WinSCP bootstrap/init code tied to removed backends, usage telemetry, Windows GUI utility wrappers, TerminalManager PuTTY action noise, and NonVisual VCL action/menu resources.
+DETAILS TO REMEMBER:
+  - Keep QueueController and SynchronizeController as high-value queue/sync workflow references.
+  - Keep Login/Preferences/SiteAdvanced despite PuTTY strings; they still contain useful saved-site and settings workflows. Ignore PuTTY/FileZilla import or launch mechanics inside them.
+  - LinSCP already has Linux-native terminal/session launch behavior; do not revive WinSCP Open-in-PuTTY code.
+DELETE SAFE BECAUSE:
+  The removed files are mostly Windows shell/VCL/branding/backend-bootstrap scaffolding, not portable behavior that should be copied into LinSCP.
+RECOVERY:
+  Re-upload WinSCP master if exact upstream code is ever needed again.
+
+Pass 4 low-risk prune
+---------------------
+Removed Windows console IPC wrapper, VCL console form, generic VCL base/message/input dialogs, and duplicate resource license. Kept Script.*, Queue.*, SessionData.*, CopyParam.*, FileMasks.*, sync/session/dialog behavior references.
+
+## Pass 5 - search hygiene / low-risk prune
+Removed Windows CLI bootstrap wrapper and Windows editor manager glue. Scrubbed standalone PuTTY/FileZilla UI/resource text lines from selected files. Mixed core files still contain some legacy references; those are indexed in pass5-remaining-legacy-reference-index.txt and should not be ported unless clearly part of Linux-native behavior.
+
+Pass 6:
+- Removed WinSCP internal VCL editor subsystem (Editor.* and EditorPreferences.*).
+- Preserved a behavior summary in porting-notes/removed-reference-summaries/editor-subsystem-summary.txt.
+- Reason: LinSCP should implement remote-edit around external Linux editors and existing transfer primitives, not port a Windows VCL text editor.
+
+DATE: 2026-05-04
+REFERENCE: source/forms/CustomScpExplorer.*; source/forms/ScpExplorer.*; source/forms/ScpCommander.*
+DECISION: kept-summary-only
+LINSCP LOCATION: native LinSCP GUI/queue/sync/copy systems; no direct source port
+SUMMARY:
+  Removed the large WinSCP Windows/VCL main Explorer/Commander shell after extracting the useful workflow notes. LinSCP should not port this shell directly.
+DETAILS TO REMEMBER:
+  - WinSCP supports Explorer-like and Commander/two-panel UI concepts.
+  - Queue/progress visibility, context actions, history navigation, and custom-command workflows are useful product behavior ideas.
+  - Use Queue.*, QueueController.*, Synchronize*, CopyParam*, FileMasks*, and Progress* as smaller references instead of these giant shell files.
+DELETE SAFE BECAUSE:
+  The files are mostly VCL main-window plumbing and Windows UI shell code. Keeping them makes accidental UI porting more likely.
+RECOVERY:
+  Re-upload WinSCP master if exact upstream main-window implementation is ever needed again.
+
+Pass 8:
+- Removed all remaining `source/forms/*.dfm` VCL form layout resources after writing `removed-reference-summaries/vcl-dfm-layouts-summary.txt`.
+- Kept paired `.cpp/.h` form references for behavior/wording only.
+- Removed stale current-tree and legacy-search snapshots that preserved outdated references and made grep noisy.
+
+Pass 9:
+  Removed QueueController.* because LinSCP pass 126 already has native queue ordering/reorder surfaces and the upstream file was VCL ListView glue.
+  Saved summary: porting-notes/removed-reference-summaries/queue-controller-ui-summary.txt
+  Kept SynchronizeController.* temporarily for keep-up-to-date/live sync behavior reference only.
+
+DATE: 2026-05-04
+REFERENCE: source/core/Queue.cpp; source/core/Queue.h
+DECISION: kept-summary-only / already-ported-enough-for-current-architecture
+LINSCP LOCATION: /linscp/src/core/Queue.cpp, /linscp/include/linscp/Queue.h, /linscp/src/app/AppCore.cpp, /linscp/tests/test_queue.cpp
+SUMMARY:
+  Removed upstream WinSCP queue core reference after LinSCP pass 126 added native queue order/reorder behavior and earlier passes implemented the broader SQLite-backed queue command set.
+DETAILS TO REMEMBER:
+  - Upstream queue states included pending, connecting, processing, prompt, query, error, paused, done.
+  - Waiting items could move sooner/later or before another item; active items were guarded.
+  - Upstream exposed execute-now, delete, pause/resume, CPS limit, file-list/progress update, done-item retention, and user-action prompt/query handling.
+  - Upstream queue was coupled to Windows HANDLE/event/thread and terminal worker objects; do not port that architecture.
+DELETE SAFE BECAUSE:
+  LinSCP has a native Linux-friendly queue model with tests and CLI/GUI operations. The remaining useful behavior facts are summarized in removed-reference-summaries/core-queue-reference-summary.txt.
+RECOVERY:
+  Re-upload WinSCP master if exact upstream Queue.* code is needed again.
+
+DATE: 2026-05-04
+REFERENCE: source/core/Cryptography.* and source/core/Security.*
+DECISION: not-needed | replaced-by-linux-native | kept-summary-only
+LINSC P LOCATION: /linscp saved-session/INI/Argon2-oriented secret policy; future importer should be isolated if needed
+SUMMARY:
+  Removed upstream WinSCP crypto/security helper implementation references. They are not portable behavior targets for LinSCP and could tempt a future bot to copy legacy password obfuscation or PuTTY/OpenSSL glue.
+DETAILS TO REMEMBER:
+  - Do not port WinSCP simple password obfuscation into LinSCP.
+  - Do not use this as saved password storage design.
+  - If old WinSCP session import ever needs encrypted secret compatibility, implement a small isolated importer with tests or ask users to re-enter credentials.
+DELETE SAFE BECAUSE:
+  LinSCP should use Linux-native secret handling and the existing Argon2 direction, not upstream WinSCP/PuTTY internals.
+RECOVERY:
+  Re-upload WinSCP master if exact upstream crypto compatibility code is ever needed for a one-time importer.
+
+PASS 12 - Removed upstream core Terminal.* reference after LinSCP already had Linux-native session/terminal/connection-test/queue execution paths. Summary kept at porting-notes/removed-reference-summaries/core-terminal-reference-summary.txt. Do not resurrect PuTTY/TTerminal/WinAPI terminal orchestration unless the user explicitly asks to compare a specific behavior.
+
+Pass 13:
+- Deleted upstream Configuration.* and HierarchicalStorage.* from /porting.
+- Rationale: LinSCP has native config.ini/SQLite storage; upstream files were Windows/registry/PuTTY/FileZilla compatibility bait.
+- Added removed-reference-summaries/configuration-storage-summary.txt for future reference.
+Pass 14
+-------
+Removed upstream `source/core/Bookmarks.*` from `/porting` after confirming LinSCP already has native bookmark CLI, storage, profile export/import, and bookmark model code. Added `pass14-removed-files.txt` and `removed-reference-summaries/core-bookmarks-reference-summary.txt`.
+
+
+Pass 15
+-------
+Removed LocationProfiles.* after summarizing it. LinSCP already has native bookmark CLI/storage/profile support; future GUI bookmark polish should be built on LinSCP's SQLite store, not WinSCP VCL dialog code.
+
+Pass 16:
+- Deleted upstream core helper/scaffolding references Common.*, Exceptions.*, Global.*, NamedObjs.*, Option.*, Http.*, and NeonIntf.*.
+- Reason: LinSCP already has native equivalents/tests, and these upstream files are more likely to mislead a future bot than preserve portable feature behavior.
+- Left breadcrumb summary at porting-notes/removed-reference-summaries/core-utility-scaffolding-summary.txt.
+
+Pass 17 / final cleanup:
+- Removed stale breadcrumb snapshots that referenced files already deleted in later passes.
+- Removed source/core/FileInfo.* as Windows executable version-info/translation-table helper not needed by LinSCP.
+- Added PORTING_FINAL_STATUS.txt as the final read-first status for remaining references and do-not-port categories.
+
+Pass 127: added native LinSCP generate-url/session-generate-url and local-find, then deleted the remaining VCL forms tree and Windows synchronize controller from /porting after writing summaries.
+
+Pass 138: kept source/core/Script.* as edge-case reference only after adding native script-doctor/script-lint/script-preview in /linscp. Removed stale current-tree snapshots and duplicate START_HERE copy from /porting to reduce grep noise.
+
+
+PASS 148
+No upstream source file was deleted in this pass. LinSCP added a native session-import-plan command planner so future bots do not port WinSCP SessionData/SessionInfo import internals blindly.
+
+
+## Pass 153 update
+SessionInfo.* was removed after porting the remaining useful action-log XML behavior into LinSCP as `session-log-preview` / `action-log-preview`. Remaining source reference is now SessionData, RemoteFiles, FileMasks, CopyParam, FileOperationProgress, and TextsCore.
+Pass 154: removed source/core/FileOperationProgress.cpp/.h after adding LinSCP progress-state-preview, GUI action, self-test/AppCore coverage, and confirming native FileOperationProgress focused tests pass.

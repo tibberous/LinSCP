@@ -1,0 +1,18 @@
+LinSCP flat-root Makefile handoff
+
+After extraction, the expected shape is:
+
+  linscp/
+    Makefile
+    src/
+    include/
+    scripts/
+    tests/
+    linscp-gui
+    porting/
+
+Run exactly this from inside the extraction folder:
+
+  make
+
+Plain make runs the Fedora first-run path. It checks/install Fedora dependencies when dnf is available, builds the core, runs smoke checks, and launches the GUI when DISPLAY exists. The old nested linscp/linscp handoff shape is no longer valid.

@@ -1,0 +1,64 @@
+Pass 127 summary: removed remaining WinSCP VCL form implementation tree.
+
+Reason: these files were Windows/VCL dialog implementations, event handlers, and UI scaffolding. They are useful for feature naming and workflow inspiration, but unsafe as direct LinSCP port targets because LinSCP uses a native Linux CLI/core plus lightweight Tk GUI front end.
+
+Behavior already represented or newly ported in LinSCP:
+- GenerateUrl.* -> pass 127 generate-url/session-generate-url CLI behavior.
+- FileFind.* -> pass 127 local-find CLI behavior using LinSCP file-mask engine.
+- Copy/CopyParams/RemoteTransfer/Progress dialog concepts -> existing transfer/sync/queue options and progress output.
+- Login/SiteAdvanced/Authenticate/Preferences concepts -> existing session-save/session-info/session-doctor/settings/system-doctor paths.
+- Properties/Rights/Symlink/OpenDirectory/CreateDirectory concepts -> existing remote-properties, chmod, symlink, mkdir, open/session-open paths.
+
+Deleted files:
+source/forms/Authenticate.cpp
+source/forms/Authenticate.h
+source/forms/Copy.cpp
+source/forms/Copy.h
+source/forms/CopyLocal.cpp
+source/forms/CopyLocal.h
+source/forms/CopyParamCustom.cpp
+source/forms/CopyParamCustom.h
+source/forms/CopyParamPreset.cpp
+source/forms/CopyParamPreset.h
+source/forms/CopyParams.cpp
+source/forms/CopyParams.h
+source/forms/CreateDirectory.cpp
+source/forms/CreateDirectory.h
+source/forms/CustomCommand.cpp
+source/forms/CustomCommand.h
+source/forms/EditMask.cpp
+source/forms/EditMask.h
+source/forms/FileFind.cpp
+source/forms/FileFind.h
+source/forms/FileSystemInfo.cpp
+source/forms/FileSystemInfo.h
+source/forms/FullSynchronize.cpp
+source/forms/FullSynchronize.h
+source/forms/GenerateUrl.cpp
+source/forms/GenerateUrl.h
+source/forms/Login.cpp
+source/forms/Login.h
+source/forms/OpenDirectory.cpp
+source/forms/OpenDirectory.h
+source/forms/Preferences.cpp
+source/forms/Preferences.h
+source/forms/Progress.cpp
+source/forms/Progress.h
+source/forms/Properties.cpp
+source/forms/Properties.h
+source/forms/RemoteTransfer.cpp
+source/forms/RemoteTransfer.h
+source/forms/Rights.cpp
+source/forms/Rights.h
+source/forms/SelectMask.cpp
+source/forms/SelectMask.h
+source/forms/SiteAdvanced.cpp
+source/forms/SiteAdvanced.h
+source/forms/Symlink.cpp
+source/forms/Symlink.h
+source/forms/Synchronize.cpp
+source/forms/Synchronize.h
+source/forms/SynchronizeChecklist.cpp
+source/forms/SynchronizeChecklist.h
+source/forms/SynchronizeProgress.cpp
+source/forms/SynchronizeProgress.h

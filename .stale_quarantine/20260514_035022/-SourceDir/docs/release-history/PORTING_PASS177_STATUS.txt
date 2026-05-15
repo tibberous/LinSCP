@@ -1,0 +1,18 @@
+LinSCP pass 177 status
+
+Version: 0.177.0
+Schema metadata: 177
+
+Added ship-proof-certificate / proof-certificate / release-certificate / ship-certificate / final-proof-certificate.
+
+Purpose:
+- Treat the proof bundle as the final release proof object.
+- Check the proof folder manifest, live proof audit, GUI proof audit, version/schema audit, and source-port audit together.
+- Emit certificate-state=certified only when source porting is complete and both live SSH/SFTP and GUI proof logs are present and passing.
+- Emit certificate-state=pending-proof for a structurally ready bundle that has not yet been run.
+- Support --require-logs / --strict to fail until real proof logs exist.
+- Support --write PATH to save SHIP_PROOF_CERTIFICATE.txt.
+
+Validation notes:
+- Source porting remains finished: /porting/source is 0 files / 0 lines.
+- The command intentionally does not fake live proof; missing logs remain blockers in strict mode.

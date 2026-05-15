@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<applicationManifest>
+  <productName>CutiePy</productName>
+  <fileDescription>Desktop LLM client for ChatGPT, Claude, Gemini, Azure OpenAI, Copilot, and Ollama.</fileDescription>
+  <companyName>CutiePy</companyName>
+  <author>CutiePy</author>
+  <copyright>Copyright © 2026 CutiePy. All rights reserved.</copyright>
+  <license>Proprietary</license>
+  <homepage>https://www.triodesktop.com</homepage>
+  <fileVersion>1.0.0.0</fileVersion>
+  <productVersion>1.0.0.0</productVersion>
+  <internalName>CutiePy</internalName>
+  <originalFilename>CutiePy.exe</originalFilename>
+  <trademarks>CutiePy</trademarks>
+</applicationManifest>

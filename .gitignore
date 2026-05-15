@@ -1,0 +1,39 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+logs/VALIDATION_*.txt
+logs/VALIDATION_*.md
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+debug.log
+run.log
+logs/
+
+# Secrets / config
+*.secret
+*.env
+config.ini
+*api_key*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# linscp-specific
+build/
+linscp-build.log
+linscp.sqlite3
+linscp.sqlite3-shm
+linscp.sqlite3-wal
+auto.ps1.bak-*
+auto.ps1.broken-*
+
+# Build / dist
+node_modules/
+dist/

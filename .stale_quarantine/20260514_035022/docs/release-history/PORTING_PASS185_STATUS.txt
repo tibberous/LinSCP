@@ -1,0 +1,26 @@
+LinSCP pass 185 status
+=======================
+
+Summary
+-------
+Pass 185 does not reopen or restage the zip. The current working version stays open in /linscp/linscp and the final handoff zip is rebuilt from that live tree only.
+
+Changed
+-------
+- Bumped core version to 0.185.0.
+- Bumped schema metadata to 185.
+- Added release-workspace-audit.
+- Added aliases: workspace-audit, cwv-audit, handoff-workspace-audit, no-restage-audit.
+- Added GUI Release Workspace Audit action/button.
+- Added RELEASE_WORKSPACE_AUDIT.txt generation.
+
+Policy recorded by the new command
+----------------------------------
+- Leave the current working version open between passes.
+- Do not unzip/restage again unless a new uploaded zip replaces the CWV.
+- Rebuild the final handoff zip from the open CWV only.
+
+Port state
+----------
+- /porting/source remains retired at 0 files / 0 lines.
+- Live SSH/SFTP proof and visible clean GUI open/connect/list proof remain the real ship blockers.

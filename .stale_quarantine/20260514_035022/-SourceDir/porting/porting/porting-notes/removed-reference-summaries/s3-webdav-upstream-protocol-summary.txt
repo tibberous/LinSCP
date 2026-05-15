@@ -1,0 +1,28 @@
+# Removed upstream S3/WebDAV protocol references — pass 19
+
+Removed files:
+- source/core/S3FileSystem.cpp
+- source/core/S3FileSystem.h
+- source/core/WebDAVFileSystem.cpp
+- source/core/WebDAVFileSystem.h
+
+Why removed:
+LinSCP already has project-owned native Linux/curl-backed S3 and WebDAV behavior in /linscp. The upstream WinSCP files were useful as a feature checklist, but keeping them in /porting now risks a future codebot trying to transplant WinSCP/Windows/third-party integration details instead of improving LinSCP's native backend.
+
+Do not port:
+- WinSCP-specific S3/WebDAV class structure line-by-line.
+- Old HTTP/WebDAV library glue.
+- Windows/VCL assumptions.
+- Any upstream credential/password-storage behavior.
+
+Where to work instead:
+- /linscp/src/app/AppCore.cpp for CLI/session/queue integration.
+- /linscp/src/core/S3FileSystem.cpp and .h for LinSCP's native S3 backend.
+- /linscp/src/core/WebDAVFileSystem.cpp and .h for LinSCP's native WebDAV backend.
+- /linscp/tests for protocol, queue, and dry-run coverage.
+
+What remains useful conceptually:
+Use upstream help/resource wording only for user-facing behavior parity ideas such as protocol names, transfer options, and high-level docs. If a later bot truly needs exact upstream S3/WebDAV internals, re-upload the original WinSCP master zip and inspect it outside /linscp.
+
+Remaining textual references:
+Some remaining WinSCP behavior files still include or mention S3FileSystem/WebDAVFileSystem class names because they are upstream reference files, not compile targets. Treat those references as vocabulary only. Do not restore the deleted upstream source just to satisfy includes inside /porting.

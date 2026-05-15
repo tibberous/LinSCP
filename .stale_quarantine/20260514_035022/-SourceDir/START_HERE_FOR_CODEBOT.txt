@@ -1,0 +1,19 @@
+LinSCP current working version
+
+Human first-run command:
+
+  make
+
+Pass 189 flattened the handoff. The extracted zip root should be:
+
+  linscp/Makefile
+  linscp/src/
+  linscp/include/
+  linscp/scripts/
+  linscp/tests/
+  linscp/porting/
+
+Do not reintroduce the old linscp/linscp nested handoff. Build/test/package from this flat root.
+
+Core source port status: /porting/source is retired and should remain 0 files / 0 lines.
+Remaining real ship blockers: live SSH/SFTP proof and visible Fedora GUI open/connect/list proof.

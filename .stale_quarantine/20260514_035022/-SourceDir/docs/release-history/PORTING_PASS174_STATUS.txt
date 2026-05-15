@@ -1,0 +1,17 @@
+pass174: GUI proof smoke path added; source port remains complete.
+
+Changed:
+- version 0.174.0
+- schema metadata 174
+- added gui-proof-script / gui-smoke-script / gui-proof / clean-gui-smoke
+- added linscp-gui --smoke and --smoke-log support
+- added GUI button/menu entry for GUI Proof
+- ship-proof-audit now recognizes real live-test-report success and GUI smoke pass logs instead of always treating proof as impossible
+
+Port count:
+- /porting/source: 0 files / 0 lines
+- native C++/header/test lines at handoff: 37,258
+
+Not proven in this container:
+- real SSH/SFTP server upload/download/list/delete/chmod/rename proof
+- clean Linux desktop visible GUI open/connect/list proof

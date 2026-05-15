@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 240
+target-version = "py311"
+exclude = ["vendor", "typings", "website", ".ruff_cache", "reports", "docs/reference/legacy_hooks_from_claude"]
+
+[tool.ruff.lint]
+ignore = [
+    "E401", # large legacy import blocks are split gradually
+    "E402", # launcher performs early CLI handling before heavy imports
+    "E701", # legacy one-line control flow in generated/monolithic surfaces
+    "E702",
+    "E731",
+    "F401", # exported globals/optional imports used reflectively by split modules
+    "F405", # compatibility star-import bridge in legacy split areas
+    "F541",
+    "F811", # deliberate late monkey-bind/compatibility replacement points
+    "F841",
+]

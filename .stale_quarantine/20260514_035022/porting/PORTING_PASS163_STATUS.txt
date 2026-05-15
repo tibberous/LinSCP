@@ -1,0 +1,21 @@
+# LinSCP Pass 163 Status
+
+Pass 163 is a post-port live-proof hardening pass.
+
+Added to /linscp:
+- live-test-script
+- live-smoke-script
+- integration-test-script
+- sftp-live-script
+- live-smoke-plan
+
+Purpose:
+- Generate a dry-run shell script for the first live SSH/SFTP smoke test.
+- Preserve the safe doctor/plan flow from pass 162 but turn it into a reproducible script.
+- Keep real network execution opt-in through --real; default remains --dry-run.
+
+Porting source status:
+- /porting/source remains fully retired: 0 files / 0 lines.
+- No upstream WinSCP source was reintroduced.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

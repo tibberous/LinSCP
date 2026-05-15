@@ -1,0 +1,11 @@
+LinSCP ship proof audit
+version=LinSCP core runner 0.173.0
+porting-pass=173
+porting-source-files-left=0
+porting-source-lines-left=0
+source-port=complete
+release-readiness=ok
+ship-proof-state=proof-pending
+ship-blocker-count=2
+ship-blocker.01=live SSH/SFTP upload/download/list/delete/chmod/rename proof pending
+ship-blocker.02=clean Linux GUI install/open/connect/list smoke proof pending

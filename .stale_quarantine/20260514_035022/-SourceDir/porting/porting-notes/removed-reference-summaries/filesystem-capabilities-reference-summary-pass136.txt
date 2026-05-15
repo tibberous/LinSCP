@@ -1,0 +1,11 @@
+# FileSystems.* reference retired in pass 136
+
+Removed from `/porting/source/core` after LinSCP gained native protocol/filesystem capability preview.
+
+Useful behavior preserved:
+- File system backends advertise capability differences.
+- SSH-family protocols support known-host and identity-file concepts.
+- curl-backed protocols use curl rather than PuTTY/Neon/FileZilla internals.
+- S3 is object storage, so chmod/symlink/mkdir semantics do not map directly.
+
+Do not port WinSCP's VCL/PuTTY filesystem abstraction directly. Extend LinSCP's native `protocol-capabilities` model instead.

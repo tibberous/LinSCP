@@ -1,0 +1,26 @@
+LinSCP release signoff
+release-signoff=start
+LinSCP core runner 0.180.0
+porting-pass=180
+porting-source-files-left=0
+porting-source-lines-left=0
+bundle-dir=build/ship-proof-bundle
+gate.01-version-schema=ok binary version and schema metadata match pass 180
+gate.02-source-port=ok /porting/source remains retired at 0 files / 0 lines
+gate.03-finish-line=ok known ship blockers are explicitly reported instead of hidden
+gate.04-proof-folder=ok proof bundle folder is generated and executable-ready
+gate.05-certificate=warn certificate-state=pending-proof
+gate.06-release-manifest=ok release manifest command passes in current proof mode
+gate.07-release-checklist=ok release checklist command passes in current proof mode
+version-schema-audit-exit=0
+post-port-audit-exit=0
+finish-line-audit-exit=0
+ship-proof-folder-audit-exit=0
+ship-proof-certificate-exit=0
+release-manifest-exit=0
+release-checklist-exit=0
+certificate-state=pending-proof
+release-signoff-state=pending-live-proof
+next.01=./linscp ship-proof-bundle sftp://USER@HOST/tmp --dir build/ship-proof-bundle --force --real
+next.02=bash build/ship-proof-bundle/run-all-proof.sh
+next.03=./linscp release-signoff --bundle build/ship-proof-bundle --require-proof --write build/LINSCP_RELEASE_SIGNOFF.txt

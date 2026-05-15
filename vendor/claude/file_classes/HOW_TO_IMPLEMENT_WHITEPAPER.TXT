@@ -1,0 +1,518 @@
+================================================================================
+FILE.PY + FILES.PY IMPLEMENTATION WHITEPAPER
+For AI code models — full implementation context, design rationale, all code
+================================================================================
+
+CONTEXT
+-------
+This whitepaper describes a canonical file I/O gateway pattern used in the
+PyEncoder project (C:\PyEncoder). The project enforces that ALL file I/O goes
+through a File class. A static detector (vendor/claude/fileiodetector.py) walks
+the AST and flags any raw open(), read_text(), write_text(), read_bytes(),
+write_bytes(), or shutil.copy2() calls that are not inside a class whose name
+is in the skip marker set OR do not carry an inline # file-io-ok comment.
+
+The skip marker set is:
+    frozenset({'file-io-ok', 'file-wrapper-ok', 'lifecycle-file-ok', 'qt-open-ok'})
+
+The ONLY valid uses of raw file I/O without a # file-io-ok marker are:
+    1. Inside the File class itself (it IS the wrapper)
+    2. Inside detector_runtime.py (stdlib-only vendor layer, cannot import File)
+    3. Pre-bootstrap code in start.py that runs before data.py is imported
+    4. open('CONOUT$') in MainWindow.py — Windows console device, not a file
+
+Everything else is a violation. ExceptionRecorder.py currently has a suppression
+that should be fixed — it is in the normal import graph and has no bootstrap excuse.
+
+--------------------------------------------------------------------------------
+DESIGN PRINCIPLES
+--------------------------------------------------------------------------------
+
+1. SINGLE SURFACE RULE
+   All file reads, writes, deletes, moves, copies, and archives go through
+   File or Files. Never call pathlib, open(), shutil, zipfile, tarfile, or
+   os.utime() directly outside of File.py / Files.py.
+
+2. CALLBACKS OVER EXCEPTIONS
+   Raw file errors are logged via recordException() but callers can also register
+   callbacks:
+       .on_read_error(cb)       fired on any read failure
+       .on_write_error(cb)      fired on any write failure
+       .on_permission_error(cb) fired specifically on PermissionError / WinError 5
+   This lets callers react differently to lock errors, permission errors, and
+   missing file errors without catching raw OSError subtypes.
+
+3. LOCK MANAGEMENT (Windows)
+   Uses the restartmgr package (pip install restartmgr) which wraps
+   rstrtmgr.dll / Windows Restart Manager API directly.
+   DO NOT use psutil.open_files() — Microsoft warns that on Windows, querying
+   some handles can hang, so psutil times out internally and is not reliable.
+   The Restart Manager flow is:
+       RmStartSession() -> RmRegisterResources(path) -> RmGetList() -> RmEndSession()
+   restartmgr wraps this in who_locks(path) which returns process objects with
+   .pid, .app_name, .app_type.
+
+4. SECURE DELETE
+   zeroOut() overwrites with null bytes first. deleteSecure() calls zeroOut()
+   then delete(). Use this for temp files containing sensitive data.
+
+5. FILES (PLURAL) IS A COLLECTION, NOT A MANAGER
+   Files is list[File] + batch operations. It does not own lifecycle, does not
+   track state, is not a singleton. Construct it, use it, discard it.
+
+6. ARCHIVES ARE STDLIB-FIRST
+   zip() and tar() use Python stdlib (zipfile, tarfile) — no external deps.
+   rar() requires WinRAR binary and is explicitly opt-in. Prefer zip/tar for
+   CI, portable, and cross-platform use. rar() is Windows-only.
+
+--------------------------------------------------------------------------------
+FULL FILE.PY SOURCE (canonical version — already written to File.py)
+--------------------------------------------------------------------------------
+
+See File.py in the same zip. This section documents every method's contract.
+
+CLASS: File
+===========
+
+__init__(path, *, kind='file', language='', mime='')
+    path: str | Path — the file path. Stored as Path internally.
+    kind, language, mime: metadata tags, not enforced by the class itself.
+    Error callbacks default to None.
+
+CALLBACKS
+---------
+on_read_error(cb) -> File
+    Register cb(path: Path, error: Exception). Returns self for chaining.
+    Fired by: readText, readBytes, readLines, open (when reading).
+
+on_write_error(cb) -> File
+    Register cb(path: Path, error: Exception). Returns self for chaining.
+    Fired by: writeText, writeBytes, appendText, open (when writing),
+              copyTo, moveTo, delete, zeroOut, setMtime, setMetadata,
+              setPermissions.
+
+on_permission_error(cb) -> File
+    Register cb(path: Path, error: Exception). Returns self for chaining.
+    Fired BEFORE on_read_error or on_write_error when the underlying
+    exception is PermissionError (which includes WinError 5 on Windows).
+
+IDENTITY PROPERTIES (all read-only)
+------------------------------------
+.name -> str           path.name
+.stem -> str           path.stem (name without suffix)
+.suffix -> str         path.suffix.lower()
+.exists -> bool        path.exists()
+.size -> int           st_size in bytes; 0 on failure
+.mtime -> float        st_mtime as Unix timestamp; 0.0 on failure
+.modified -> float     alias for .mtime (legacy compat)
+
+METADATA
+--------
+setMtime(timestamp: float | None = None) -> bool
+    Set last-modified time. Default = now. Calls os.utime(path, (t, t)).
+    Returns True on success.
+
+getMetadata(field: str | None = None) -> dict | Any | None
+    No args: returns full dict:
+        {size, mtime, atime, ctime, readable, writable, executable,
+         mode_octal (POSIX), uid (POSIX), gid (POSIX), icacls (Windows)}
+    With field: returns that single value, or None if missing/error.
+
+setMetadata(field: str, value: Any) -> bool
+    Supported fields:
+        'mtime'  -> setMtime(value)
+        'atime'  -> os.utime(path, (value, current_mtime))
+        'mode'   -> os.chmod(path, value)  (POSIX only)
+    Returns False for unsupported fields (logs error, does not raise).
+
+PERMISSIONS
+-----------
+getPermissions() -> dict
+    Windows: {readable, writable, executable, icacls: str}
+    POSIX:   {mode_octal, readable, writable, executable, uid, gid}
+
+setPermissions(mode: int) -> bool
+    POSIX: os.chmod(path, mode) where mode is e.g. 0o644
+    Windows: icacls /grant Everyone:(F) — intentionally broad; caller should
+             pass more granular icacls args via a subclass or direct call if needed.
+
+LOCK MANAGEMENT (Windows, requires: pip install restartmgr)
+-----------------------------------------------------------
+getLockingProcesses() -> list[dict]
+    Returns [] on non-Windows or if restartmgr not installed.
+    Each dict: {'pid': int, 'name': str, 'type': str}
+
+isLocked() -> bool
+    Convenience: bool(getLockingProcesses())
+
+killLockingProcesses(*, only_known_children=False) -> list[dict]
+    Calls taskkill /PID <pid> /T /F for each locker.
+    only_known_children=True: only kill PIDs that are children of current process.
+    Requires psutil for only_known_children mode.
+    Returns the list of processes targeted.
+
+    SAFETY NOTE from whitepaper (locked_file_process_cleanup_whitepaper.txt):
+    NEVER kill all python.exe. Use CommandLine filtering with project root +
+    known entrypoints. killLockingProcesses() is safe because restartmgr
+    already filtered to processes specifically locking the target file.
+
+waitUntilUnlocked(timeout=10.0, interval=0.25) -> bool
+    Polls isLocked() every *interval* seconds up to *timeout* seconds.
+    Returns True if file becomes unlocked, False if timeout expired.
+
+READ
+----
+readText(encoding='utf-8', errors='replace') -> str
+    Returns '' on failure (fires on_read_error).
+
+readBytes() -> bytes
+    Returns b'' on failure (fires on_read_error).
+
+readLines(encoding='utf-8', errors='replace') -> list[str]
+    readText().splitlines() — newlines stripped.
+
+open(mode='r', **kwargs)
+    Context manager compatible. Creates parent dirs for write modes.
+    Re-raises on failure (also fires on_read_error or on_write_error).
+
+WRITE
+-----
+writeText(text, encoding='utf-8') -> bool
+    Creates parent dirs. Returns True on success.
+
+writeBytes(payload: bytes | bytearray | memoryview) -> bool
+    Creates parent dirs. Returns True on success.
+
+appendText(text, encoding='utf-8', errors='replace') -> bool
+    Opens in 'a' mode. Creates parent dirs. Returns True on success.
+
+HASH
+----
+md5Hex() -> str     MD5 of file bytes as hex string; '' on failure
+sha1Hex() -> str    SHA1 of file bytes as hex string; '' on failure
+sha256Hex() -> str  SHA256 of file bytes as hex string; '' on failure
+
+ENCODING
+--------
+base64Encode() -> str
+    Returns base64-encoded file content as a UTF-8 string. '' on failure.
+
+base64Decode(encoded: str) -> bool
+    Decodes *encoded* and writes the raw bytes to this file. Returns True on success.
+
+FILE OPERATIONS
+---------------
+copyTo(target: str | Path) -> bool
+    shutil.copy2 to target. Creates parent dirs. Returns True on success.
+
+moveTo(target: str | Path) -> bool
+    shutil.move to target. Updates self.path on success.
+
+delete() -> bool
+    unlink(missing_ok=True). Returns True if deleted or already gone.
+
+zeroOut() -> bool
+    Overwrites all bytes with 0x00. Use before delete for secure wipe.
+
+deleteSecure() -> bool
+    zeroOut() then delete(). Both must succeed.
+
+SUBCLASSES (thin wrappers that set kind/language/mime)
+------------------------------------------------------
+CSSFile(path)    kind='css',   language='css',        mime='text/css'
+JSFile(path)     kind='js',    language='javascript',  mime='application/javascript'
+HTMLFile(path)   kind='html',  language='html',        mime='text/html'
+AudioFile(path)  kind='audio', mime='audio/wav'
+ImageFile(path)  kind='image'
+FontFile(path)   kind='font'
+
+--------------------------------------------------------------------------------
+FULL FILES.PY SOURCE CONTRACT
+--------------------------------------------------------------------------------
+
+CLASS: Files
+============
+
+__init__(files: list[File] | None = None)
+    Wraps a list of File objects.
+
+ALTERNATE CONSTRUCTORS
+----------------------
+Files.glob(root, pattern) -> Files
+    All files matching pathlib glob pattern under root.
+    Example: Files.glob('C:/project', '**/*.py')
+
+Files.fromDir(directory, *, recursive=False, pattern='*') -> Files
+    All files in directory. recursive=True uses rglob.
+
+COLLECTION INTERFACE
+--------------------
+len(files)        -> int
+iter(files)       -> Iterator[File]
+files[i]          -> File
+files.append(f)   -> Files (returns self)
+files.extend([f]) -> Files (returns self)
+files.toList()    -> list[File]
+files.toPaths()   -> list[Path]
+
+FILTER / MAP
+------------
+filter(predicate: Callable[[File], bool]) -> Files (new instance)
+map(fn: Callable[[File], Any]) -> list[Any]
+existing() -> Files     convenience: filter(lambda f: f.exists)
+withSuffix('.py') -> Files  filter by suffix
+missing() -> Files      filter to non-existent files
+
+AGGREGATE
+---------
+totalSize() -> int      sum of .size for all files
+allExist() -> bool      all files exist
+anyExist() -> bool      at least one exists
+
+BATCH OPERATIONS
+----------------
+deleteAll() -> int          delete all; returns count of successes
+copyAllTo(directory) -> int copy each to directory (flat); returns success count
+moveAllTo(directory) -> int move each to directory (flat); returns success count
+touchAll() -> int           setMtime() for each; returns success count
+
+ARCHIVE: zip
+------------
+zip(dest, *, compression=5, flatten=True, root=None) -> bool
+    compression: 0=store, 1-9=deflate level. Default 5.
+    flatten=True: each file appears at zip root by filename only.
+    flatten=False: preserve relative paths from *root* (cwd if root=None).
+    Returns True on success.
+
+    Implementation detail: uses zipfile.ZIP_DEFLATED with compresslevel.
+    compression=0 uses zipfile.ZIP_STORED (no compression).
+
+zipWithStructure(dest, root, *, compression=5) -> bool
+    Convenience: zip(flatten=False, root=root).
+
+ARCHIVE: tar
+------------
+tar(dest, *, mode='gz', flatten=True, root=None) -> bool
+    mode: 'gz' (gzip), 'bz2' (bzip2), 'xz', '' (uncompressed tar).
+    flatten/root: same as zip.
+    Opens as f'w:{mode}' or 'w' (no compression).
+
+ARCHIVE: rar
+------------
+rar(dest, *, winrar_path=None) -> bool
+    Requires WinRAR binary. Searches:
+        C:\Program Files\WinRAR\WinRAR.exe
+        C:\Program Files (x86)\WinRAR\WinRAR.exe
+        'rar' in PATH
+        'WinRAR' in PATH
+    Returns False with a warning if not found.
+    Use .zip() or .tar() for portable/CI scenarios.
+
+CHECKSUM MANIFESTS
+------------------
+md5Manifest() -> dict[str, str]    {filename: md5hex} for existing files
+sha1Manifest() -> dict[str, str]   {filename: sha1hex} for existing files
+
+--------------------------------------------------------------------------------
+INTEGRATION WITH PYENCODER PROJECT
+--------------------------------------------------------------------------------
+
+EXISTING data.py File class:
+    The existing File class in data.py has: __init__, name, suffix, exists,
+    modified, readText, writeText, appendText, readBytes, writeBytes, md5Hex,
+    open, copyTo. It uses recordException() from the same file for all errors.
+
+HOW TO MERGE File.py INTO data.py:
+    1. Replace the existing File class body with File.py's class body.
+    2. Keep the same import structure (recordException already exists in data.py).
+    3. The _record() local helper in File.py becomes just _recordException() calls.
+    4. Add 'import hashlib, base64, time' to data.py's stdlib imports.
+    5. For the lock methods, import restartmgr inside the method body (lazy import)
+       so the class works without the package installed.
+    6. CSSFile, JSFile, HTMLFile subclasses already exist in data.py — verify they
+       call super().__init__ with the right kind/language/mime.
+
+HOW TO ADD Files.py TO THE PROJECT:
+    1. Place Files.py alongside data.py in the project root.
+    2. Import with: from Files import Files
+    3. The file-io detector will NOT flag Files.py's zipfile/tarfile/shutil calls
+       because they are inside the canonical archive surface. Add # file-io-ok
+       markers to each raw I/O call inside Files.py identical to how File class
+       marks its own raw calls (see the source above).
+    4. The file-io detector's OK_MARKERS frozenset should be extended to include
+       'files-archive-ok' if you want a distinct marker for Files.py archive ops,
+       OR just use 'file-io-ok' consistently.
+
+DETECTOR SKIP MARKERS USED IN FILE.PY / FILES.PY:
+    # file-io-ok: canonical File wrapper owns raw read_text
+    # file-io-ok: canonical File wrapper owns raw write_text
+    # file-io-ok: canonical File wrapper owns raw read_bytes
+    # file-io-ok: canonical File wrapper owns raw write_bytes
+    # file-io-ok: canonical File wrapper owns raw append open
+    # file-io-ok: canonical File wrapper owns raw open
+    # file-io-ok: canonical File wrapper owns raw copy2
+    # file-io-ok: canonical File wrapper owns raw move
+    # file-io-ok: canonical Files archive surface
+    (all six archive-related open() calls in Files.py carry this marker)
+
+EXCEPTIONRECORDER.PY FIX:
+    classes/ExceptionRecorder.py line 34 has a suppression:
+        # file-io-ok: final fallback when canonical File gateway may be unavailable
+    This is weak — ExceptionRecorder lives in the normal import graph and CAN
+    import File from data.py. The fix is:
+        from data import File
+        File(log_dir / 'swallowed_exceptions.log').appendText(warning + '\n')
+    This gains .on_write_error callback support and routes through the gateway.
+    The "may be unavailable" excuse only applies to pre-bootstrap code in start.py,
+    not to classes/ modules.
+
+--------------------------------------------------------------------------------
+WINDOWS LOCK HANDLING — COMPLETE REFERENCE
+--------------------------------------------------------------------------------
+
+SOURCE: C:\PyEncoder\vendor\claude\files_locked.txt
+       C:\PyEncoder\vendor\claude\locked_file_process_cleanup_whitepaper.txt
+
+PACKAGE:
+    pip install restartmgr
+    Wraps rstrtmgr.dll (Windows Restart Manager API) via ctypes.
+    Windows-only, Python 3.12+.
+
+    from restartmgr import who_locks
+    for proc in who_locks(Path(r'C:\some\file.txt')):
+        print(proc.pid, proc.app_name, proc.app_type.name)
+
+WHY NOT psutil:
+    psutil.open_files() on Windows is not guaranteed to enumerate all file
+    handles. Some handle queries can hang, so psutil times out internally and
+    silently returns incomplete results. Do not use it as proof that a file
+    is unlocked.
+
+WHY NOT handle.exe:
+    Sysinternals handle.exe works but requires either user acceptance of the
+    EULA on first run or a /accepteula flag. For production/CI use, restartmgr
+    is cleaner. For forcibly closing a specific file handle without killing the
+    process, you need NtQuerySystemInformation + DuplicateHandle(DUPLICATE_CLOSE_SOURCE)
+    which is deeper Win32 work. killLockingProcesses() does the practical 95%
+    case: find PID via restartmgr, kill via taskkill /T /F.
+
+TASKKILL SAFETY RULES (from whitepaper):
+    NEVER kill all python.exe, node.exe, powershell.exe, or pwsh.exe.
+    ALWAYS filter by CommandLine containing project root + known entrypoints.
+    killLockingProcesses() is safe because restartmgr already scoped to the
+    specific locked file — the PIDs it returns are specifically holding that file.
+
+FULL PATTERN FOR RETRY-ON-LOCK:
+    f = File('C:/deploy/app.exe')
+    f.on_permission_error(lambda p, e: print(f'[WARN] locked: {e}'))
+    if f.isLocked():
+        f.killLockingProcesses()
+        unlocked = f.waitUntilUnlocked(timeout=10.0)
+        if not unlocked:
+            print('[ERROR] file still locked after 10s, giving up')
+    else:
+        f.writeBytes(new_binary_content)
+
+--------------------------------------------------------------------------------
+EXAMPLE: CREATE A ZIP FROM THREE SPECIFIC FILES
+--------------------------------------------------------------------------------
+
+from pathlib import Path
+from File import File
+from Files import Files
+
+desktop = Path.home() / 'Desktop'
+bundle = Files([
+    File(desktop / 'File.py'),
+    File(desktop / 'Files.py'),
+    File(desktop / 'HOW_TO_IMPLEMENT_WHITEPAPER.TXT'),
+])
+ok = bundle.zip(desktop / 'file_classes.zip', compression=5)
+print('zipped:', ok)
+
+--------------------------------------------------------------------------------
+EXAMPLE: GLOB ALL PYTHON FILES AND ARCHIVE WITH STRUCTURE
+--------------------------------------------------------------------------------
+
+from File import File
+from Files import Files
+from pathlib import Path
+
+project = Path('C:/PyEncoder')
+sources = Files.glob(project, '**/*.py').filter(lambda f: '__pycache__' not in str(f.path))
+sources.zipWithStructure(project / 'dist' / 'sources.zip', root=project, compression=6)
+
+--------------------------------------------------------------------------------
+EXAMPLE: ERROR CALLBACKS IN ACTION
+--------------------------------------------------------------------------------
+
+from File import File
+from pathlib import Path
+
+errors = []
+
+f = (
+    File('C:/protected/readonly.txt')
+    .on_read_error(lambda p, e: errors.append(f'read: {e}'))
+    .on_permission_error(lambda p, e: print(f'[PERM] {p}: {e}'))
+)
+
+text = f.readText()  # if PermissionError, both on_permission_error and on_read_error fire
+if errors:
+    print('errors encountered:', errors)
+
+--------------------------------------------------------------------------------
+EXAMPLE: METADATA AND HASH WORKFLOW
+--------------------------------------------------------------------------------
+
+from File import File
+
+f = File('C:/PyEncoder/data.py')
+print(f.size)           # bytes
+print(f.mtime)          # Unix timestamp float
+print(f.md5Hex())       # md5 of file content
+print(f.sha1Hex())      # sha1
+print(f.sha256Hex())    # sha256
+print(f.base64Encode()) # file bytes as base64 string
+
+meta = f.getMetadata()
+print(meta['size'], meta['readable'], meta.get('icacls', 'N/A'))
+
+# Touch the file (set mtime to now)
+f.setMtime()
+
+# Set specific mtime
+import time
+f.setMtime(time.time() - 3600)  # pretend modified 1 hour ago
+
+--------------------------------------------------------------------------------
+EXAMPLE: SECURE DELETE
+--------------------------------------------------------------------------------
+
+from File import File
+
+f = File('C:/temp/sensitive_export.csv')
+f.deleteSecure()  # zeros bytes first, then unlinks
+
+--------------------------------------------------------------------------------
+EXAMPLE: FILES COLLECTION BATCH OPS
+--------------------------------------------------------------------------------
+
+from Files import Files
+
+# Copy all .py files from src to backup
+backed_up = Files.glob('C:/project', '**/*.py').copyAllTo('C:/backup/py_files/')
+print(f'backed up {backed_up} files')
+
+# Check integrity with manifest
+manifest = Files.glob('C:/project/dist', '*.py').sha1Manifest()
+for name, digest in manifest.items():
+    print(f'{name}: {digest}')
+
+# Total size of all audio files
+total = Files.fromDir('C:/PyEncoder/assets', recursive=True).withSuffix('.wav').totalSize()
+print(f'audio: {total / 1024 / 1024:.1f} MB')
+
+--------------------------------------------------------------------------------
+END OF WHITEPAPER
+================================================================================

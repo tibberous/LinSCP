@@ -1,0 +1,29 @@
+LinSCP Ship Proof Folder Audit
+==============================
+
+Command:
+  ./linscp ship-proof-folder-audit build/ship-proof-bundle --strict
+
+Purpose:
+  Confirm the generated final proof bundle is structurally ready before running the last live SSH/SFTP + GUI proof workflow.
+
+Pass 176 added:
+  ship-proof-folder-audit
+  proof-folder-audit
+  proof-bundle-audit
+  release-proof-folder-audit
+  ship-proof-manifest
+
+Expected bundle files:
+  README.txt
+  run-all-proof.sh
+  verify-ship-proof.sh
+  gui-smoke.sh
+  live-smoke-bundle/live-smoke.sh
+
+Optional proof files after running the bundle:
+  live-smoke-bundle/live-smoke.log
+  gui-smoke.log
+  SHIP_PROOF_AUDIT.txt
+
+Use --require-logs only after running run-all-proof.sh. Without the real logs, the command should correctly warn/fail instead of pretending the release is proven.

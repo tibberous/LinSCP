@@ -1,0 +1,13 @@
+LinSCP release evidence pack command
+
+Command:
+  ./linscp release-evidence-pack --bundle build/ship-proof-bundle --dir build/release-evidence --force
+
+Purpose:
+  Gather the generated proof bundle scripts, optional live/GUI proof logs, folder audit, certificate, manifest, checklist, signoff, and a README into one evidence directory for final release review.
+
+Strict proof command:
+  ./linscp release-evidence-pack --bundle build/ship-proof-bundle --dir build/release-evidence --force --require-proof
+
+Expected current state:
+  pending-live-proof until the generated live SSH/SFTP smoke and GUI smoke logs are produced on a real proof machine.

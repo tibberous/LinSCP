@@ -1,0 +1,21 @@
+LinSCP auto.ps1 Docker build/run behavior
+
+This repo root auto.ps1 is the bootloader and payload updater.
+
+Expected flow:
+1. Find the newest LinSCP zip, or the exact -ZipName if supplied.
+2. Extract it to C:\LinSCP.
+3. Preserve local-only [GitHub] config.ini settings without printing tokens.
+4. Quarantine stale wrong-project root files such as start.py and cutiepy.py.
+5. Delete the exact zip it extracted unless -KeepZip is supplied.
+6. Write .auto_docker_inner.sh into C:\LinSCP.
+7. Run:
+   docker rm -f nscp_box
+   docker run --rm -it --name nscp_box --mount "type=bind,source=C:\LinSCP,target=/work" -w /work debian:stable bash /work/.auto_docker_inner.sh
+8. Inside Docker, .auto_docker_inner.sh runs ./build.sh, logs the result, and then leaves you inside bash.
+
+Logs:
+- debug.log
+- run.log
+- .auto_docker_inner.log
+- linscp-build.log

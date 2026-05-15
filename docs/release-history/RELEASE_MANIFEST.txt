@@ -1,0 +1,27 @@
+LinSCP release manifest
+release-manifest=start
+LinSCP core runner 0.180.0
+porting-pass=180
+porting-source-files-left=0
+porting-source-lines-left=0
+bundle-dir=build/ship-proof-bundle
+version-schema-audit-exit=0
+post-port-audit-exit=0
+ship-proof-folder-audit-exit=0
+ship-proof-certificate-exit=0
+certificate-state=pending-proof
+artifact.binary=exists size=4429336 path=linscp
+artifact.gui=exists size=200337 path=linscp-gui
+artifact.makefile=exists size=39878 path=Makefile
+artifact.readme=exists size=29489 path=README.md
+artifact.start-here=exists size=1705 path=START_HERE_FOR_CODEBOT.txt
+artifact.proof-readme=exists size=705 path=build/ship-proof-bundle/README.txt
+artifact.proof-run-all=exists size=418 path=build/ship-proof-bundle/run-all-proof.sh
+artifact.proof-verify=exists size=600 path=build/ship-proof-bundle/verify-ship-proof.sh
+artifact.proof-gui-smoke=exists size=832 path=build/ship-proof-bundle/gui-smoke.sh
+artifact.proof-live-smoke=exists size=884 path=build/ship-proof-bundle/live-smoke-bundle/live-smoke.sh
+artifact.proof-certificate=missing size=0 path=build/ship-proof-bundle/SHIP_PROOF_CERTIFICATE.txt
+missing-required-artifact-count=0
+missing-optional-proof-artifact-count=1
+release-manifest-state=ready-pending-proof
+next=bash build/ship-proof-bundle/run-all-proof.sh && ./linscp release-manifest --bundle build/ship-proof-bundle --require-proof --write build/LINSCP_RELEASE_MANIFEST.txt

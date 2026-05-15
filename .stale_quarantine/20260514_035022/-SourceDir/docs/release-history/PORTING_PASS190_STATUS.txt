@@ -1,0 +1,20 @@
+LinSCP pass 190 status
+
+Focus: make the handoff ZIP itself flat enough that Makefile is at archive root.
+
+Changed:
+- Final ZIP now stores Makefile at ZIP root, not inside a linscp/ wrapper folder.
+- After extraction into an empty folder, the user runs only: make
+- Plain make still routes through the Fedora first-run helper.
+- Fedora first-run helper installs/checks required build/runtime packages through dnf when available.
+- Updated version/schema to 0.190.0 / 190.
+
+Expected user flow:
+  mkdir -p ~/linscp
+  cd ~/linscp
+  unzip ~/Downloads/linscp_cwv_pass190_archive_root_makefile.zip
+  make
+
+Still not proven:
+- Real live SSH/SFTP server operations.
+- Visible Fedora GUI open/connect/list proof.

@@ -1,0 +1,6 @@
+LinSCP pass 167 status
+Version: 0.167.0
+Schema: 167
+Porting source files left: 0
+Porting source lines left: 0
+Change: Added live-test-checklist / live-smoke-checklist for post-port live-proof runbook generation.

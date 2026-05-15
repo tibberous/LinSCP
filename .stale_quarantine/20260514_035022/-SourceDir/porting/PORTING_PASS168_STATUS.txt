@@ -1,0 +1,12 @@
+# PORTING PASS 168 STATUS
+
+LinSCP pass 168 is a post-port live-proof status consolidation pass.
+
+Changes:
+- Added `live-test-status` / `live-proof-status` / related aliases.
+- Added GUI `Live Status` action.
+- The command summarizes source-port completion, live-proof readiness, backend command availability, configured target/env/auth, and the next commands needed to finish real SSH/SFTP proof.
+
+State:
+- `/porting/source` remains fully retired: 0 files / 0 lines.
+- LinSCP is still not live-proven against a real SSH/SFTP server until the generated live bundle is executed against a disposable target and summarized with `live-test-report`.

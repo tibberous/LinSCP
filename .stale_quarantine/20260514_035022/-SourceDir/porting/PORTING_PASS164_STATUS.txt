@@ -1,0 +1,9 @@
+LinSCP pass 164 status
+
+Porting source remains complete: 0 files / 0 lines.
+
+Added live-test-report/live-smoke-report so a captured live-smoke log can be summarized after running the pass163 generated script. The report counts expected smoke steps, dry-run vs real command lines, errors, missing steps, and strict/require-real status.
+
+This is post-port live-proof hardening, not a renewed WinSCP source-port task.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

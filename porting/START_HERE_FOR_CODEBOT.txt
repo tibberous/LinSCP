@@ -1,0 +1,39 @@
+# START HERE FOR CODEBOT - LinSCP pass 153
+
+This handoff contains two roots:
+
+- `/linscp` - the real current working LinSCP repo. Code here.
+- `/porting` - cleaned WinSCP reference only. Do not code inside it except to update notes/remove retired references.
+
+Current version: 0.153.0
+Current schema: 153
+
+Pass 153 added `session-log-preview` / `action-log-preview` to port the useful WinSCP `SessionInfo.*` XML action-log behavior natively. After adding that command and GUI action, upstream `/porting/source/core/SessionInfo.cpp` and `.h` were removed.
+
+Remaining actual source reference in `/porting/source`: 13 files / 16,404 lines.
+Largest remaining target: `SessionData.*` at 6,799 lines.
+
+Next good passes:
+1. Continue SessionData edge cases: raw setting normalization, folder/group semantics, URL flag parity, proxy/tunnel handling, S3/FTPS/WebDAV defaults.
+2. Then RemoteFiles edge cases.
+3. Then FileMasks/CopyParam/FileOperationProgress/TextCore polish.
+
+Validation from this handoff: AST, Clang build, self-test, test-appcore, focused tests, packaging checks, GUI Python compile, zip integrity.
+
+## Pass 155 update
+
+FileOperationProgress.* is now removed from /porting. Use LinSCP native `progress-preview`, `progress-state-preview`, and tests/test_fileoperationprogress.cpp for progress/cancel/batch/persistence behavior. Remaining source reference is SessionData, RemoteFiles, FileMasks, CopyParam, and TextsCore wording.
+
+Pass 155 note: CopyParam.* is retired from /porting; use copy-param-map/transfer-option-map plus copy-param-preview for transfer-option behavior.
+
+
+## Pass 163
+
+Added live-test-script/live-smoke-script. It generates a dry-run shell script for live proof without reintroducing any upstream porting source. /porting/source remains 0 files / 0 lines.
+
+
+Pass 164: added live-test-report/live-smoke-report to summarize captured live-smoke logs, count missing smoke steps, and separate dry-run from real-run proof.
+
+Pass 165: live-test-bundle creates the self-contained live-smoke directory used to run and report real connection proof.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

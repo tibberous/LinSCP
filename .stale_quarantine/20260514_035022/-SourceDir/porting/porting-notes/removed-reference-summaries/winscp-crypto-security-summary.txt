@@ -1,0 +1,35 @@
+Pass 11 removed WinSCP Cryptography.* and Security.* from the cleaned porting reference.
+
+Decision: not-needed / replaced-by-linux-native.
+
+Why these files were removed
+============================
+The removed upstream files implemented WinSCP-specific password/file encryption helpers, simple password obfuscation, AES/HMAC/PBKDF routines, and code tied to PuTTY/OpenSSL/VCL-era internals. That code is not a useful implementation target for LinSCP.
+
+LinSCP policy/context
+=====================
+LinSCP should not port WinSCP's legacy password obfuscation or encryption helper layer. The current LinSCP direction is Linux-native and explicit:
+
+- users may enter connection secrets in INI/config material when they choose to;
+- saved-session DB storage must avoid plaintext saved passwords;
+- DB-side password storage/verification should use the existing LinSCP Argon2 direction and package/dependency checks;
+- future secret storage should use Linux-native mechanisms where appropriate, not PuTTY/WinSCP internals.
+
+Useful facts to remember
+========================
+If a later pass implements import of old WinSCP sessions, treat upstream encrypted/obfuscated password fields as an import compatibility problem, not as a reason to copy this crypto layer. Prefer a separate importer that either:
+
+1. refuses encrypted upstream secret import with a clear warning, or
+2. asks the user to re-enter credentials, or
+3. implements the minimum documented decoder in an isolated compatibility file with tests and loud warnings.
+
+Do not re-port
+==============
+- WinSCP simple password obfuscation
+- PuTTY hash wrappers
+- bundled AES/HMAC helper code
+- VCL/OpenSSL glue from these files
+
+Recovery
+========
+If the exact upstream implementation is ever required for a one-time compatibility importer, re-upload WinSCP master and inspect these files there. Do not keep them in the cleaned reference tree by default.

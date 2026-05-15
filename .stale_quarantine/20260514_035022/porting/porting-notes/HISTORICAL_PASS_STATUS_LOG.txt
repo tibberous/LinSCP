@@ -1,0 +1,633 @@
+# HISTORICAL PORTING PASS STATUS LOG
+
+Individual PORTING_PASS*.txt files were consolidated in pass 161 after /porting/source reached zero files/zero lines.
+
+
+## PORTING_PASS130_STATUS.txt
+# LinSCP Porting Pass 130 Status
+
+Pass 130 ported a focused WinSCP/FileMasks usability slice into LinSCP instead of copying upstream internals.
+
+Implemented in `/linscp`:
+- `filemask-test`, `file-mask-test`, `mask-test`, `filemask-match`, and `mask-match` CLI aliases.
+- WinSCP-style include/exclude mask preview using LinSCP's native `TFileMasks` implementation.
+- Per-target output showing type, match result, implicit-recursive directory result, and path.
+- GUI `Mask Test` action beside Compare/Sync so users can preview include/exclude masks before synchronize/queue operations.
+- AppCore coverage for accepted file masks, rejected exclude masks, and directory targets.
+
+Do not port directly from `/porting/source/core/FileMasks.*` unless there is a specific missing edge case. The runtime mask engine is already native in `/linscp/src/core/FileMasks.*`; future work should add small preview/diagnostic behavior around it, not transplant upstream code.
+
+## PORTING_PASS131_STATUS.txt
+# LinSCP Pass 131 Porting Status
+
+Pass 131 used the remaining WinSCP `CopyParam.*` reference as a behavior guide and added native LinSCP transfer-option preview support instead of porting more upstream structure.
+
+Implemented in `/linscp`:
+- `copy-param-preview`
+- `copyparam-preview`
+- `copy-param-test`
+- `transfer-options`
+- `transfer-options-preview`
+- `transfer-settings-preview`
+- GUI `Copy Params` action
+
+The command explains transfer mode, include/file masks, ASCII-vs-binary decisions, resume policy, preserve-time behavior, speed limit formatting, filename case mapping, invalid-character sanitizing, generated WinSCP-style transfer arguments, and per-sample allow/reject/ascii/resume decisions.
+
+Do NOT port WinSCP `CopyParam.*` wholesale. Keep it only as edge-case reference for transfer settings semantics.
+
+## PORTING_PASS132_STATUS.txt
+# LinSCP Pass 132 Porting Status
+
+Pass 132 used the remaining WinSCP `RemotePaths.*` behavior reference as a guide and added native LinSCP remote path inspection instead of porting more upstream Windows/VCL structure.
+
+Implemented in `/linscp`:
+
+- `remote-path-preview`
+- `path-preview`
+- `remote-path-test`
+- `path-test`
+- GUI `Path Test` / `Preview Remote Paths` action
+- AppCore coverage for relative path normalization, hidden names, compare-path checks, and minimized display names
+
+Keep `/porting/source/core/RemoteFiles.*`, `RemotePaths`-adjacent resource text, and English help text only as behavior/wording references. Do not port upstream Windows path/terminal/storage glue directly.
+
+## PORTING_PASS133_STATUS.txt
+# LinSCP Pass 133 Status — File Operation Progress Preview
+
+LinSCP pass 133 added native progress/accounting preview support in `/linscp`.
+
+New LinSCP commands:
+- `progress-preview`
+- `transfer-progress`
+- `transfer-progress-preview`
+- `progress-test`
+- `progress-simulate`
+
+What was ported/recreated:
+- A Linux-native CLI/GUI diagnostic surface for WinSCP-style file operation progress accounting.
+- Progress model output for operation, side/direction, file, directory, size, chunk size, speed limit, ASCII/binary mode, resume/skipped bytes, transfer percent, overall percent, ETA, and final state.
+- GUI `Progress` action under the main actions row and Tools menu.
+- AppCore tests and self-test coverage.
+
+Reference policy:
+- `/porting/source/core/FileOperationProgress.*` remains useful only for edge-case wording/accounting reference.
+- Do not port upstream UI/VCL progress dialogs or Windows-specific timing/IPC behavior.
+- LinSCP now owns the command surface and model preview for progress diagnostics.
+
+## PORTING_PASS134_STATUS.txt
+LinSCP pass 134 status
+======================
+
+Implemented native Remote File Preview in /linscp.
+
+New commands:
+- remote-file-preview
+- remote-file-test
+- remote-file-info
+- file-preview
+- file-info-preview
+
+The command models WinSCP-style TRemoteFile metadata in a Linux-native, non-network preview path: path normalization, file/directory/symlink kind, size, hidden flag, rights text/octal, owner/group/tags, link target, encrypted marker, modification precision/time shifting, directory context, and duplicate/standalone behavior.
+
+Porting note:
+- /porting/source/core/RemoteFiles.* should now be treated as edge-case reference only. Do not port it wholesale. LinSCP owns native RemoteFiles primitives and a user-facing preview/test surface.
+
+## PORTING_PASS135_STATUS.txt
+LinSCP Pass 135 Porting Status
+==============================
+
+Implemented in /linscp:
+- Native file-buffer-preview / filebuffer-preview / ascii-convert-preview / eol-convert-preview / text-buffer-preview commands.
+- Linux-native preview of WinSCP-style TFileBuffer behavior: BOM stripping, Ctrl-Z stripping, LF/CRLF/CR conversion, chunked buffer conversion, escaped input/output previews, line-ending counts, and token carryover reporting.
+- GUI Buffer Preview action.
+- AppCore test coverage plus FileBuffer callback alias cleanup so AppCore can include FileBuffer and TransferTypes safely in the same translation unit.
+
+Porting decision:
+- Upstream /porting/source/core/FileBuffer.* has been removed from the reference tree after this pass.
+- Future bots should use /linscp/include/linscp/FileBuffer.h and /linscp/src/core/FileBuffer.cpp as the source of truth.
+- Do not re-port WinSCP/VCL stream wrappers. LinSCP uses its own project-owned Linux-safe stream/buffer implementation.
+
+## PORTING_PASS136_STATUS.txt
+# PORTING PASS 136 STATUS
+
+LinSCP pass 136 added native protocol/filesystem capability preview commands from the remaining WinSCP `FileSystems.*`/`Interface.*` behavior reference.
+
+New LinSCP commands:
+- `protocol-capabilities` / `protocol-preview` / `filesystem-capabilities` / `fs-capabilities`
+- `session-capabilities` / `site-capabilities`
+
+The feature reports protocol/backend, default port, Linux backend command, SSH/curl usage, transfer/list/mkdir/delete/rename/chmod/symlink/remote-copy/checksum/shell support, resume/preserve-times/temp-file behavior, and S3 endpoint/region support.
+
+After this pass, upstream `FileSystems.*` is no longer a port target. Keep only as historical reference if re-uploaded; LinSCP owns the native capability model now.
+
+## PORTING_PASS137_STATUS.txt
+# Pass 137 Status
+
+LinSCP pass 137 added native URL/session parsing diagnostics:
+
+- `url-preview`
+- `url-info`
+- `url-parse`
+- `session-url-preview`
+- `session-url-info`
+
+This covers the useful `SessionData`/`SessionInfo` behavior slice for parsing, canonical URL generation, default port detection, host/user/protocol comparison, SSH/S3 option visibility, and same-site checks.
+
+Keep `/porting/source/core/SessionData.*` and `SessionInfo.*` only for edge cases. Do not port the upstream class structure directly.
+
+## PORTING_PASS138_STATUS.txt
+# LinSCP Pass 138 Status
+
+Pass 138 implemented native script compatibility checking in `/linscp`:
+
+- `script-doctor`
+- `script-lint`
+- `script-preview`
+- `script-check`
+- `script-validate`
+
+The checker is designed for WinSCP-style script migrations. It reads script lines directly or from `--file PATH`, tokenizes using LinSCP script parsing, classifies commands, reports unsupported commands and unsupported options, checks for commands that need an open session before `open`, flags missing arguments, notes `keepuptodate` as preview-only, and supports `--strict` where warnings become failures.
+
+Do not directly port WinSCP `Script.*` structure. Keep it only for rare edge-case behavior wording until LinSCP script parity is fully proven.
+
+## PORTING_PASS139_STATUS.txt
+# LinSCP Pass 139 Status
+
+Pass 139 added a native LinSCP script conversion/planning layer:
+
+- `script-plan`
+- `script-translate`
+- `winscp-script-plan`
+- `script-map`
+- `script-convert-preview`
+
+This feature reads WinSCP-style/LinSCP-compatible script lines or a script file and prints the exact LinSCP commands/argv that replace those script operations. It maps open/close state, local and remote cwd changes, upload/download, synchronize/keepuptodate preview, remote mkdir/delete/rename/copy/symlink/chmod/properties/edit, remote exec, checksum, and key-copy-id/copyid flows.
+
+`Script.*` is now retired from this cleaned porting reference. The useful behavior has been covered by LinSCP's native script runner, script aliases/options, script-doctor, and script-plan. If deeper edge cases are later needed, re-upload upstream WinSCP master as a temporary reference; do not keep porting the old structure.
+
+## PORTING_PASS140_STATUS.txt
+LinSCP pass 140 status
+======================
+
+Implemented in /linscp:
+- compat-map / command-map / porting-map / winscp-map / compatibility-map
+- Queryable map for WinSCP commands/topics to LinSCP native commands.
+- Explicit do-not-port entries for PuTTY, FileZilla, Windows installer/shell/NuGet layers.
+- GUI Compatibility Map action.
+
+Porting rule:
+Use compat-map before porting any remaining upstream behavior. If compat-map says replaced/not-target/reference, do not port that subtree directly.
+
+## PORTING_PASS141_STATUS.txt
+# Pass 141 Status
+
+LinSCP pass 141 added native `help-map` / `help-topic` / `winscp-help-map` commands plus a GUI Help Map action.
+
+Purpose: preserve the useful English WinSCP help-topic mapping without encouraging a future codebot to port old Windows help files or UI docs wholesale.
+
+Use `/linscp` as the source of truth. `/porting/source/resource/HelpCore.h` and `HelpWin.h` are now edge-case reference only.
+
+## PORTING_PASS142_STATUS.txt
+LinSCP pass 142 status
+
+Implemented in /linscp:
+- query-preview
+- answer-map
+- prompt-map
+- batch-policy
+- query-map
+- GUI Query Preview action
+
+Purpose:
+- Preserve the useful behavior from WinSCP Interface.h without porting WinSCP dialogs/VCL prompt handling.
+- Make batch/script behavior explicit: unsafe answers abort or require explicit user policy, secrets should use runtime files/env, and unsupported interactive prompts must fail loudly.
+
+Porting outcome:
+- /porting/source/core/Interface.h was removed after this behavior was mapped.
+- Do not rebuild WinSCP MessageDlg/VCL prompt infrastructure.
+
+## PORTING_PASS143_STATUS.txt
+LinSCP pass 143 status
+
+Implemented in /linscp:
+- resource-map
+- message-map
+- text-map
+- string-map
+- error-map
+- winscp-text-map
+- GUI Resource Map action
+
+Purpose:
+- Preserve useful WinSCP English resource/message semantics without porting Windows resource tables or VCL UI text paths.
+- Make old text IDs queryable as native, future-doc-only, or do-not-port.
+
+Porting outcome:
+- /porting/source/resource/TextsWin.h and TextsWin1.rc were removed.
+- TextsCore.h, TextsCore1.rc, and TextsCore2.rc remain only as core/script/error wording reference.
+
+## PORTING_PASS144_STATUS.txt
+LinSCP pass 144 status
+
+Implemented in /linscp:
+- rights-preview
+- rights-test
+- chmod-preview
+- permissions-preview
+- permission-map
+- rights-map
+- GUI Rights / Chmod Preview action
+
+Purpose:
+- Preserve useful WinSCP RemoteRights behavior as a native, testable chmod/permission preview command.
+- Surface risky modes such as world-writable files and directories missing execute bits before actual remote chmod.
+
+Porting outcome:
+- Upstream permissions/property dialogs remain non-port targets.
+- Native TRights plus LinSCP CLI/GUI preview are the source of truth.
+
+## PORTING_PASS145_STATUS.txt
+# PASS 145 STATUS - Saved Session Security Preview
+
+Implemented in /linscp:
+- session-security-preview
+- session-security
+- site-security
+- site-security-preview
+- saved-session-security
+- saved-site-security
+- session-audit / site-audit
+
+Purpose:
+- Preview saved-site security posture before live connection testing.
+- Report cleartext protocol risk, host-key policy, missing pinned host keys, DB password-hash state, plaintext runtime INI password exposure, identity-file path status, and runtime-prompt/ssh-agent authentication gaps.
+
+Porting guidance:
+- Remaining SessionData.* and SessionInfo.* are edge-case reference only.
+- Do not port WinSCP/Windows storage or security UI internals directly.
+
+## PORTING_PASS146_STATUS.txt
+PASS 146 - Saved-session option/raw setting map
+
+LinSCP now has native session-option-map / site-option-map / winscp-session-options commands.
+
+Purpose:
+- Map WinSCP saved-site keys from SessionData.* and SessionInfo.* to LinSCP-native behavior, planned backend work, or explicit do-not-port guidance.
+- Prevent the next codebot from blindly porting PuTTY registry/proxy/tunnel/raw settings internals.
+
+New commands:
+- session-option-map [QUERY|--all]
+- site-option-map [QUERY]
+- winscp-session-options [QUERY]
+- saved-session-option-map [QUERY]
+- raw-settings-map [QUERY]
+- session-settings-map [QUERY]
+
+Important policy:
+- Password/PasswordEnc/PasswordPlain: LinSCP keeps DB storage hash-only via Argon2id and preserves INI plaintext only as runtime source when explicitly present.
+- ProxyMethod/Tunnel*: useful requirements, but implement later through OpenSSH/curl-native proxy/jump/forward flags. Do not port PuTTY proxy/tunnel internals.
+- Cipher/KEX/RawSettings/PuttySettings: deny/defer by default. Add only allowlisted backend options after real live cases prove the need.
+- Host keys: use host-fingerprint, known_hosts, --host-key-policy, pinned URL hostkey param, and session-security-preview.
+
+Remaining SessionData.* / SessionInfo.* should be treated as edge-case reference only.
+
+## PORTING_PASS147_STATUS.txt
+# LinSCP Pass 147 — Session Import Preview
+
+Implemented in `/linscp`, not `/porting`.
+
+## Added
+
+- `session-import-preview PATH [--strict]`
+- `site-import-preview PATH [--strict]`
+- `winscp-import-preview PATH [--strict]`
+- `winscp-session-import-preview PATH [--strict]`
+- `import-preview PATH [--strict]`
+- GUI button/menu action for previewing saved-session imports before writing to SQLite/config.
+
+## Purpose
+
+This is the safer counterpart to `site-import`. It reads a LinSCP/WinSCP-style INI and reports what would import, which saved-site fields map cleanly, which fields are warnings, and which fields are unknown. It uses the pass 146 `session-option-map` rows to prevent future codebots from blindly porting PuTTY/raw WinSCP session internals.
+
+## Policy
+
+- Use preview before import when working with WinSCP exports.
+- Treat unknown fields as warnings.
+- Treat proxy/tunnel/raw/security-sensitive fields as review-required, not direct port targets.
+- Keep using Linux-native OpenSSH/curl behavior rather than porting WinSCP/PuTTY registry/session internals.
+
+## PORTING_PASS148_STATUS.txt
+PASS 148 - Saved-site import command planner
+
+LinSCP now has native read-only import command planning:
+- session-import-plan PATH [--strict] [--no-warnings]
+- site-import-plan PATH [--strict]
+- winscp-import-plan PATH [--strict]
+- import-plan PATH [--strict]
+
+What it does:
+- Parses LinSCP/WinSCP-style INI sections without writing SQLite/config.
+- Emits exact ./linscp session-save commands for importable saved sites.
+- Emits exact ./linscp bookmark-save commands for importable bookmark/location sections.
+- Emits argv-form lines for tools/codebots that should not parse shell strings.
+- Warns on proxy/tunnel/raw/unknown legacy settings through the pass 146 session-option-map policy.
+
+Porting guidance:
+- Do not port WinSCP SessionData/SessionInfo import internals directly.
+- Use session-import-preview for triage and session-import-plan for command conversion.
+- Remaining SessionData.* / SessionInfo.* in /porting are edge-case behavior reference only.
+
+## PORTING_PASS149_STATUS.txt
+# PORTING PASS 149 STATUS - Session Import Apply
+
+LinSCP pass 149 added a safe mapped import writer in `/linscp`:
+
+- `session-import-apply PATH [--dry-run] [--strict] [--no-export]`
+- `site-import-apply PATH [--dry-run] [--strict] [--no-export]`
+- `winscp-import-apply PATH [--dry-run] [--strict] [--no-export]`
+- `winscp-session-import-apply PATH [--dry-run] [--strict] [--no-export]`
+- `import-apply PATH [--dry-run] [--strict] [--no-export]`
+- GUI action: Import Apply
+
+Policy:
+
+- Use `session-import-preview` first to inspect the INI.
+- Use `session-import-plan` second to see exact LinSCP commands.
+- Use `session-import-apply --dry-run` before writing.
+- Real apply writes only mapped saved sessions and bookmarks.
+- It never blindly imports raw WinSCP/PuTTY settings into SQLite.
+- `--strict` blocks the write when proxy/tunnel/raw/unknown/import-risk fields are present.
+
+Remaining `/porting/source/core/SessionData.*` and `SessionInfo.*` are edge-case reference only. Do not port upstream session internals or registry/raw setting behavior directly.
+
+## PORTING_PASS150_STATUS.txt
+PASS 150 - Session import verification mapped
+
+LinSCP now has a read-only post-apply verifier for safe saved-site/bookmark imports.
+
+Native LinSCP commands added:
+- session-import-verify PATH [--strict]
+- site-import-verify PATH [--strict]
+- winscp-import-verify PATH [--strict]
+- winscp-session-import-verify PATH [--strict]
+- import-verify PATH [--strict]
+- session-import-check PATH [--strict]
+
+Workflow now recommended for WinSCP/LinSCP INI imports:
+1. session-import-preview PATH
+2. session-import-plan PATH
+3. session-import-apply PATH --dry-run
+4. session-import-apply PATH
+5. session-import-verify PATH
+
+Verification is read-only. It compares importable source sessions/bookmarks against the current SQLite store, including mapped session protocol/host/user/remote/identity and bookmark local/remote/node/shortcut fields. Unknown/raw WinSCP settings remain warnings and are not treated as silently imported.
+
+Do not port WinSCP SessionData/SessionInfo import internals directly; use LinSCP's preview/plan/apply/verify chain as the source of truth.
+
+## PORTING_PASS151_STATUS.txt
+# PASS 151 - Session defaults / protocol default policy mapped
+
+LinSCP pass 151 adds native `session-defaults-preview` / `protocol-defaults` / `winscp-session-defaults`.
+
+Purpose:
+- Replace another chunk of SessionData/SessionInfo default behavior with LinSCP-native output.
+- Show protocol, default port, custom/default port state, TLS/SSH/curl backend, host-key policy, known_hosts policy, secret-handling policy, S3 region/endpoint defaults, and key backend capabilities.
+- Warn in strict mode for cleartext FTP/WebDAV, insecure host-key policies, and missing SSH host-key pinning.
+
+Porting guidance:
+- Do not port WinSCP registry/PuTTY session-default machinery directly.
+- Use `session-defaults-preview PROTO|URL|SESSION|--all` before adding more SessionData behavior.
+- Remaining SessionData.* and SessionInfo.* should now be treated as edge-case reference for unusual defaults only.
+
+## PORTING_PASS152_STATUS.txt
+LinSCP Porting Pass 152 - Session Diff / Compare Preview
+
+Status: completed in /linscp.
+
+What was ported/replaced:
+- Added native session-diff / session-compare / site-diff / site-compare commands.
+- Compares two protocol names, URLs, or saved session names through LinSCP TSessionData normalization.
+- Reports same-site status, canonical URLs, protocol/host/user/port/path/identity/host-key/known-hosts/password/S3/proxy differences.
+- Supports --show-equal and --strict.
+- Added GUI Session Diff action and AppCore/self-test coverage.
+
+Porting policy:
+- This is a SessionData/SessionInfo behavior slice. It does not import raw WinSCP registry/session blobs.
+- Remaining SessionData.* and SessionInfo.* in /porting/source are edge-case reference only. Use LinSCP session-diff, session-defaults-preview, session-option-map, session-import-preview/plan/apply/verify before copying anything from upstream.
+
+Validation summary:
+- C++ syntax-only AppCore check passed.
+- Clang build-only completed with version 0.152.0.
+- session-diff smoke passed.
+- isolated self-test passed.
+- isolated build/test_appcore passed.
+- make check-core passed in isolated env.
+- focused tests passed for sessiondata, sessioninfo, sessionstore, protocols, sshbackendintf, queue, filemasks, copyparam, fileoperationprogress, remotefiles, filebuffer.
+- desktop/rpm/appimage checks passed after restoring script executable bits.
+- PE icon and .lnk tests passed.
+
+Caveat: not live-proven against a real SSH/SFTP server.
+
+## PORTING_PASS153_STATUS.txt
+# LinSCP Pass 153 - SessionInfo action-log XML preview
+
+Pass 153 ports the remaining useful WinSCP `SessionInfo.*` action-log behavior into LinSCP-native CLI/GUI diagnostics.
+
+## Added in `/linscp`
+
+- `session-log-preview`
+- `action-log-preview`
+- `winscp-action-log`
+- `session-action-log`
+- `xml-log-preview`
+
+The command produces a dry-run XML action log for upload/download/chmod/mkdir/rm/mv/cp/call/ls/stat/checksum/cwd/difference actions. It preserves the useful WinSCP concept: machine-readable session action records with XML escaping, action names, recursive flags, destinations, sizes, permissions, outputs, failures, and result state.
+
+## Removed from `/porting`
+
+- `/porting/source/core/SessionInfo.cpp`
+- `/porting/source/core/SessionInfo.h`
+
+These upstream files are now retired as direct port targets. LinSCP already has native protocol capability previews, session defaults/diff diagnostics, query/batch policy previews, and this pass' action-log XML preview. The remaining upstream file was mostly VCL/Windows/SSPI/log-file plumbing and C++Builder-era action wrappers, not a Linux-native implementation target.
+
+## Next useful remaining reference
+
+After this pass, `/porting/source` should contain only SessionData, RemoteFiles, FileMasks, CopyParam, FileOperationProgress, and TextsCore reference material.
+
+## PORTING_PASS154_STATUS.txt
+# PORTING PASS 154 STATUS — FileOperationProgress closed out
+
+Pass 154 moves the useful remaining FileOperationProgress behavior into LinSCP-native code and removes the upstream reference files from /porting.
+
+## Implemented in /linscp
+
+- Version/schema bumped to 0.154.0 / 154.
+- Added `progress-state-preview` plus aliases:
+  - `progress-state`
+  - `transfer-state-preview`
+  - `progress-model`
+  - `file-operation-progress`
+- Added GUI "Progress State" button and Tools menu item.
+- Added self-test/AppCore coverage.
+
+## Behavior covered
+
+The new command exercises and exposes native FileOperationProgress state without WinSCP VCL dialogs:
+
+- operation kind
+- local/remote side
+- file and directory state
+- total/transfer/transferred/skipped/local-used bytes
+- transfer/overall/total progress percentages
+- cancellation state
+- batch overwrite policy
+- skip-to-all state
+- CPS limit/block sizes
+- suspend/done/in-progress state
+- persistence store/restore roundtrip
+- native progress log text
+
+## Removed from /porting
+
+- source/core/FileOperationProgress.cpp
+- source/core/FileOperationProgress.h
+
+Reason: LinSCP now has a native FileOperationProgress model, preview tooling, GUI action, AppCore coverage, focused unit coverage, and pass 154 state/persistence diagnostics. Do not re-port WinSCP's VCL progress plumbing.
+
+## PORTING_PASS155_STATS.txt
+# PORTING PASS 155 STATS
+
+After pass 155:
+
+- Native LinSCP C++/header/test files: 132
+- Native LinSCP C++/header/test lines: 35,139
+- Remaining /porting/source files: 9
+- Remaining /porting/source lines: 13,839
+
+Remaining reference files:
+
+- source/core/SessionData.cpp / .h — 6,799 lines
+- source/core/RemoteFiles.cpp / .h — 3,863 lines
+- source/core/FileMasks.cpp / .h — 1,711 lines
+- source/resource/TextsCore.h / TextsCore1.rc / TextsCore2.rc — 1,466 lines
+
+CopyParam.* and FileOperationProgress.* are no longer remaining reference files. They were retired in passes 155 and 154 respectively.
+
+## PORTING_PASS155_STATUS.txt
+# PORTING PASS 155 STATUS — CopyParam reference retired
+
+Pass 155 closes the remaining upstream CopyParam reference chunk.
+
+## Implemented in /linscp
+
+- Version/schema bumped to 0.155.0 / 155.
+- Added `copy-param-map` plus aliases:
+  - `copyparam-map`
+  - `transfer-option-map`
+  - `transfer-options-map`
+  - `winscp-copy-param-map`
+  - `copy-settings-map`
+- Added GUI "Copy Map" button and Tools menu item.
+- Added AppCore/self-test coverage.
+
+## Behavior covered
+
+The new map documents how WinSCP CopyParam keys land in LinSCP-native code:
+
+- transfer mode
+- include/exclude masks
+- ASCII masks
+- preserve times
+- preserve rights/chmod
+- add execute to directories
+- resume support and thresholds
+- speed/CPS limit
+- invalid-character/name-case policy
+- hidden/empty-directory filters
+- BOM/Ctrl-Z conversion
+- progress/size accounting
+- Windows-only archive/encryption attributes as do-not-port
+
+## Removed from /porting
+
+- source/core/CopyParam.cpp
+- source/core/CopyParam.h
+
+Reason: LinSCP now has native transfer option behavior, preview tooling, key mapping, GUI access, and tests. Do not re-port WinSCP CopyParam internals.
+
+## PORTING_PASS156_STATUS.txt
+Pass 156 retired upstream FileMasks.* as direct porting material.
+
+LinSCP now owns native mask matching through filemask-test, local-find, synchronize include/exclude handling, copy-param-preview integration, and the new filemask-map command.
+
+Do not port WinSCP FileMasks.cpp/FileMasks.h directly. Use this remaining policy instead:
+- Include/exclude bar syntax is native: INCLUDE|EXCLUDE.
+- Directory traversal policy is exposed through --recursive-include / directory tests.
+- ASCII file masks belong to copy-param-preview and FileBuffer conversion.
+- Size/time constraints are deferred edge cases for live listing/sync metadata, not parser-clone work.
+
+## PORTING_PASS157_STATUS.txt
+Pass 157 retired upstream RemoteFiles.* after adding LinSCP-native remote-file-map.
+
+Native LinSCP coverage:
+- remote-file-preview / remote-file-info / file-preview
+- remote-file-map / winscp-remote-file-map
+- rights-preview and remote chmod paths
+- remote path preview and directory/path normalization
+- progress/accounting previews that consume file metadata
+
+Do not port:
+- VCL list item state
+- Windows file attributes as primary metadata
+- upstream listing/UI coupling
+
+Remaining edge cases belong in live backend protocol tests, not in a direct RemoteFiles.* source port.
+
+## PORTING_PASS158_STATUS.txt
+Pass 158 retired upstream SessionData.* after adding LinSCP-native session-data-map.
+
+Native LinSCP coverage:
+- session-save/list/info/search/open/test/doctor/history/security
+- session-option-map and session-data-map
+- session-defaults-preview and session-diff
+- import preview/plan/apply/verify
+- OpenSSH/curl-oriented protocol/session defaults
+
+Do not port:
+- WinSCP registry/PuTTY storage internals
+- reversible/obfuscated password storage
+- raw PuTTY settings blobs
+- Windows GUI/session-tree coupling
+
+Remaining SessionData edge work should be implemented as explicit LinSCP flags only when real imported sessions or live backend tests require it.
+
+## PORTING_PASS159_STATUS.txt
+# LinSCP pass 159 — TextsCore retired
+
+Pass 159 retires the final remaining upstream source/reference files from `/porting/source`: `TextsCore.h`, `TextsCore1.rc`, and `TextsCore2.rc`.
+
+Native LinSCP replacements:
+- `resource-map` / `message-map` / `text-map`
+- `core-text-map` / `text-core-map` / `texts-core-map` / `resource-text-map`
+- `help-map`, `compat-map`, `query-preview`, `script-doctor`, and generated command help
+
+Policy:
+- Keep portable core wording categories in native maps.
+- Do not carry raw WinSCP resource tables.
+- Do not reintroduce Windows-only updater/shell/PuTTY/FileZilla/editor/resource strings as implementation targets.
+
+Remaining `/porting/source` files after this pass: 0.
+
+## PORTING_PASS160_STATUS.txt
+# LinSCP pass 160 — Porting source retired / status command
+
+Pass 160 adds a native `porting-status`/`port-status` command and GUI Port Status action.
+
+Current state:
+
+- `/porting/source` has 0 files.
+- `/porting/source` has 0 source/reference lines.
+- The old WinSCP source-reference tree is retired by design.
+- The remaining `/porting` folder is documentation/provenance/breadcrumbs only.
+
+Do not port more WinSCP source by default. The next valuable work is live SSH/SFTP proof, GUI polish, and release docs.

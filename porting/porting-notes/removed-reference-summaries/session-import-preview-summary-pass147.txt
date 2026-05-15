@@ -1,0 +1,3 @@
+Pass 147 did not delete `SessionData.*` or `SessionInfo.*` from `/porting`; they remain edge-case reference only.
+
+The new LinSCP-native command `session-import-preview` covers the practical next slice: safely triaging WinSCP/LinSCP INI saved-site sections before import. Use this command instead of porting more upstream session parser internals.

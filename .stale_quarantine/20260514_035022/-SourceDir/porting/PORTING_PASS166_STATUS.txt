@@ -1,0 +1,16 @@
+LinSCP Pass 166 Status
+======================
+
+Pass 166 added live-test-env / live-smoke-env after the WinSCP source porting tree reached zero source files.
+
+Purpose:
+- Print the live smoke environment variables used by live-test-doctor/script/bundle/report.
+- Detect whether a target comes from CLI/env and whether the URL appears to embed a password.
+- Show backend command availability for ssh/sftp/scp/ssh-keyscan/ssh-keygen/curl.
+- Optionally write a shell env template with --write PATH.
+
+Porting state:
+- /porting/source remains retired: 0 source files / 0 source lines.
+- This is post-port runtime proof hardening, not additional WinSCP source porting.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

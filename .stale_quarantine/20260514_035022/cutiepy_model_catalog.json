@@ -1,0 +1,783 @@
+{
+  "version": 8,
+  "created": "2026-05-11T14:53:47.993879+00:00",
+  "source": "live-or-fallback",
+  "providers": {
+    "gpt": [
+      {
+        "provider": "gpt",
+        "display_name": "GPT-5.2",
+        "api_string": "gpt-5.2",
+        "is_default": true,
+        "source": "official-fallback"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "GPT-5 mini",
+        "api_string": "gpt-5-mini",
+        "is_default": false,
+        "source": "official-fallback"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "GPT-5 nano",
+        "api_string": "gpt-5-nano",
+        "is_default": false,
+        "source": "official-fallback"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "GPT-5.2 pro",
+        "api_string": "gpt-5.2-pro",
+        "is_default": false,
+        "source": "official-fallback"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "GPT-4.1",
+        "api_string": "gpt-4.1",
+        "is_default": false,
+        "source": "official-fallback"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "OpenAI/ChatGPT discover latest models",
+        "api_string": "discover-openai-models",
+        "is_default": false,
+        "source": "prompt"
+      },
+      {
+        "provider": "gpt",
+        "display_name": "OpenAI exact model id",
+        "api_string": "enter-openai-model",
+        "is_default": false,
+        "source": "prompt"
+      }
+    ],
+    "copilot": [
+      {
+        "provider": "copilot",
+        "display_name": "Azure: discover/select deployment",
+        "api_string": "enter-azure-deployment",
+        "is_default": true,
+        "source": "prompt"
+      }
+    ],
+    "gemini": [
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Flash",
+        "api_string": "gemini-2.5-flash",
+        "is_default": true,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Pro",
+        "api_string": "gemini-2.5-pro",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.0 Flash",
+        "api_string": "gemini-2.0-flash",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.0 Flash 001",
+        "api_string": "gemini-2.0-flash-001",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.0 Flash-Lite 001",
+        "api_string": "gemini-2.0-flash-lite-001",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.0 Flash-Lite",
+        "api_string": "gemini-2.0-flash-lite",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Flash Preview TTS",
+        "api_string": "gemini-2.5-flash-preview-tts",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Pro Preview TTS",
+        "api_string": "gemini-2.5-pro-preview-tts",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemma 4 26B A4B IT",
+        "api_string": "gemma-4-26b-a4b-it",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemma 4 31B IT",
+        "api_string": "gemma-4-31b-it",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini Flash Latest",
+        "api_string": "gemini-flash-latest",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini Flash-Lite Latest",
+        "api_string": "gemini-flash-lite-latest",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini Pro Latest",
+        "api_string": "gemini-pro-latest",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Flash-Lite",
+        "api_string": "gemini-2.5-flash-lite",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Nano Banana",
+        "api_string": "gemini-2.5-flash-image",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3 Pro Preview",
+        "api_string": "gemini-3-pro-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3 Flash Preview",
+        "api_string": "gemini-3-flash-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3.1 Pro Preview",
+        "api_string": "gemini-3.1-pro-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3.1 Pro Preview Custom Tools",
+        "api_string": "gemini-3.1-pro-preview-customtools",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3.1 Flash Lite Preview",
+        "api_string": "gemini-3.1-flash-lite-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3.1 Flash Lite",
+        "api_string": "gemini-3.1-flash-lite",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Nano Banana Pro",
+        "api_string": "gemini-3-pro-image-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Nano Banana Pro",
+        "api_string": "nano-banana-pro-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Nano Banana 2",
+        "api_string": "gemini-3.1-flash-image-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Lyria 3 Clip Preview",
+        "api_string": "lyria-3-clip-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Lyria 3 Pro Preview",
+        "api_string": "lyria-3-pro-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 3.1 Flash TTS Preview",
+        "api_string": "gemini-3.1-flash-tts-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini Robotics-ER 1.5 Preview",
+        "api_string": "gemini-robotics-er-1.5-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini Robotics-ER 1.6 Preview",
+        "api_string": "gemini-robotics-er-1.6-preview",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Gemini 2.5 Computer Use Preview 10-2025",
+        "api_string": "gemini-2.5-computer-use-preview-10-2025",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Deep Research Max Preview (Apr-21-2026)",
+        "api_string": "deep-research-max-preview-04-2026",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Deep Research Preview (Apr-21-2026)",
+        "api_string": "deep-research-preview-04-2026",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      },
+      {
+        "provider": "gemini",
+        "display_name": "Deep Research Pro Preview (Dec-12-2025)",
+        "api_string": "deep-research-pro-preview-12-2025",
+        "is_default": false,
+        "source": "gemini:/v1beta/models"
+      }
+    ],
+    "claude": [
+      {
+        "provider": "claude",
+        "display_name": "Claude discover latest models",
+        "api_string": "discover-claude-models",
+        "is_default": true,
+        "source": "prompt"
+      },
+      {
+        "provider": "claude",
+        "display_name": "Claude exact model id",
+        "api_string": "enter-claude-model",
+        "is_default": false,
+        "source": "prompt"
+      }
+    ],
+    "grok": [
+      {
+        "provider": "grok",
+        "display_name": "Grok 3",
+        "api_string": "grok-3",
+        "is_default": true,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Latest",
+        "api_string": "grok-3-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Beta",
+        "api_string": "grok-3-beta",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Fast",
+        "api_string": "grok-3-fast",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Fast Latest",
+        "api_string": "grok-3-fast-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Fast Beta",
+        "api_string": "grok-3-fast-beta",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini",
+        "api_string": "grok-3-mini",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini Latest",
+        "api_string": "grok-3-mini-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini Beta",
+        "api_string": "grok-3-mini-beta",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini Fast",
+        "api_string": "grok-3-mini-fast",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini Fast Latest",
+        "api_string": "grok-3-mini-fast-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 3 Mini Fast Beta",
+        "api_string": "grok-3-mini-fast-beta",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 0709",
+        "api_string": "grok-4-0709",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4",
+        "api_string": "grok-4",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Latest",
+        "api_string": "grok-4-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 1 Fast Non Reasoning",
+        "api_string": "grok-4-1-fast-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 1 Fast Non Reasoning Latest",
+        "api_string": "grok-4-1-fast-non-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 1 Fast Reasoning",
+        "api_string": "grok-4-1-fast-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 1 Fast",
+        "api_string": "grok-4-1-fast",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 1 Fast Reasoning Latest",
+        "api_string": "grok-4-1-fast-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Fast Non Reasoning",
+        "api_string": "grok-4-fast-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Fast Non Reasoning Latest",
+        "api_string": "grok-4-fast-non-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Fast Reasoning",
+        "api_string": "grok-4-fast-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Fast",
+        "api_string": "grok-4-fast",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4 Fast Reasoning Latest",
+        "api_string": "grok-4-fast-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 0309 Non Reasoning",
+        "api_string": "grok-4.20-0309-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Non Reasoning",
+        "api_string": "grok-4.20-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Non Reasoning Latest",
+        "api_string": "grok-4.20-non-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta Non Reasoning",
+        "api_string": "grok-4.20-beta-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta Latest Non Reasoning",
+        "api_string": "grok-4.20-beta-latest-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta 0304 Non Reasoning",
+        "api_string": "grok-4.20-experimental-beta-0304-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta Non Reasoning Latest",
+        "api_string": "grok-4.20-experimental-beta-non-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta 0309 Non Reasoning",
+        "api_string": "grok-4.20-beta-0309-non-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Non Reasoning Gv2",
+        "api_string": "grok-4.20-non-reasoning-gv2",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 0309 Reasoning",
+        "api_string": "grok-4.20-0309-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Reasoning Latest",
+        "api_string": "grok-4.20-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20",
+        "api_string": "grok-4.20",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Reasoning",
+        "api_string": "grok-4.20-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 0309",
+        "api_string": "grok-4.20-0309",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta 0309 Reasoning",
+        "api_string": "grok-4.20-beta-0309-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta",
+        "api_string": "grok-4.20-beta",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta 0309",
+        "api_string": "grok-4.20-beta-0309",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta Latest",
+        "api_string": "grok-4.20-beta-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta Latest Reasoning",
+        "api_string": "grok-4.20-beta-latest-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Beta Reasoning",
+        "api_string": "grok-4.20-beta-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta 0304 Reasoning",
+        "api_string": "grok-4.20-experimental-beta-0304-reasoning",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta 0304",
+        "api_string": "grok-4.20-experimental-beta-0304",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta Reasoning Latest",
+        "api_string": "grok-4.20-experimental-beta-reasoning-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Experimental Beta Latest",
+        "api_string": "grok-4.20-experimental-beta-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Reasoning Gv2",
+        "api_string": "grok-4.20-reasoning-gv2",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent 0309",
+        "api_string": "grok-4.20-multi-agent-0309",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent",
+        "api_string": "grok-4.20-multi-agent",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent Latest",
+        "api_string": "grok-4.20-multi-agent-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent Beta Latest",
+        "api_string": "grok-4.20-multi-agent-beta-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent Experimental Beta 0304",
+        "api_string": "grok-4.20-multi-agent-experimental-beta-0304",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent Experimental Beta Latest",
+        "api_string": "grok-4.20-multi-agent-experimental-beta-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.20 Multi Agent Beta 0309",
+        "api_string": "grok-4.20-multi-agent-beta-0309",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.3",
+        "api_string": "grok-4.3",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok 4.3 Latest",
+        "api_string": "grok-4.3-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok Latest",
+        "api_string": "grok-latest",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok Code Fast 1",
+        "api_string": "grok-code-fast-1",
+        "is_default": false,
+        "source": "xai:/v1/language-models"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok Code Fast",
+        "api_string": "grok-code-fast",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      },
+      {
+        "provider": "grok",
+        "display_name": "Grok Code Fast 1 0825",
+        "api_string": "grok-code-fast-1-0825",
+        "is_default": false,
+        "source": "xai:/v1/language-models:alias"
+      }
+    ],
+    "ollama": [
+      {
+        "provider": "ollama",
+        "display_name": "llama3.2:3b",
+        "api_string": "llama3.2:3b",
+        "is_default": true,
+        "source": "ollama:/api/tags"
+      },
+      {
+        "provider": "ollama",
+        "display_name": "gpt-oss:20b",
+        "api_string": "gpt-oss:20b",
+        "is_default": false,
+        "source": "ollama:/api/tags"
+      },
+      {
+        "provider": "ollama",
+        "display_name": "llama2:latest",
+        "api_string": "llama2:latest",
+        "is_default": false,
+        "source": "ollama:/api/tags"
+      }
+    ]
+  },
+  "errors": []
+}

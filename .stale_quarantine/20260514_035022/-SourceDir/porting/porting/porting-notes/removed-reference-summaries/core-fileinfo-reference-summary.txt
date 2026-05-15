@@ -1,0 +1,20 @@
+Removed reference: source/core/FileInfo.*
+========================================
+
+What it was
+-----------
+WinSCP FileInfo.* reads Windows executable version-resource metadata and language translation tables using Windows-specific APIs/includes.
+
+Why it was removed
+------------------
+LinSCP does not need WinSCP's Windows version-resource helper as a porting target. It already has native file/link/icon-oriented behavior and tests around PE icon extraction and .lnk resolution. Keeping this file made the cleaned reference look like it still needed Windows metadata/translation API porting.
+
+Do not port
+-----------
+- <Windows.hpp> version-info APIs
+- WinSCP executable translation-table handling
+- Windows file-version UI metadata helpers
+
+Future-safe alternative
+-----------------------
+If LinSCP needs richer Windows executable metadata later, extend its native PE metadata/icon extractor with focused tests.

@@ -1,0 +1,616 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fontMetadata fileName="default.otf" path="C:\Users\moren\Desktop\claude\default.otf" stem="default" extension=".otf" faceName="CutiePy PS Mono" flavor="sfnt" generatedAt="2026-04-29T02:44:41" sizeBytes="1223172">
+  <tables>
+    <table tag="GlyphOrder" present="true" />
+    <table tag="head" present="true" offset="316" length="54" checkSum="477058435" />
+    <table tag="hhea" present="true" offset="372" length="36" checkSum="91947410" />
+    <table tag="maxp" present="true" offset="408" length="32" checkSum="451292540" />
+    <table tag="OS/2" present="true" offset="440" length="96" checkSum="3843300303" />
+    <table tag="hmtx" present="true" offset="536" length="5958" checkSum="1684170014" />
+    <table tag="cmap" present="true" offset="6496" length="21634" checkSum="1214043385" />
+    <table tag="fpgm" present="true" offset="28132" length="3596" checkSum="1647246203" />
+    <table tag="prep" present="true" offset="31728" length="167" checkSum="1749469340" />
+    <table tag="cvt" present="true" offset="31896" length="52" checkSum="202638068" />
+    <table tag="loca" present="true" offset="31948" length="11916" checkSum="1609241375" />
+    <table tag="glyf" present="true" offset="43864" length="1131755" checkSum="2452813029" />
+    <table tag="name" present="true" offset="1175620" length="1474" checkSum="2595733753" />
+    <table tag="post" present="true" offset="1177096" length="26586" checkSum="4007118346" />
+    <table tag="gasp" present="true" offset="1203684" length="8" checkSum="16" />
+    <table tag="GDEF" present="true" offset="1203692" length="380" checkSum="1499751358" />
+    <table tag="GPOS" present="true" offset="1204072" length="6712" checkSum="86640957" />
+    <table tag="GSUB" present="true" offset="1210784" length="1074" checkSum="1887859918" />
+    <table tag="vhea" present="true" offset="1211860" length="36" checkSum="196286966" />
+    <table tag="vmtx" present="true" offset="1211896" length="11274" checkSum="3423521622" />
+  </tables>
+  <names present="true">
+    <name nameID="0" platformID="3" encodingID="1" languageID="1033">Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)</name>
+    <name nameID="1" platformID="3" encodingID="1" languageID="1033">CutiePy PS Mono</name>
+    <name nameID="2" platformID="3" encodingID="1" languageID="1033">Regular</name>
+    <name nameID="3" platformID="3" encodingID="1" languageID="1033">2.008;GOOG;NotoSansSymbols2-Regular</name>
+    <name nameID="4" platformID="3" encodingID="1" languageID="1033">CutiePy PS Mono</name>
+    <name nameID="5" platformID="3" encodingID="1" languageID="1033">Version 2.008; ttfautohint (v1.8.4.7-5d5b)</name>
+    <name nameID="6" platformID="3" encodingID="1" languageID="1033">CutiePy PS Mono</name>
+    <name nameID="7" platformID="3" encodingID="1" languageID="1033">Noto is a trademark of Google Inc.</name>
+    <name nameID="8" platformID="3" encodingID="1" languageID="1033">Monotype Imaging Inc.</name>
+    <name nameID="9" platformID="3" encodingID="1" languageID="1033">Monotype Design Team</name>
+    <name nameID="10" platformID="3" encodingID="1" languageID="1033">Designed by Monotype design team.</name>
+    <name nameID="11" platformID="3" encodingID="1" languageID="1033">http://www.google.com/get/noto/</name>
+    <name nameID="12" platformID="3" encodingID="1" languageID="1033">http://www.monotype.com/studio</name>
+    <name nameID="13" platformID="3" encodingID="1" languageID="1033">This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL</name>
+    <name nameID="14" platformID="3" encodingID="1" languageID="1033">https://scripts.sil.org/OFL</name>
+    <name nameID="256" platformID="3" encodingID="1" languageID="1033">florin symbol</name>
+    <name nameID="257" platformID="3" encodingID="1" languageID="1033">Titling Alternates I and J for titling and all cap settings</name>
+    <name nameID="258" platformID="3" encodingID="1" languageID="1033">Accented Greek SC</name>
+    <name nameID="259" platformID="3" encodingID="1" languageID="1033">iota adscript</name>
+  </names>
+  <metrics>
+    <head unitsPerEm="1000" xMin="-20" yMin="-180" xMax="600" yMax="820" flags="15" macStyle="0" />
+    <maxp numGlyphs="2978" tableVersion="65536" />
+    <hhea ascent="820" descent="-180" lineGap="0" advanceWidthMax="600" minLeftSideBearing="-20" minRightSideBearing="-20" xMaxExtent="600" numberOfHMetrics="1" />
+    <OS_2 version="4" xAvgCharWidth="600" usWeightClass="400" usWidthClass="5" sTypoAscender="820" sTypoDescender="-180" sTypoLineGap="0" usWinAscent="820" usWinDescent="180" sxHeight="536" sCapHeight="945" achVendID="GOOG" />
+    <post formatType="2.0" isFixedPitch="1" italicAngle="0.0" underlinePosition="-100" underlineThickness="50" />
+    <hmtx glyphMetricCount="2978" minAdvanceWidth="600" maxAdvanceWidth="600" uniqueAdvanceWidthCount="1" uniqueAdvanceWidthsPreview="600" dominantAdvanceWidth="600" dominantAdvanceWidthCount="2978" zeroWidthGlyphCount="0" nonZeroAllSame="true" minLeftSideBearing="-493" maxLeftSideBearing="95" targetAdvanceWidth="600">
+      <samples>
+        <glyph codepoint="U+0020" name="space" advanceWidth="600" leftSideBearing="0" />
+        <glyph codepoint="U+0030" name="zero" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="U+0041" name="A" advanceWidth="600" leftSideBearing="0" />
+        <glyph codepoint="U+004D" name="M" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="U+005F" name="underscore" advanceWidth="600" leftSideBearing="-2" />
+        <glyph codepoint="U+00AF" name="overscore" advanceWidth="600" leftSideBearing="-3" />
+        <glyph codepoint="U+28FF" name="uni28FF" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name=".notdef" advanceWidth="600" leftSideBearing="95" />
+        <glyph codepoint="glyph-order" name="NULL" advanceWidth="600" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="CR" advanceWidth="600" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="space" advanceWidth="600" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="dotmath" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="lozenge" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC0" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC1" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC2" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC3" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC4" advanceWidth="600" leftSideBearing="20" />
+        <glyph codepoint="glyph-order" name="uni4DC5" advanceWidth="600" leftSideBearing="20" />
+      </samples>
+    </hmtx>
+  </metrics>
+  <cmap present="true" mergedCodepointCount="2957">
+    <subtable platformID="0" encodingID="3" language="0" format="4" length="1347">
+      <map codepoint="U+0000" glyph="NULL" />
+      <map codepoint="U+000D" glyph="CR" />
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0021" glyph="exclam" />
+      <map codepoint="U+0022" glyph="quotedbl" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+0024" glyph="dollar" />
+      <map codepoint="U+0025" glyph="percent" />
+      <map codepoint="U+0026" glyph="ampersand" />
+      <map codepoint="U+0027" glyph="quotesingle" />
+      <map codepoint="U+0028" glyph="parenleft" />
+      <map codepoint="U+0029" glyph="parenright" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+002B" glyph="plus" />
+      <map codepoint="U+002C" glyph="comma" />
+      <map codepoint="U+002D" glyph="hyphen" />
+      <map codepoint="U+002E" glyph="period" />
+      <map codepoint="U+002F" glyph="slash" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+003A" glyph="colon" />
+      <map codepoint="U+003B" glyph="semicolon" />
+      <map codepoint="U+003C" glyph="less" />
+      <map codepoint="U+003D" glyph="equal" />
+      <map codepoint="U+003E" glyph="greater" />
+      <map codepoint="U+003F" glyph="question" />
+      <map codepoint="U+0040" glyph="at" />
+      <map codepoint="U+0041" glyph="A" />
+      <map codepoint="U+0042" glyph="B" />
+      <map codepoint="U+0043" glyph="C" />
+      <map codepoint="U+0044" glyph="D" />
+      <map codepoint="U+0045" glyph="E" />
+      <map codepoint="U+0046" glyph="F" />
+      <map codepoint="U+0047" glyph="G" />
+      <map codepoint="U+0048" glyph="H" />
+      <map codepoint="U+0049" glyph="I" />
+      <map codepoint="U+004A" glyph="J" />
+      <map codepoint="U+004B" glyph="K" />
+      <map codepoint="U+004C" glyph="L" />
+      <map codepoint="U+004D" glyph="M" />
+      <map codepoint="U+004E" glyph="N" />
+      <map codepoint="U+004F" glyph="O" />
+      <map codepoint="U+0050" glyph="P" />
+      <map codepoint="U+0051" glyph="Q" />
+      <map codepoint="U+0052" glyph="R" />
+      <map codepoint="U+0053" glyph="S" />
+      <map codepoint="U+0054" glyph="T" />
+      <map codepoint="U+0055" glyph="U" />
+      <map codepoint="U+0056" glyph="V" />
+      <map codepoint="U+0057" glyph="W" />
+      <map codepoint="U+0058" glyph="X" />
+      <map codepoint="U+0059" glyph="Y" />
+      <map codepoint="U+005A" glyph="Z" />
+      <map codepoint="U+005B" glyph="bracketleft" />
+      <map codepoint="U+005C" glyph="backslash" />
+      <map codepoint="U+005D" glyph="bracketright" />
+      <map codepoint="U+005E" glyph="asciicircum" />
+      <map codepoint="U+005F" glyph="underscore" />
+      <map codepoint="U+0060" glyph="grave" />
+      <map codepoint="U+0061" glyph="a" />
+      <map codepoint="U+0062" glyph="b" />
+      <map codepoint="U+0063" glyph="c" />
+      <map codepoint="U+0064" glyph="d" />
+      <map codepoint="U+0065" glyph="e" />
+      <map codepoint="U+0066" glyph="f" />
+      <map codepoint="U+0067" glyph="g" />
+      <map codepoint="U+0068" glyph="h" />
+      <map codepoint="U+0069" glyph="i" />
+      <map codepoint="U+006A" glyph="j" />
+      <map codepoint="U+006B" glyph="k" />
+      <map codepoint="U+006C" glyph="l" />
+      <map codepoint="U+006D" glyph="m" />
+      <map codepoint="U+006E" glyph="n" />
+      <map codepoint="U+006F" glyph="o" />
+      <map codepoint="U+0070" glyph="p" />
+      <map codepoint="U+0071" glyph="q" />
+      <map codepoint="U+0072" glyph="r" />
+      <map codepoint="U+0073" glyph="s" />
+      <map codepoint="U+0074" glyph="t" />
+      <map codepoint="U+0075" glyph="u" />
+      <map codepoint="U+0076" glyph="v" />
+      <map codepoint="U+0077" glyph="w" />
+      <map codepoint="U+0078" glyph="x" />
+      <map codepoint="U+0079" glyph="y" />
+      <map codepoint="U+007A" glyph="z" />
+      <map codepoint="U+007B" glyph="braceleft" />
+      <map codepoint="U+007C" glyph="bar" />
+      <map codepoint="U+007D" glyph="braceright" />
+      <map codepoint="U+007E" glyph="asciitilde" />
+      <map codepoint="U+007F" glyph="DEL" />
+      <map codepoint="U+00A0" glyph="uni00A0" />
+      <map codepoint="U+00A1" glyph="exclamdown" />
+      <map codepoint="U+00A2" glyph="cent" />
+      <map codepoint="U+00A3" glyph="sterling" />
+      <map codepoint="U+00A5" glyph="yen" />
+      <map codepoint="U+00A7" glyph="section" />
+      <map codepoint="U+00A8" glyph="dieresis" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AA" glyph="ordfeminine" />
+      <map codepoint="U+00AB" glyph="guillemotleft" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+00AF" glyph="overscore" />
+      <map codepoint="U+00B0" glyph="degree" />
+      <map codepoint="U+00B4" glyph="acute" />
+      <map codepoint="U+00B6" glyph="paragraph" />
+      <map codepoint="U+00B7" glyph="periodcentered" />
+      <map codepoint="U+00B8" glyph="cedilla" />
+      <map codepoint="U+00BA" glyph="ordmasculine" />
+      <map codepoint="U+00BB" glyph="guillemotright" />
+      <map codepoint="U+00BF" glyph="questiondown" />
+      <map codepoint="U+00C0" glyph="Agrave" />
+      <map codepoint="U+00C1" glyph="Aacute" />
+      <map codepoint="U+00C2" glyph="Acircumflex" />
+      <map codepoint="U+00C3" glyph="Atilde" />
+      <map codepoint="U+00C4" glyph="Adieresis" />
+      <map codepoint="U+00C5" glyph="Aring" />
+      <map codepoint="U+00C6" glyph="AE" />
+      <map codepoint="U+00C7" glyph="Ccedilla" />
+      <map codepoint="U+00C8" glyph="Egrave" />
+      <map codepoint="U+00C9" glyph="Eacute" />
+    </subtable>
+    <subtable platformID="0" encodingID="4" language="0" format="12" length="2957">
+      <map codepoint="U+0000" glyph="NULL" />
+      <map codepoint="U+000D" glyph="CR" />
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0021" glyph="exclam" />
+      <map codepoint="U+0022" glyph="quotedbl" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+0024" glyph="dollar" />
+      <map codepoint="U+0025" glyph="percent" />
+      <map codepoint="U+0026" glyph="ampersand" />
+      <map codepoint="U+0027" glyph="quotesingle" />
+      <map codepoint="U+0028" glyph="parenleft" />
+      <map codepoint="U+0029" glyph="parenright" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+002B" glyph="plus" />
+      <map codepoint="U+002C" glyph="comma" />
+      <map codepoint="U+002D" glyph="hyphen" />
+      <map codepoint="U+002E" glyph="period" />
+      <map codepoint="U+002F" glyph="slash" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+003A" glyph="colon" />
+      <map codepoint="U+003B" glyph="semicolon" />
+      <map codepoint="U+003C" glyph="less" />
+      <map codepoint="U+003D" glyph="equal" />
+      <map codepoint="U+003E" glyph="greater" />
+      <map codepoint="U+003F" glyph="question" />
+      <map codepoint="U+0040" glyph="at" />
+      <map codepoint="U+0041" glyph="A" />
+      <map codepoint="U+0042" glyph="B" />
+      <map codepoint="U+0043" glyph="C" />
+      <map codepoint="U+0044" glyph="D" />
+      <map codepoint="U+0045" glyph="E" />
+      <map codepoint="U+0046" glyph="F" />
+      <map codepoint="U+0047" glyph="G" />
+      <map codepoint="U+0048" glyph="H" />
+      <map codepoint="U+0049" glyph="I" />
+      <map codepoint="U+004A" glyph="J" />
+      <map codepoint="U+004B" glyph="K" />
+      <map codepoint="U+004C" glyph="L" />
+      <map codepoint="U+004D" glyph="M" />
+      <map codepoint="U+004E" glyph="N" />
+      <map codepoint="U+004F" glyph="O" />
+      <map codepoint="U+0050" glyph="P" />
+      <map codepoint="U+0051" glyph="Q" />
+      <map codepoint="U+0052" glyph="R" />
+      <map codepoint="U+0053" glyph="S" />
+      <map codepoint="U+0054" glyph="T" />
+      <map codepoint="U+0055" glyph="U" />
+      <map codepoint="U+0056" glyph="V" />
+      <map codepoint="U+0057" glyph="W" />
+      <map codepoint="U+0058" glyph="X" />
+      <map codepoint="U+0059" glyph="Y" />
+      <map codepoint="U+005A" glyph="Z" />
+      <map codepoint="U+005B" glyph="bracketleft" />
+      <map codepoint="U+005C" glyph="backslash" />
+      <map codepoint="U+005D" glyph="bracketright" />
+      <map codepoint="U+005E" glyph="asciicircum" />
+      <map codepoint="U+005F" glyph="underscore" />
+      <map codepoint="U+0060" glyph="grave" />
+      <map codepoint="U+0061" glyph="a" />
+      <map codepoint="U+0062" glyph="b" />
+      <map codepoint="U+0063" glyph="c" />
+      <map codepoint="U+0064" glyph="d" />
+      <map codepoint="U+0065" glyph="e" />
+      <map codepoint="U+0066" glyph="f" />
+      <map codepoint="U+0067" glyph="g" />
+      <map codepoint="U+0068" glyph="h" />
+      <map codepoint="U+0069" glyph="i" />
+      <map codepoint="U+006A" glyph="j" />
+      <map codepoint="U+006B" glyph="k" />
+      <map codepoint="U+006C" glyph="l" />
+      <map codepoint="U+006D" glyph="m" />
+      <map codepoint="U+006E" glyph="n" />
+      <map codepoint="U+006F" glyph="o" />
+      <map codepoint="U+0070" glyph="p" />
+      <map codepoint="U+0071" glyph="q" />
+      <map codepoint="U+0072" glyph="r" />
+      <map codepoint="U+0073" glyph="s" />
+      <map codepoint="U+0074" glyph="t" />
+      <map codepoint="U+0075" glyph="u" />
+      <map codepoint="U+0076" glyph="v" />
+      <map codepoint="U+0077" glyph="w" />
+      <map codepoint="U+0078" glyph="x" />
+      <map codepoint="U+0079" glyph="y" />
+      <map codepoint="U+007A" glyph="z" />
+      <map codepoint="U+007B" glyph="braceleft" />
+      <map codepoint="U+007C" glyph="bar" />
+      <map codepoint="U+007D" glyph="braceright" />
+      <map codepoint="U+007E" glyph="asciitilde" />
+      <map codepoint="U+007F" glyph="DEL" />
+      <map codepoint="U+00A0" glyph="uni00A0" />
+      <map codepoint="U+00A1" glyph="exclamdown" />
+      <map codepoint="U+00A2" glyph="cent" />
+      <map codepoint="U+00A3" glyph="sterling" />
+      <map codepoint="U+00A5" glyph="yen" />
+      <map codepoint="U+00A7" glyph="section" />
+      <map codepoint="U+00A8" glyph="dieresis" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AA" glyph="ordfeminine" />
+      <map codepoint="U+00AB" glyph="guillemotleft" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+00AF" glyph="overscore" />
+      <map codepoint="U+00B0" glyph="degree" />
+      <map codepoint="U+00B4" glyph="acute" />
+      <map codepoint="U+00B6" glyph="paragraph" />
+      <map codepoint="U+00B7" glyph="periodcentered" />
+      <map codepoint="U+00B8" glyph="cedilla" />
+      <map codepoint="U+00BA" glyph="ordmasculine" />
+      <map codepoint="U+00BB" glyph="guillemotright" />
+      <map codepoint="U+00BF" glyph="questiondown" />
+      <map codepoint="U+00C0" glyph="Agrave" />
+      <map codepoint="U+00C1" glyph="Aacute" />
+      <map codepoint="U+00C2" glyph="Acircumflex" />
+      <map codepoint="U+00C3" glyph="Atilde" />
+      <map codepoint="U+00C4" glyph="Adieresis" />
+      <map codepoint="U+00C5" glyph="Aring" />
+      <map codepoint="U+00C6" glyph="AE" />
+      <map codepoint="U+00C7" glyph="Ccedilla" />
+      <map codepoint="U+00C8" glyph="Egrave" />
+      <map codepoint="U+00C9" glyph="Eacute" />
+    </subtable>
+    <subtable platformID="3" encodingID="1" language="0" format="4" length="1347">
+      <map codepoint="U+0000" glyph="NULL" />
+      <map codepoint="U+000D" glyph="CR" />
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0021" glyph="exclam" />
+      <map codepoint="U+0022" glyph="quotedbl" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+0024" glyph="dollar" />
+      <map codepoint="U+0025" glyph="percent" />
+      <map codepoint="U+0026" glyph="ampersand" />
+      <map codepoint="U+0027" glyph="quotesingle" />
+      <map codepoint="U+0028" glyph="parenleft" />
+      <map codepoint="U+0029" glyph="parenright" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+002B" glyph="plus" />
+      <map codepoint="U+002C" glyph="comma" />
+      <map codepoint="U+002D" glyph="hyphen" />
+      <map codepoint="U+002E" glyph="period" />
+      <map codepoint="U+002F" glyph="slash" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+003A" glyph="colon" />
+      <map codepoint="U+003B" glyph="semicolon" />
+      <map codepoint="U+003C" glyph="less" />
+      <map codepoint="U+003D" glyph="equal" />
+      <map codepoint="U+003E" glyph="greater" />
+      <map codepoint="U+003F" glyph="question" />
+      <map codepoint="U+0040" glyph="at" />
+      <map codepoint="U+0041" glyph="A" />
+      <map codepoint="U+0042" glyph="B" />
+      <map codepoint="U+0043" glyph="C" />
+      <map codepoint="U+0044" glyph="D" />
+      <map codepoint="U+0045" glyph="E" />
+      <map codepoint="U+0046" glyph="F" />
+      <map codepoint="U+0047" glyph="G" />
+      <map codepoint="U+0048" glyph="H" />
+      <map codepoint="U+0049" glyph="I" />
+      <map codepoint="U+004A" glyph="J" />
+      <map codepoint="U+004B" glyph="K" />
+      <map codepoint="U+004C" glyph="L" />
+      <map codepoint="U+004D" glyph="M" />
+      <map codepoint="U+004E" glyph="N" />
+      <map codepoint="U+004F" glyph="O" />
+      <map codepoint="U+0050" glyph="P" />
+      <map codepoint="U+0051" glyph="Q" />
+      <map codepoint="U+0052" glyph="R" />
+      <map codepoint="U+0053" glyph="S" />
+      <map codepoint="U+0054" glyph="T" />
+      <map codepoint="U+0055" glyph="U" />
+      <map codepoint="U+0056" glyph="V" />
+      <map codepoint="U+0057" glyph="W" />
+      <map codepoint="U+0058" glyph="X" />
+      <map codepoint="U+0059" glyph="Y" />
+      <map codepoint="U+005A" glyph="Z" />
+      <map codepoint="U+005B" glyph="bracketleft" />
+      <map codepoint="U+005C" glyph="backslash" />
+      <map codepoint="U+005D" glyph="bracketright" />
+      <map codepoint="U+005E" glyph="asciicircum" />
+      <map codepoint="U+005F" glyph="underscore" />
+      <map codepoint="U+0060" glyph="grave" />
+      <map codepoint="U+0061" glyph="a" />
+      <map codepoint="U+0062" glyph="b" />
+      <map codepoint="U+0063" glyph="c" />
+      <map codepoint="U+0064" glyph="d" />
+      <map codepoint="U+0065" glyph="e" />
+      <map codepoint="U+0066" glyph="f" />
+      <map codepoint="U+0067" glyph="g" />
+      <map codepoint="U+0068" glyph="h" />
+      <map codepoint="U+0069" glyph="i" />
+      <map codepoint="U+006A" glyph="j" />
+      <map codepoint="U+006B" glyph="k" />
+      <map codepoint="U+006C" glyph="l" />
+      <map codepoint="U+006D" glyph="m" />
+      <map codepoint="U+006E" glyph="n" />
+      <map codepoint="U+006F" glyph="o" />
+      <map codepoint="U+0070" glyph="p" />
+      <map codepoint="U+0071" glyph="q" />
+      <map codepoint="U+0072" glyph="r" />
+      <map codepoint="U+0073" glyph="s" />
+      <map codepoint="U+0074" glyph="t" />
+      <map codepoint="U+0075" glyph="u" />
+      <map codepoint="U+0076" glyph="v" />
+      <map codepoint="U+0077" glyph="w" />
+      <map codepoint="U+0078" glyph="x" />
+      <map codepoint="U+0079" glyph="y" />
+      <map codepoint="U+007A" glyph="z" />
+      <map codepoint="U+007B" glyph="braceleft" />
+      <map codepoint="U+007C" glyph="bar" />
+      <map codepoint="U+007D" glyph="braceright" />
+      <map codepoint="U+007E" glyph="asciitilde" />
+      <map codepoint="U+007F" glyph="DEL" />
+      <map codepoint="U+00A0" glyph="uni00A0" />
+      <map codepoint="U+00A1" glyph="exclamdown" />
+      <map codepoint="U+00A2" glyph="cent" />
+      <map codepoint="U+00A3" glyph="sterling" />
+      <map codepoint="U+00A5" glyph="yen" />
+      <map codepoint="U+00A7" glyph="section" />
+      <map codepoint="U+00A8" glyph="dieresis" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AA" glyph="ordfeminine" />
+      <map codepoint="U+00AB" glyph="guillemotleft" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+00AF" glyph="overscore" />
+      <map codepoint="U+00B0" glyph="degree" />
+      <map codepoint="U+00B4" glyph="acute" />
+      <map codepoint="U+00B6" glyph="paragraph" />
+      <map codepoint="U+00B7" glyph="periodcentered" />
+      <map codepoint="U+00B8" glyph="cedilla" />
+      <map codepoint="U+00BA" glyph="ordmasculine" />
+      <map codepoint="U+00BB" glyph="guillemotright" />
+      <map codepoint="U+00BF" glyph="questiondown" />
+      <map codepoint="U+00C0" glyph="Agrave" />
+      <map codepoint="U+00C1" glyph="Aacute" />
+      <map codepoint="U+00C2" glyph="Acircumflex" />
+      <map codepoint="U+00C3" glyph="Atilde" />
+      <map codepoint="U+00C4" glyph="Adieresis" />
+      <map codepoint="U+00C5" glyph="Aring" />
+      <map codepoint="U+00C6" glyph="AE" />
+      <map codepoint="U+00C7" glyph="Ccedilla" />
+      <map codepoint="U+00C8" glyph="Egrave" />
+      <map codepoint="U+00C9" glyph="Eacute" />
+    </subtable>
+    <subtable platformID="3" encodingID="10" language="0" format="12" length="2957">
+      <map codepoint="U+0000" glyph="NULL" />
+      <map codepoint="U+000D" glyph="CR" />
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+0021" glyph="exclam" />
+      <map codepoint="U+0022" glyph="quotedbl" />
+      <map codepoint="U+0023" glyph="numbersign" />
+      <map codepoint="U+0024" glyph="dollar" />
+      <map codepoint="U+0025" glyph="percent" />
+      <map codepoint="U+0026" glyph="ampersand" />
+      <map codepoint="U+0027" glyph="quotesingle" />
+      <map codepoint="U+0028" glyph="parenleft" />
+      <map codepoint="U+0029" glyph="parenright" />
+      <map codepoint="U+002A" glyph="asterisk" />
+      <map codepoint="U+002B" glyph="plus" />
+      <map codepoint="U+002C" glyph="comma" />
+      <map codepoint="U+002D" glyph="hyphen" />
+      <map codepoint="U+002E" glyph="period" />
+      <map codepoint="U+002F" glyph="slash" />
+      <map codepoint="U+0030" glyph="zero" />
+      <map codepoint="U+0031" glyph="one" />
+      <map codepoint="U+0032" glyph="two" />
+      <map codepoint="U+0033" glyph="three" />
+      <map codepoint="U+0034" glyph="four" />
+      <map codepoint="U+0035" glyph="five" />
+      <map codepoint="U+0036" glyph="six" />
+      <map codepoint="U+0037" glyph="seven" />
+      <map codepoint="U+0038" glyph="eight" />
+      <map codepoint="U+0039" glyph="nine" />
+      <map codepoint="U+003A" glyph="colon" />
+      <map codepoint="U+003B" glyph="semicolon" />
+      <map codepoint="U+003C" glyph="less" />
+      <map codepoint="U+003D" glyph="equal" />
+      <map codepoint="U+003E" glyph="greater" />
+      <map codepoint="U+003F" glyph="question" />
+      <map codepoint="U+0040" glyph="at" />
+      <map codepoint="U+0041" glyph="A" />
+      <map codepoint="U+0042" glyph="B" />
+      <map codepoint="U+0043" glyph="C" />
+      <map codepoint="U+0044" glyph="D" />
+      <map codepoint="U+0045" glyph="E" />
+      <map codepoint="U+0046" glyph="F" />
+      <map codepoint="U+0047" glyph="G" />
+      <map codepoint="U+0048" glyph="H" />
+      <map codepoint="U+0049" glyph="I" />
+      <map codepoint="U+004A" glyph="J" />
+      <map codepoint="U+004B" glyph="K" />
+      <map codepoint="U+004C" glyph="L" />
+      <map codepoint="U+004D" glyph="M" />
+      <map codepoint="U+004E" glyph="N" />
+      <map codepoint="U+004F" glyph="O" />
+      <map codepoint="U+0050" glyph="P" />
+      <map codepoint="U+0051" glyph="Q" />
+      <map codepoint="U+0052" glyph="R" />
+      <map codepoint="U+0053" glyph="S" />
+      <map codepoint="U+0054" glyph="T" />
+      <map codepoint="U+0055" glyph="U" />
+      <map codepoint="U+0056" glyph="V" />
+      <map codepoint="U+0057" glyph="W" />
+      <map codepoint="U+0058" glyph="X" />
+      <map codepoint="U+0059" glyph="Y" />
+      <map codepoint="U+005A" glyph="Z" />
+      <map codepoint="U+005B" glyph="bracketleft" />
+      <map codepoint="U+005C" glyph="backslash" />
+      <map codepoint="U+005D" glyph="bracketright" />
+      <map codepoint="U+005E" glyph="asciicircum" />
+      <map codepoint="U+005F" glyph="underscore" />
+      <map codepoint="U+0060" glyph="grave" />
+      <map codepoint="U+0061" glyph="a" />
+      <map codepoint="U+0062" glyph="b" />
+      <map codepoint="U+0063" glyph="c" />
+      <map codepoint="U+0064" glyph="d" />
+      <map codepoint="U+0065" glyph="e" />
+      <map codepoint="U+0066" glyph="f" />
+      <map codepoint="U+0067" glyph="g" />
+      <map codepoint="U+0068" glyph="h" />
+      <map codepoint="U+0069" glyph="i" />
+      <map codepoint="U+006A" glyph="j" />
+      <map codepoint="U+006B" glyph="k" />
+      <map codepoint="U+006C" glyph="l" />
+      <map codepoint="U+006D" glyph="m" />
+      <map codepoint="U+006E" glyph="n" />
+      <map codepoint="U+006F" glyph="o" />
+      <map codepoint="U+0070" glyph="p" />
+      <map codepoint="U+0071" glyph="q" />
+      <map codepoint="U+0072" glyph="r" />
+      <map codepoint="U+0073" glyph="s" />
+      <map codepoint="U+0074" glyph="t" />
+      <map codepoint="U+0075" glyph="u" />
+      <map codepoint="U+0076" glyph="v" />
+      <map codepoint="U+0077" glyph="w" />
+      <map codepoint="U+0078" glyph="x" />
+      <map codepoint="U+0079" glyph="y" />
+      <map codepoint="U+007A" glyph="z" />
+      <map codepoint="U+007B" glyph="braceleft" />
+      <map codepoint="U+007C" glyph="bar" />
+      <map codepoint="U+007D" glyph="braceright" />
+      <map codepoint="U+007E" glyph="asciitilde" />
+      <map codepoint="U+007F" glyph="DEL" />
+      <map codepoint="U+00A0" glyph="uni00A0" />
+      <map codepoint="U+00A1" glyph="exclamdown" />
+      <map codepoint="U+00A2" glyph="cent" />
+      <map codepoint="U+00A3" glyph="sterling" />
+      <map codepoint="U+00A5" glyph="yen" />
+      <map codepoint="U+00A7" glyph="section" />
+      <map codepoint="U+00A8" glyph="dieresis" />
+      <map codepoint="U+00A9" glyph="copyright" />
+      <map codepoint="U+00AA" glyph="ordfeminine" />
+      <map codepoint="U+00AB" glyph="guillemotleft" />
+      <map codepoint="U+00AE" glyph="registered" />
+      <map codepoint="U+00AF" glyph="overscore" />
+      <map codepoint="U+00B0" glyph="degree" />
+      <map codepoint="U+00B4" glyph="acute" />
+      <map codepoint="U+00B6" glyph="paragraph" />
+      <map codepoint="U+00B7" glyph="periodcentered" />
+      <map codepoint="U+00B8" glyph="cedilla" />
+      <map codepoint="U+00BA" glyph="ordmasculine" />
+      <map codepoint="U+00BB" glyph="guillemotright" />
+      <map codepoint="U+00BF" glyph="questiondown" />
+      <map codepoint="U+00C0" glyph="Agrave" />
+      <map codepoint="U+00C1" glyph="Aacute" />
+      <map codepoint="U+00C2" glyph="Acircumflex" />
+      <map codepoint="U+00C3" glyph="Atilde" />
+      <map codepoint="U+00C4" glyph="Adieresis" />
+      <map codepoint="U+00C5" glyph="Aring" />
+      <map codepoint="U+00C6" glyph="AE" />
+      <map codepoint="U+00C7" glyph="Ccedilla" />
+      <map codepoint="U+00C8" glyph="Egrave" />
+      <map codepoint="U+00C9" glyph="Eacute" />
+    </subtable>
+  </cmap>
+  <layoutFeatures>
+    <table tag="GSUB" present="true">
+      <feature tag="aalt" />
+      <feature tag="ccmp" />
+      <feature tag="ccmp" />
+      <feature tag="ccmp" />
+      <feature tag="ccmp" />
+      <feature tag="locl" />
+      <feature tag="locl" />
+      <feature tag="ordn" />
+    </table>
+    <table tag="GPOS" present="true">
+      <feature tag="kern" />
+      <feature tag="kern" />
+      <feature tag="mark" />
+      <feature tag="mkmk" />
+    </table>
+  </layoutFeatures>
+</fontMetadata>

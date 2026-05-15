@@ -1,0 +1,18 @@
+LinSCP pass 195 - Ubuntu build log and dependency hardening
+
+Purpose:
+- Make ./build.sh the no-guess Ubuntu entry point.
+- Capture the full first-run/build output to linscp-build.log.
+- Harden Ubuntu apt/dependency setup before compile probes.
+- Keep the root flattened layout: Makefile and build.sh live directly in linscp/.
+
+User command:
+  cd linscp
+  ./build.sh
+
+If it fails:
+  tail -n 160 linscp-build.log
+
+Still not proven in this container:
+- Live SSH/SFTP server operations.
+- Visible Ubuntu GUI open/connect/list.

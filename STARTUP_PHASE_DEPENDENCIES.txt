@@ -1,0 +1,453 @@
+CUTIEPY STARTUP PHASE DEPENDENCY MAP
+====================================
+Generated: 2026-05-12T12:06:31
+
+Legend:
+  ENUM 1: runtime_paths
+  ENUM 2: cli_parsed
+  ENUM 3: config_loaded
+  ENUM 4: db_backend_seeded
+  ENUM 5: debugger_ready
+  ENUM 6: process_tables_ready
+  ENUM 7: dependencies_checked
+  ENUM 8: required_imports_verified
+  ENUM 9: app_exists
+  ENUM 10: provider_config_ready
+  ENUM 11: offscreen_ready
+  ENUM 12: child_launched
+  ENUM 13: filesystem_ready
+  ENUM 14: qt_importable
+  ENUM 15: network_optional
+
+Phase inventory:
+- parent-bootstrap-runtime-paths
+    id: 10
+    minimum_row: 0
+    preferred_column: 1
+    dependencies: none
+    dependency_producers: none
+    produces: runtime_paths, filesystem_ready
+    # can skip? no
+    # skips: never; phase has no startup dependencies and should not skip
+    notes: Foundation phase. Keep in the first row; it must always run and mark runtime_paths/filesystem_ready.
+    estimate_seconds: 0.002000
+- parent-bootstrap-worker-short-circuit
+    id: 20
+    minimum_row: 0
+    preferred_column: 2
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.001000
+- parent-bootstrap-command-short-circuit
+    id: 30
+    minimum_row: 0
+    preferred_column: 3
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.003000
+- parent-bootstrap-banner
+    id: 40
+    minimum_row: 0
+    preferred_column: 4
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-verbose-header
+    id: 50
+    minimum_row: 0
+    preferred_column: 5
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-manifest
+    id: 60
+    minimum_row: 1
+    preferred_column: 6
+    dependencies: runtime_paths, filesystem_ready
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths, filesystem_ready not ready
+    estimate_seconds: 0.003000
+- parent-bootstrap-early-cli
+    id: 70
+    minimum_row: 1
+    preferred_column: 1
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-parse-cli
+    id: 80
+    minimum_row: 1
+    preferred_column: 2
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: cli_parsed
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.004000
+- parent-bootstrap-warn-missing-values
+    id: 90
+    minimum_row: 2
+    preferred_column: 3
+    dependencies: cli_parsed
+    dependency_producers: parent-bootstrap-parse-cli
+    produces: none
+    # can skip? yes
+    # skips: if cli_parsed not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-seed-db-backend
+    id: 100
+    minimum_row: 3
+    preferred_column: 1
+    dependencies: cli_parsed, config_loaded
+    dependency_producers: parent-bootstrap-parse-cli, parent-bootstrap-sync-api-config
+    produces: db_backend_seeded
+    # can skip? yes
+    # skips: if cli_parsed, config_loaded not ready
+    notes: Requires parsed CLI and loaded config; seeds DB backend flags only, does not open a connection just to check readiness.
+    estimate_seconds: 0.003000
+- parent-bootstrap-sync-api-config
+    id: 110
+    minimum_row: 2
+    preferred_column: 2
+    dependencies: runtime_paths, filesystem_ready
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: config_loaded, provider_config_ready
+    # can skip? yes
+    # skips: if runtime_paths, filesystem_ready not ready
+    notes: Loads config.ini and stages provider settings. Do not run DB/provider phases before this has completed.
+    estimate_seconds: 0.179000
+- parent-bootstrap-debugger-method-recovery
+    id: 120
+    minimum_row: 2
+    preferred_column: 3
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-create-debugger
+    id: 130
+    minimum_row: 4
+    preferred_column: 4
+    dependencies: db_backend_seeded, config_loaded
+    dependency_producers: parent-bootstrap-seed-db-backend, parent-bootstrap-sync-api-config
+    produces: debugger_ready
+    # can skip? yes
+    # skips: if db_backend_seeded, config_loaded not ready
+    notes: Requires config and DB backend seed; creates debugger/database surfaces.
+    estimate_seconds: 0.021000
+- parent-bootstrap-clear-process-tables
+    id: 140
+    minimum_row: 5
+    preferred_column: 5
+    dependencies: debugger_ready, db_backend_seeded
+    dependency_producers: parent-bootstrap-create-debugger, parent-bootstrap-seed-db-backend
+    produces: process_tables_ready
+    # can skip? yes
+    # skips: if debugger_ready, db_backend_seeded not ready
+    notes: Requires debugger/DB surfaces. Process-table consumers should not share a skip-capable producer column.
+    estimate_seconds: 0.017000
+- parent-bootstrap-configure-debugger-trace
+    id: 150
+    minimum_row: 5
+    preferred_column: 6
+    dependencies: debugger_ready
+    dependency_producers: parent-bootstrap-create-debugger
+    produces: none
+    # can skip? yes
+    # skips: if debugger_ready not ready
+    estimate_seconds: 0.002000
+- parent-bootstrap-startup-snapshot
+    id: 160
+    minimum_row: 6
+    preferred_column: 6
+    dependencies: debugger_ready
+    dependency_producers: parent-bootstrap-create-debugger
+    produces: none
+    # can skip? yes
+    # skips: if debugger_ready not ready
+    estimate_seconds: 3.000000
+- parent-bootstrap-start-ollama
+    id: 170
+    minimum_row: 3
+    preferred_column: 4
+    dependencies: config_loaded
+    dependency_producers: parent-bootstrap-sync-api-config
+    produces: none
+    # can skip? yes
+    # skips: if config_loaded not ready
+    estimate_seconds: 12.000000
+- parent-bootstrap-refresh-model-catalog
+    id: 180
+    minimum_row: 4
+    preferred_column: 5
+    dependencies: config_loaded
+    dependency_producers: parent-bootstrap-sync-api-config
+    produces: none
+    # can skip? yes
+    # skips: if config_loaded not ready
+    estimate_seconds: 10.000000
+- parent-bootstrap-start-kernel
+    id: 190
+    minimum_row: 5
+    preferred_column: 5
+    dependencies: debugger_ready
+    dependency_producers: parent-bootstrap-create-debugger
+    produces: none
+    # can skip? yes
+    # skips: if debugger_ready not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-terminal-font-worker
+    id: 200
+    minimum_row: 3
+    preferred_column: 2
+    dependencies: config_loaded, filesystem_ready
+    dependency_producers: parent-bootstrap-sync-api-config, parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if config_loaded, filesystem_ready not ready
+    estimate_seconds: 20.000000
+- parent-bootstrap-discover-startup-tools
+    id: 210
+    minimum_row: 7
+    preferred_column: 6
+    dependencies: required_imports_verified, debugger_ready
+    dependency_producers: parent-bootstrap-verify-required-modules, parent-bootstrap-create-debugger
+    produces: none
+    # can skip? yes
+    # skips: if required_imports_verified, debugger_ready not ready
+    estimate_seconds: 8.000000
+- parent-bootstrap-clear-pycache
+    id: 220
+    minimum_row: 1
+    preferred_column: 2
+    dependencies: filesystem_ready
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if filesystem_ready not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-startup-scan-gate
+    id: 230
+    minimum_row: 6
+    preferred_column: 3
+    dependencies: debugger_ready, filesystem_ready
+    dependency_producers: parent-bootstrap-create-debugger, parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if debugger_ready, filesystem_ready not ready
+    estimate_seconds: 18.000000
+- parent-bootstrap-show-errored-processes
+    id: 240
+    minimum_row: 6
+    preferred_column: 1
+    dependencies: process_tables_ready
+    dependency_producers: parent-bootstrap-clear-process-tables
+    produces: none
+    # can skip? yes
+    # skips: if process_tables_ready not ready
+    estimate_seconds: 1.000000
+- parent-bootstrap-install-missing-dependencies
+    id: 250
+    minimum_row: 3
+    preferred_column: 1
+    dependencies: runtime_paths, config_loaded
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-sync-api-config
+    produces: dependencies_checked
+    # can skip? yes
+    # skips: if runtime_paths, config_loaded not ready
+    notes: May launch dependency repair. It can run after config/runtime paths, but required-import consumers should live in other columns.
+    estimate_seconds: 30.000000
+- parent-bootstrap-verify-required-modules
+    id: 260
+    minimum_row: 4
+    preferred_column: 1
+    dependencies: dependencies_checked
+    dependency_producers: parent-bootstrap-install-missing-dependencies
+    produces: required_imports_verified, qt_importable
+    # can skip? yes
+    # skips: if dependencies_checked not ready
+    notes: Marks required_imports and qt_importable after dependency repair. Keep consumers in other columns where possible.
+    estimate_seconds: 4.000000
+- parent-bootstrap-stage-provider-keys
+    id: 270
+    minimum_row: 3
+    preferred_column: 2
+    dependencies: config_loaded
+    dependency_producers: parent-bootstrap-sync-api-config
+    produces: provider_config_ready
+    # can skip? yes
+    # skips: if config_loaded not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-verify-bundle-artifacts
+    id: 280
+    minimum_row: 1
+    preferred_column: 4
+    dependencies: filesystem_ready
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: app_exists, filesystem_ready
+    # can skip? yes
+    # skips: if filesystem_ready not ready
+    estimate_seconds: 3.000000
+- parent-bootstrap-preflight-compile
+    id: 290
+    minimum_row: 7
+    preferred_column: 1
+    dependencies: required_imports_verified, app_exists
+    dependency_producers: parent-bootstrap-verify-required-modules, parent-bootstrap-verify-app-exists, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if required_imports_verified, app_exists not ready
+    estimate_seconds: 8.000000
+- parent-bootstrap-verify-app-exists
+    id: 300
+    minimum_row: 1
+    preferred_column: 4
+    dependencies: filesystem_ready
+    dependency_producers: parent-bootstrap-runtime-paths, parent-bootstrap-verify-bundle-artifacts
+    produces: app_exists
+    # can skip? yes
+    # skips: if filesystem_ready not ready
+    estimate_seconds: 1.000000
+- parent-bootstrap-emit-unknown-cli-warnings
+    id: 310
+    minimum_row: 2
+    preferred_column: 4
+    dependencies: cli_parsed
+    dependency_producers: parent-bootstrap-parse-cli
+    produces: none
+    # can skip? yes
+    # skips: if cli_parsed not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-fast-headless-exec
+    id: 320
+    minimum_row: 7
+    preferred_column: 5
+    dependencies: required_imports_verified, app_exists
+    dependency_producers: parent-bootstrap-verify-required-modules, parent-bootstrap-verify-app-exists, parent-bootstrap-verify-bundle-artifacts
+    produces: none
+    # can skip? yes
+    # skips: if required_imports_verified, app_exists not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-start-offscreen-display
+    id: 330
+    minimum_row: 7
+    preferred_column: 6
+    dependencies: required_imports_verified, config_loaded
+    dependency_producers: parent-bootstrap-verify-required-modules, parent-bootstrap-sync-api-config
+    produces: offscreen_ready
+    # can skip? yes
+    # skips: if required_imports_verified, config_loaded not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-capture-hashes
+    id: 340
+    minimum_row: 6
+    preferred_column: 3
+    dependencies: app_exists, debugger_ready
+    dependency_producers: parent-bootstrap-verify-app-exists, parent-bootstrap-verify-bundle-artifacts, parent-bootstrap-create-debugger
+    produces: none
+    # can skip? yes
+    # skips: if app_exists, debugger_ready not ready
+    estimate_seconds: 0.250000
+- parent-bootstrap-stale-client-cleanup
+    id: 350
+    minimum_row: 6
+    preferred_column: 4
+    dependencies: process_tables_ready
+    dependency_producers: parent-bootstrap-clear-process-tables
+    produces: none
+    # can skip? yes
+    # skips: if process_tables_ready not ready
+    estimate_seconds: 0.250000
+- parent-launch-child
+    id: 360
+    minimum_row: 8
+    preferred_column: 1
+    dependencies: app_exists, required_imports_verified, process_tables_ready
+    dependency_producers: parent-bootstrap-verify-app-exists, parent-bootstrap-verify-bundle-artifacts, parent-bootstrap-verify-required-modules, parent-bootstrap-clear-process-tables
+    produces: child_launched
+    # can skip? yes
+    # skips: if app_exists, required_imports_verified, process_tables_ready not ready
+    notes: Final launch gate. Requires app exists, imports verified, and process tables ready.
+    estimate_seconds: 0.250000
+- parent-offscreen-scripted-actions
+    id: 370
+    minimum_row: 9
+    preferred_column: 2
+    dependencies: child_launched
+    dependency_producers: parent-launch-child
+    produces: none
+    # can skip? yes
+    # skips: if child_launched not ready
+    estimate_seconds: 0.250000
+- parent-arm-sigint
+    id: 380
+    minimum_row: 1
+    preferred_column: 5
+    dependencies: runtime_paths
+    dependency_producers: parent-bootstrap-runtime-paths
+    produces: none
+    # can skip? yes
+    # skips: if runtime_paths not ready
+    estimate_seconds: 0.250000
+- parent-await-child
+    id: 390
+    minimum_row: 9
+    preferred_column: 6
+    dependencies: child_launched
+    dependency_producers: parent-launch-child
+    produces: none
+    # can skip? yes
+    # skips: if child_launched not ready
+    estimate_seconds: 0.250000
+
+Pitch-deck dependency chain:
+  ROW 0 FOUNDATION       -> runtime paths, hidden/command short-circuit, banner/header
+  ROW 1 NO-IMPORT WORK   -> manifest, early CLI, parse CLI, filesystem-only cleanup/verification
+  ROW 2 CONFIG EDGE      -> missing CLI warnings, config sync, debugger method recovery, unknown flag warnings
+  ROW 3 CONFIG CONSUMERS -> DB backend seed, provider keys, font worker, dependency install, Ollama
+  ROW 4 DB/PROVIDER      -> debugger creation, model catalog, required-module verification
+  ROW 5 DEBUGGER TABLES  -> process tables, debugger trace, kernel
+  ROW 6 DIAGNOSTICS      -> snapshot, pyright/startup scan, stale cleanup, hashes, errored rows
+  ROW 7 IMPORT CONSUMERS -> preflight compile, offscreen display, startup tools
+  ROW 8 CHILD LAUNCH     -> launch child
+  ROW 9 POST-LAUNCH      -> scripted actions, await child
+
+ROW 0 phases: parent-bootstrap-runtime-paths | parent-bootstrap-worker-short-circuit | parent-bootstrap-command-short-circuit | parent-bootstrap-banner | parent-bootstrap-verbose-header
+ROW 1 phases: parent-bootstrap-manifest | parent-bootstrap-early-cli | parent-bootstrap-parse-cli | parent-bootstrap-clear-pycache | parent-bootstrap-verify-bundle-artifacts | parent-bootstrap-verify-app-exists | parent-arm-sigint
+ROW 2 phases: parent-bootstrap-warn-missing-values | parent-bootstrap-sync-api-config | parent-bootstrap-debugger-method-recovery | parent-bootstrap-emit-unknown-cli-warnings
+ROW 3 phases: parent-bootstrap-seed-db-backend | parent-bootstrap-start-ollama | parent-bootstrap-terminal-font-worker | parent-bootstrap-install-missing-dependencies | parent-bootstrap-stage-provider-keys
+ROW 4 phases: parent-bootstrap-create-debugger | parent-bootstrap-refresh-model-catalog | parent-bootstrap-verify-required-modules
+ROW 5 phases: parent-bootstrap-clear-process-tables | parent-bootstrap-configure-debugger-trace | parent-bootstrap-start-kernel
+ROW 6 phases: parent-bootstrap-startup-snapshot | parent-bootstrap-startup-scan-gate | parent-bootstrap-show-errored-processes | parent-bootstrap-capture-hashes | parent-bootstrap-stale-client-cleanup
+ROW 7 phases: parent-bootstrap-discover-startup-tools | parent-bootstrap-preflight-compile | parent-bootstrap-fast-headless-exec | parent-bootstrap-start-offscreen-display
+ROW 8 phases: parent-launch-child
+ROW 9 phases: parent-offscreen-scripted-actions | parent-await-child
+
+Packing rules:
+- Rows are minimum legal rows, not global barriers.
+- StartupQueue intentionally allows each column to keep moving.
+- A blocked phase is skipped, logged, and retried until dependencies are satisfied.
+- Skips are expensive noise; balance.txt should be used to move repeatedly skipped phases.
+- Do not pack X then Y in the same column if Y depends on X and X can skip.
+- It is safe to pack X then Y in the same column when X cannot skip / has no dependencies, e.g. check_dependencies -> install_dependencies.
+- checkDependencies() uses enum-backed cached flags and must not perform expensive import/DB/network probes.
+- ENUM cache examples: QT importable, DB backend seeded, config loaded, process tables ready, app exists.

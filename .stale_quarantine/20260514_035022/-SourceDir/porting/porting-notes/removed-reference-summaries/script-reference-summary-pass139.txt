@@ -1,0 +1,20 @@
+# Removed upstream Script.* summary after pass 139
+
+Removed files:
+- /porting/source/core/Script.cpp
+- /porting/source/core/Script.h
+
+Why removed:
+LinSCP now owns the script behavior path through native project code:
+- script-file execution
+- script command aliases and options
+- script copyid/key-copy-id mapping
+- script-doctor/script-lint compatibility diagnostics
+- script-plan/script-translate command mapping
+
+Do not re-port WinSCP's Script.* control structure directly. Future work should extend /linscp/src/app/AppCore.cpp and /linscp/src/core/Script.* only when a specific missing behavior is identified by tests.
+
+Still useful ideas preserved in LinSCP docs/status:
+- Maintain WinSCP-style script compatibility at command/behavior level.
+- Preview/doctor scripts before execution.
+- Keep Linux-native OpenSSH/curl backends, not Windows/PuTTY execution paths.

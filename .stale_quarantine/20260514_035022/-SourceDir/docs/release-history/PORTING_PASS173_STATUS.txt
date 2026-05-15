@@ -1,0 +1,12 @@
+pass173: ship-proof-audit added; source port remains complete; final ship gate tracks live SSH/SFTP proof and GUI clean-install proof artifacts.
+
+Changed:
+- version 0.173.0
+- schema metadata 173
+- ship-proof-audit / proof-gate / release-proof-audit / final-proof-audit
+- GUI Ship Proof action
+- SHIP_PROOF_AUDIT handoff status
+
+Remaining blockers:
+- Live SSH/SFTP proof against a disposable server.
+- Clean Linux GUI install/open/connect/list smoke proof.

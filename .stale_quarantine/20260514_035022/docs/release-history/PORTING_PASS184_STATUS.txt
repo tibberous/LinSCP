@@ -1,0 +1,25 @@
+LinSCP pass 184 status
+
+Added release-evidence-seal as the next release-evidence hardening step after the evidence index.
+
+Commands added:
+- release-evidence-seal
+- evidence-seal
+- ship-evidence-seal
+- release-proof-seal
+- evidence-pack-seal
+
+What changed:
+- Bumped core version to 0.184.0.
+- Bumped schema metadata to 184.
+- Added release evidence sealing with per-file FNV-1a 64-bit records and an aggregate seal.
+- Added GUI Evidence Seal action.
+- Added AppCore coverage for pending mode and --require-proof failure mode.
+
+Porting status:
+- /porting/source remains fully retired: 0 files / 0 lines.
+- This is a release-proof/evidence hardening pass, not a new source-port pass.
+
+Still not proven:
+- Real live SSH/SFTP server proof.
+- Visible clean Linux GUI open/connect/list proof.

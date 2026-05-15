@@ -1,0 +1,5 @@
+LinSCP auto deploy evidence
+time=2026-05-09 14:29:23
+zip=C:\LinSCP\LinSCP_CWV_autolog_launch_fix.zip
+copy_root=C:\Users\moren\AppData\Local\Temp\linscp_extract_oulggyui
+source_dir=C:\LinSCP\-SourceDir

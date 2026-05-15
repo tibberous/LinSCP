@@ -1,0 +1,9 @@
+LinSCP pass 179 status
+Version: 0.179.0
+Schema: 179
+
+Added release-checklist / ship-checklist / final-release-checklist.
+The source port remains complete: /porting/source is 0 files / 0 lines.
+This pass turns the final proof chain into an explicit checklist with done/todo lines for version/schema, source-port retirement, proof bundle, live log, GUI log, certificate, manifest, and written release artifacts.
+
+Still not live-proven in this container: real SSH/SFTP server proof and visible clean Linux GUI open/connect/list proof.

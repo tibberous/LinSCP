@@ -1,0 +1,25 @@
+Summary of removed WinSCP Configuration/HierarchicalStorage reference
+===============================================================
+
+Do not port this layer directly.
+
+What it represented upstream:
+- Global WinSCP configuration object and settings persistence.
+- Hierarchical registry/INI-style storage abstraction.
+- Compatibility/import paths for older WinSCP settings, PuTTY-related settings, and FileZilla site manager/config files.
+- Windows/VCL-specific paths, locale helpers, shell behavior, upgrade/default handling, and registry-style storage details.
+
+Why removed from /porting:
+- LinSCP is Linux-native and already has its own config.ini + SQLite-backed settings/session/profile model.
+- Upstream Configuration.* still mentioned PuTTY/FileZilla import flows and Windows storage assumptions, creating a high risk that a future codebot wastes time porting obsolete compatibility code.
+- Any remaining useful settings semantics are better taken from SessionData.*, Preferences.*, Login.*, SiteAdvanced.*, and resource/help text.
+
+What LinSCP should do instead:
+- Keep project-owned settings storage.
+- Support Linux paths and environment conventions.
+- Store saved-session passwords only via LinSCP's chosen secure/hash/secret policy, never by copying WinSCP obfuscation/registry behavior.
+- Add settings only when a user-visible LinSCP feature needs them.
+
+If something was removed too aggressively:
+- Re-upload WinSCP master and inspect Configuration.* manually.
+- Do not re-add the whole files to /porting unless there is a very specific unported setting group being studied.

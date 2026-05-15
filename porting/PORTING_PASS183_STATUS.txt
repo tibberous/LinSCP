@@ -1,0 +1,14 @@
+LinSCP pass 183 status
+======================
+
+Pass 183 adds the release-evidence-index command and GUI action.
+
+Purpose:
+- Build a readable index for the release evidence pack.
+- Count and list scripts, reports, logs, README files, and total bytes.
+- Record pending vs signed-off proof state in one output file.
+- Keep --require-proof honest: it fails until live SSH/SFTP and GUI proof logs exist.
+
+Porting status:
+- /porting/source remains retired: 0 files / 0 lines.
+- This is release hardening after source-port completion, not a new WinSCP reference port.

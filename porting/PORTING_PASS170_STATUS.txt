@@ -1,0 +1,5 @@
+Pass 170 status
+
+Porting source remains fully retired: 0 files / 0 lines in /porting/source.
+New hardening command: ./linscp release-readiness [--strict] [--write PATH]
+Live SSH/SFTP proof remains the major unfinished product milestone.

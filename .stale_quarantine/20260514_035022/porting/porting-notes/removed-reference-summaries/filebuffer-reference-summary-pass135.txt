@@ -1,0 +1,12 @@
+Removed upstream source/core/FileBuffer.* after LinSCP pass 135.
+
+Useful behavior that was preserved in native LinSCP code:
+- TEOLType names and LF/CRLF/CR conversion.
+- cpRemoveBOM and cpRemoveCtrlZ behavior.
+- Chunk-aware conversion with token carryover.
+- Memory stream load/write/delete/insert behavior through LinSCP-owned TFileBuffer/TMemoryStream.
+
+Do not port:
+- VCL THandleStream / Windows handle wrappers.
+- C++Builder __fastcall / closure callback syntax.
+- Any unrelated Windows stream scaffolding.

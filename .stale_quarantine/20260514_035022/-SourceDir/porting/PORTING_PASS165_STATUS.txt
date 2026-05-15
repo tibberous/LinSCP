@@ -1,0 +1,15 @@
+LinSCP pass 165 status
+
+Version: 0.165.0
+Schema: 165
+Porting source files left: 0
+
+Post-port hardening slice:
+- Added live-test-bundle / live-smoke-bundle.
+- Generates a self-contained smoke-test directory with live-smoke.sh, README.txt, sample-dry-run.log, and report-command.txt.
+- Keeps live proof workflow explicit: doctor -> bundle/script -> run -> report.
+
+Still not proven here:
+- Real SSH/SFTP server I/O was not executed in this container.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.

@@ -1,0 +1,17 @@
+# Help Topic Reference Summary - Pass 141
+
+Removed from /porting after LinSCP pass 141:
+- source/resource/HelpCore.h
+- source/resource/HelpWin.h
+
+Why removed:
+These files only mapped WinSCP UI/error constants to WinSCP web-help anchors. They are useful for documentation parity, but dangerous as raw reference because a future codebot might try to port old Windows help/UI behavior.
+
+LinSCP replacement:
+- `help-map [QUERY|--all]`
+- `help-topic [QUERY]`
+- GUI `Help Map`
+
+The new LinSCP command maps the useful upstream help keys/topics to Linux-native LinSCP commands and documentation targets, including synchronize, resume, overwrite/conflict policy, host keys, authorized_keys, saved sessions, imports, remote file operations, queue progress, tags, and do-not-port help areas such as usage telemetry, Windows shortcuts, and the internal editor.
+
+Keep source/resource/Texts*.h/.rc temporarily as English wording/reference only. Do not port the old help files verbatim.

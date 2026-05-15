@@ -1,0 +1,12 @@
+pass175: combined ship-proof-bundle added; source port remains complete.
+
+Changed:
+- version 0.175.0
+- schema metadata 175
+- added ship-proof-bundle / proof-bundle / final-proof-bundle / release-proof-bundle
+- ship-proof-bundle generates live-smoke-bundle, gui-smoke.sh, verify-ship-proof.sh, run-all-proof.sh, README.txt, and final audit path
+- GUI gets Proof Bundle button/menu item
+
+Remaining ship blockers:
+- real live SSH/SFTP proof against a disposable server
+- visible clean Linux GUI open/connect/list smoke proof

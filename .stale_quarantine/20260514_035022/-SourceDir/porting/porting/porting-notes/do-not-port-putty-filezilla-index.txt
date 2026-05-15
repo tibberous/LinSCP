@@ -1,0 +1,58 @@
+Remaining PuTTY/FileZilla mentions: DO NOT PORT INDEX
+==================================================
+
+This file exists so future codebots do not mistake retained compatibility labels/comments for backend work.
+The actual PuTTY and FileZilla source/backend trees were removed. Remaining mentions are historical labels, comments, import option names, or help text.
+
+- source/forms/Preferences.cpp: 88 mention(s)
+- source/core/SessionData.cpp: 82 mention(s)
+- source/forms/SiteAdvanced.cpp: 72 mention(s)
+- source/core/Configuration.cpp: 44 mention(s)
+- source/core/Configuration.h: 26 mention(s)
+- porting-notes/pass3-removed-files.txt: 26 mention(s)
+- source/core/SessionData.h: 25 mention(s)
+- source/forms/Preferences.dfm: 23 mention(s)
+- source/console/Main.cpp: 21 mention(s)
+- source/resource/TextsCore1.rc: 20 mention(s)
+- source/forms/Login.dfm: 20 mention(s)
+- PORTING_README_FOR_CODEBOT.md: 19 mention(s)
+- source/resource/TextsWin1.rc: 15 mention(s)
+- source/forms/Preferences.h: 15 mention(s)
+- porting_guide.txt: 15 mention(s)
+- source/forms/SiteAdvanced.h: 12 mention(s)
+- source/forms/SiteAdvanced.dfm: 12 mention(s)
+- source/resource/TextsCore.h: 10 mention(s)
+- source/forms/Login.cpp: 10 mention(s)
+- source/core/HierarchicalStorage.cpp: 10 mention(s)
+- source/forms/Login.h: 9 mention(s)
+- source/core/Script.cpp: 9 mention(s)
+- PORTING_INVENTORY.md: 9 mention(s)
+- source/resource/TextsWin.h: 7 mention(s)
+- source/core/Terminal.cpp: 7 mention(s)
+- source/forms/CustomScpExplorer.cpp: 5 mention(s)
+- porting-notes/delete-as-you-go-log.txt: 5 mention(s)
+- source/forms/Console.cpp: 4 mention(s)
+- source/resource/HelpWin.h: 3 mention(s)
+- source/core/SessionInfo.h: 3 mention(s)
+- source/core/HierarchicalStorage.h: 3 mention(s)
+- source/resource/TextsCore2.rc: 2 mention(s)
+- source/forms/ScpExplorer.dfm: 2 mention(s)
+- source/forms/ScpCommander.dfm: 2 mention(s)
+- source/forms/CustomScpExplorer.h: 2 mention(s)
+- source/forms/Console.h: 2 mention(s)
+- source/core/Script.h: 2 mention(s)
+- source/core/Common.cpp: 2 mention(s)
+- source/console/Console.h: 2 mention(s)
+- readme.md: 2 mention(s)
+- porting-notes/removed-reference-summaries/original-upstream-readme-summary.txt: 2 mention(s)
+- source/forms/GenerateUrl.cpp: 1 mention(s)
+- source/forms/Custom.cpp: 1 mention(s)
+- source/core/Option.cpp: 1 mention(s)
+- source/core/FileMasks.cpp: 1 mention(s)
+- source/core/Cryptography.cpp: 1 mention(s)
+- source/core/Common.h: 1 mention(s)
+
+Rules:
+- Do not recreate source/putty, source/filezilla, PuTTY registry import, FileZilla site import, or Open-in-PuTTY flows.
+- If a saved-site option is useful independent of PuTTY, implement it under a Linux/OpenSSH-neutral LinSCP name.
+- If help text mentions PuTTY/FileZilla, rewrite it for LinSCP instead of copying it.

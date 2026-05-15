@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=LinSCP
+GenericName=File Transfer Client
+Comment=Linux-native WinSCP-style two-pane SFTP/SCP/FTP/WebDAV/S3 transfer client
+Exec=linscp-gui
+Icon=linscp
+Terminal=false
+Categories=Network;FileTransfer;FileManager;
+Keywords=SFTP;SCP;FTP;FTPS;WebDAV;S3;SSH;transfer;
+StartupNotify=true
+X-LinSCP-Author=Trenton Tompkins <trenttompkins@gmail.com>
+X-LinSCP-Homepage=https://trentontompkins.com
+X-LinSCP-PortedFrom=WinSCP with Love by ChatGTP 5.5 Thinking
+X-LinSCP-Repository=https://github.com/tibberous/LinSCP
+X-LinSCP-License=MIT

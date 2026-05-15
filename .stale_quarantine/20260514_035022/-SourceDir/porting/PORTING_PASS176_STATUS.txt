@@ -1,0 +1,58 @@
+LinSCP Pass 176 Status
+======================
+
+Version: 0.176.0
+Schema metadata: 176
+
+Purpose
+-------
+Source porting is complete. Pass 176 adds a ship-proof folder audit so the final proof bundle can be checked before and after live testing.
+
+Added
+-----
+- ship-proof-folder-audit
+- proof-folder-audit
+- proof-bundle-audit
+- release-proof-folder-audit
+- ship-proof-manifest
+- GUI Proof Folder button/menu action
+- SHIP_PROOF_FOLDER_AUDIT.txt output support
+
+What it checks
+--------------
+- proof bundle directory exists
+- README.txt exists
+- run-all-proof.sh exists and is executable
+- verify-ship-proof.sh exists and is executable
+- gui-smoke.sh exists and is executable
+- live-smoke-bundle/live-smoke.sh exists and is executable
+- optional live-smoke.log, gui-smoke.log, and SHIP_PROOF_AUDIT.txt status
+- --require-logs correctly fails until live and GUI proof logs are present
+
+Port count
+----------
+- /porting/source: 0 files / 0 lines
+- Native C++/header/test files: 132
+- Native C++/header/test lines at handoff: 37,598
+
+Validation
+----------
+- make ast: pass
+- make CXX=clang++ build-only: pass after cached resumes
+- ./linscp --version: 0.176.0
+- version-schema-audit --strict: pass
+- ship-proof-bundle smoke: pass
+- ship-proof-folder-audit --strict: pass
+- ship-proof-folder-audit --require-logs: correctly returns warning/fail until proof logs exist
+- --self-test: pass
+- test_appcore: pass
+- make check-core: pass
+- focused core tests: pass
+- desktop/RPM/AppImage checks: pass
+- PE icon and .lnk tests: pass
+- GUI/tools Python compile: pass
+
+Still not proven
+----------------
+- real live SSH/SFTP server proof
+- visible clean Linux desktop GUI open/connect/list proof

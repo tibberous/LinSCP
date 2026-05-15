@@ -1,0 +1,18 @@
+# Trio Desktop legacy lint gate.
+# Keep Rough useful for real bug-catching while not drowning the report in intentional
+# Qt star-import and bootstrap-order noise from the monolithic legacy file.
+line-length = 300
+target-version = "py312"
+
+[lint]
+select = ["E", "F"]
+ignore = [
+    "E401",  # legacy multi-import lines are style debt, not runtime bugs
+    "E402",  # start.py/gtp.py intentionally bootstrap before some imports
+    "E701",  # compact one-line guards remain in legacy launcher/debugger surfaces
+    "E702",  # compact semicolon statements remain in legacy launcher/debugger surfaces
+    "E731",  # legacy callback lambdas are reviewed separately
+    "E501",  # embedded assets, SVG, SQL trace payloads, and long localized strings are handled separately
+    "F403",  # Qt compatibility star imports are intentional in fallback bootstrap
+    "F405",  # names supplied by intentional Qt star imports
+]

@@ -1,0 +1,12 @@
+# Removed WinSCP core utility/scaffolding files — pass 16
+
+The removed files were broad support infrastructure rather than user-facing transfer behavior:
+
+- Common.*: general helper/string/path utilities, strongly shaped by WinSCP/VCL assumptions.
+- Exceptions.*: upstream exception hierarchy and message glue.
+- Global.*: upstream global app/runtime state helpers.
+- NamedObjs.*: upstream named-object collection helper.
+- Option.*: upstream option parsing helper.
+- Http.* / NeonIntf.*: upstream HTTP/WebDAV support glue with library-specific integration patterns.
+
+Do not port these files directly. LinSCP has native implementations/tests in /linscp. When a behavior gap is discovered, infer the Linux-native behavior from the remaining semantic references and LinSCP tests rather than copying upstream scaffolding.

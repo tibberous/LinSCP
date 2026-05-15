@@ -1,0 +1,23 @@
+LinSCP archive-root Makefile handoff
+
+This pass fixes the Linux test-run shape so the ZIP contents themselves are the project root.
+After extracting into an empty folder, Makefile is at that folder root.
+
+Expected extraction shape:
+
+  <extract-folder>/
+    Makefile
+    src/
+    include/
+    scripts/
+    tests/
+    linscp-gui
+    porting/
+
+Run exactly this from the extraction folder:
+
+  make
+
+Plain make runs scripts/fedora-first-run.sh. It checks and installs Fedora dependencies with dnf when available, builds LinSCP, runs smoke checks, and launches the GUI when DISPLAY exists.
+
+There should no longer be any required cd into linscp/linscp or linscp/linscp/linscp/scripts.

@@ -1,0 +1,31 @@
+LinSCP pass 187 status
+
+Version: 0.187.0
+Schema metadata: 187
+
+Changed:
+- Added release-package-audit / package-audit / zip-package-audit / final-package-audit / handoff-package-audit.
+- Added GUI Release Package Audit action/button.
+- Added RELEASE_PACKAGE_AUDIT.txt.
+- Kept the corrected no-restage workflow: edit /linscp/linscp in place and rebuild the final zip from /linscp only.
+
+Purpose:
+- Audits the final handoff packaging rules before zipping.
+- Verifies /linscp wrapper layout, source-port completion, source/test inventory, no nested zips, no cache files, and required zip exclusions.
+- Emits the exact recommended zip command for pass 187.
+
+Validation summary:
+- make ast passed.
+- make CXX=clang++ build-only passed.
+- ./linscp --version returned 0.187.0.
+- version-schema-audit --strict passed.
+- release-package-audit --strict passed.
+- test_appcore passed with release-package-audit coverage.
+- Focused core tests passed: sessionstore, sessiondata, sessioninfo, script, interface, remoterights, queue, filemasks, copyparam, fileoperationprogress, remotefiles, filebuffer, protocols, sshbackendintf, appcore.
+- desktop/RPM/AppImage checks passed.
+- PE icon and .lnk tests passed.
+- GUI/tools Python compile passed.
+
+Caveats:
+- Full --self-test and make check-core timed out in this container during the embedded long run, so those are not claimed for pass 187.
+- Live SSH/SFTP server proof and visible clean GUI open/connect/list proof are still not done.

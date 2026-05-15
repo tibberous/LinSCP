@@ -1,0 +1,15 @@
+LinSCP auto deploy fixed pass: docker-inner-script-file
+
+Purpose:
+- Keep the required auto-update behavior: find newest usable zip, extract it, validate build.sh, delete the exact zip, then run Docker/build.
+- Fix the build handoff race/quoting problem by writing a real .auto_docker_inner.sh file into the mounted project root before docker run.
+- Docker now executes: bash /work/.auto_docker_inner.sh
+
+Why:
+- Passing a multiline here-string through PowerShell -> docker -> bash -lc can lose/warp command boundaries in some host/redirect modes.
+- A real script file preserves the ./build.sh newline and leaves evidence on disk if the build does not run.
+
+Evidence to inspect after running:
+- C:\LinSCP\AUTO_DEPLOY_LAST.txt
+- C:\LinSCP\.auto_docker_inner.sh
+- run.log if launched with .\auto.ps1 *> run.log

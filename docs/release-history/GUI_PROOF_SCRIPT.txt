@@ -1,0 +1,15 @@
+LinSCP GUI proof instructions
+
+Generate the GUI smoke script:
+  ./linscp gui-proof-script --write build/gui-smoke.sh
+
+Run it from a real Linux desktop, Xpra, or Xvfb session with DISPLAY set:
+  build/gui-smoke.sh
+
+Then re-run the ship gate:
+  ./linscp ship-proof-audit --gui-log build/gui-smoke.log --live-log build/live-smoke-bundle/live-smoke.log --strict
+
+The GUI proof is accepted only when the GUI log contains:
+  gui-smoke=pass opened-and-closed
+
+Headless import-only smoke is useful for dependency checks but does not count as final GUI ship proof.

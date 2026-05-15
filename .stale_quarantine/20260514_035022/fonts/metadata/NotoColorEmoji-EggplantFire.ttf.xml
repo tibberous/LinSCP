@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fontMetadata fileName="NotoColorEmoji-EggplantFire.ttf" path="/cutie/fonts/NotoColorEmoji-EggplantFire.ttf" stem="NotoColorEmoji-EggplantFire" extension=".ttf" faceName="Noto Color Emoji" flavor="sfnt" generatedAt="2026-04-28T11:50:07" sizeBytes="32368">
+  <tables>
+    <table tag="GlyphOrder" present="true" />
+    <table tag="head" present="true" offset="1176" length="54" checkSum="768113161" />
+    <table tag="hhea" present="true" offset="1256" length="36" checkSum="146081827" />
+    <table tag="maxp" present="true" offset="1120" length="32" checkSum="50148708" />
+    <table tag="OS/2" present="true" offset="1292" length="96" checkSum="1598840890" />
+    <table tag="hmtx" present="true" offset="1232" length="24" checkSum="114557805" />
+    <table tag="cmap" present="true" offset="1388" length="120" checkSum="2282110" />
+    <table tag="loca" present="true" offset="1152" length="24" checkSum="40108890" />
+    <table tag="glyf" present="true" offset="268" length="850" checkSum="3282320037" />
+    <table tag="name" present="true" offset="1508" length="374" checkSum="418591946" />
+    <table tag="post" present="true" offset="1884" length="32" checkSum="4290117683" />
+    <table tag="COLR" present="true" offset="1916" length="365" checkSum="3491452470" />
+    <table tag="CPAL" present="true" offset="2284" length="24798" checkSum="3256080838" />
+    <table tag="GSUB" present="true" offset="27084" length="42" checkSum="3103439092" />
+    <table tag="SVG" present="true" offset="27128" length="5179" checkSum="819975894" />
+    <table tag="vhea" present="true" offset="32332" length="36" checkSum="120586903" />
+    <table tag="vmtx" present="true" offset="32308" length="24" checkSum="81920000" />
+  </tables>
+  <names present="true">
+    <name nameID="0" platformID="3" encodingID="1" languageID="1033">Copyright 2022 Google Inc.</name>
+    <name nameID="1" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="2" platformID="3" encodingID="1" languageID="1033">Regular</name>
+    <name nameID="3" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="4" platformID="3" encodingID="1" languageID="1033">Noto Color Emoji</name>
+    <name nameID="5" platformID="3" encodingID="1" languageID="1033">Version 2.051;GOOG;noto-emoji:20250818:e92753bfa55fd449e427d4d325f9c8c40408c74e</name>
+    <name nameID="6" platformID="3" encodingID="1" languageID="1033">NotoColorEmoji</name>
+  </names>
+  <metrics>
+    <head unitsPerEm="1024" xMin="35" yMin="-250" xMax="1242" yMax="950" flags="3" macStyle="0" />
+    <maxp numGlyphs="11" tableVersion="65536" />
+    <hhea ascent="950" descent="-250" lineGap="0" advanceWidthMax="1275" minLeftSideBearing="35" minRightSideBearing="33" xMaxExtent="1242" numberOfHMetrics="1" />
+    <OS_2 version="4" xAvgCharWidth="1275" usWeightClass="400" usWidthClass="5" sTypoAscender="950" sTypoDescender="-250" sTypoLineGap="0" usWinAscent="950" usWinDescent="250" sxHeight="512" sCapHeight="717" achVendID="NONE" />
+    <post formatType="3.0" isFixedPitch="0" italicAngle="0.0" underlinePosition="-77" underlineThickness="51" />
+    <hmtx glyphMetricCount="11" minAdvanceWidth="1275" maxAdvanceWidth="1275" uniqueAdvanceWidthCount="1" uniqueAdvanceWidthsPreview="1275" dominantAdvanceWidth="1275" dominantAdvanceWidthCount="11" zeroWidthGlyphCount="0" nonZeroAllSame="true" minLeftSideBearing="0" maxLeftSideBearing="418" targetAdvanceWidth="1275">
+      <samples>
+        <glyph codepoint="U+0020" name="space" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name=".notdef" advanceWidth="1275" leftSideBearing="51" />
+        <glyph codepoint="glyph-order" name="space" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="u1F346" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="u1F525" advanceWidth="1275" leftSideBearing="0" />
+        <glyph codepoint="glyph-order" name="glyph00004" advanceWidth="1275" leftSideBearing="118" />
+        <glyph codepoint="glyph-order" name="glyph00005" advanceWidth="1275" leftSideBearing="225" />
+        <glyph codepoint="glyph-order" name="glyph00006" advanceWidth="1275" leftSideBearing="227" />
+        <glyph codepoint="glyph-order" name="glyph00007" advanceWidth="1275" leftSideBearing="52" />
+        <glyph codepoint="glyph-order" name="glyph00008" advanceWidth="1275" leftSideBearing="63" />
+        <glyph codepoint="glyph-order" name="glyph00009" advanceWidth="1275" leftSideBearing="196" />
+        <glyph codepoint="glyph-order" name="glyph00010" advanceWidth="1275" leftSideBearing="418" />
+      </samples>
+    </hmtx>
+  </metrics>
+  <cmap present="true" mergedCodepointCount="3">
+    <subtable platformID="0" encodingID="3" language="0" format="4" length="1">
+      <map codepoint="U+0020" glyph="space" />
+    </subtable>
+    <subtable platformID="0" encodingID="4" language="0" format="12" length="3">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+1F346" glyph="u1F346" />
+      <map codepoint="U+1F525" glyph="u1F525" />
+    </subtable>
+    <subtable platformID="3" encodingID="1" language="0" format="4" length="1">
+      <map codepoint="U+0020" glyph="space" />
+    </subtable>
+    <subtable platformID="3" encodingID="10" language="0" format="12" length="3">
+      <map codepoint="U+0020" glyph="space" />
+      <map codepoint="U+1F346" glyph="u1F346" />
+      <map codepoint="U+1F525" glyph="u1F525" />
+    </subtable>
+  </cmap>
+  <layoutFeatures>
+    <table tag="GSUB" present="true" />
+    <table tag="GPOS" present="false" />
+  </layoutFeatures>
+</fontMetadata>

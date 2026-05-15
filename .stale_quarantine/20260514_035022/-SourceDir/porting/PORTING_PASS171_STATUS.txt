@@ -1,0 +1,9 @@
+LinSCP pass 171 status
+
+New final source-port command: ./linscp post-port-audit [--strict] [--write PATH] [--require-live]
+Aliases: handoff-audit, final-port-audit, finish-port, port-finish.
+
+State:
+- /porting/source remains fully retired: 0 files / 0 lines.
+- Source porting is marked finished.
+- Remaining work is live SSH/SFTP proof, GUI polish, release packaging, and end-user install smoke testing.

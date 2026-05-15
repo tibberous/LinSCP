@@ -1,0 +1,12 @@
+Removed reference summary: WinSCP core Bookmarks.*
+=================================================
+
+WinSCP's `source/core/Bookmarks.*` modeled bookmark lists and bookmark movement using WinSCP-owned objects (`TBookmark`, `TBookmarkList`, `TBookmarks`). It was useful early as a reminder that bookmarks/location profiles need name, local path, remote path, node/session association, shortcut/order-ish fields, duplicate checks, and move/list behavior.
+
+LinSCP has already implemented the useful behavior natively:
+- CLI: `bookmark-save`, `bookmark-list`, `bookmark-open`, `bookmark-delete`.
+- Storage: SQLite-backed bookmark records in the LinSCP session store layer.
+- Profile support: bookmarks are exported/imported and participate in profile doctor/diff/category filters.
+- GUI/help hooks: current LinSCP UI/actions reference bookmark commands without porting VCL object containers.
+
+Future work should improve the LinSCP-native bookmark UI/ordering/search if needed. Do not resurrect the upstream WinSCP bookmark object/list code unless a single behavior detail must be inspected from a fresh upstream upload.

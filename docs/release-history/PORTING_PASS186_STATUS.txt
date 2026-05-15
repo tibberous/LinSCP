@@ -1,0 +1,29 @@
+LinSCP pass 186 status
+
+Pass name: release handoff plan
+Version: 0.186.0
+Schema metadata: 186
+
+Summary:
+- Continued in-place from the open /linscp/linscp CWV instead of restaging from the zip.
+- Added release-handoff-plan plus aliases: handoff-plan, zip-handoff-plan, final-zip-plan, package-handoff-plan.
+- Added GUI Release Handoff Plan action.
+- The command records the no-restage workflow, exact /linscp zip root, required include folders, and build/cache/zip exclusions for final handoff packaging.
+
+Porting state:
+- /porting/source remains fully retired: 0 files / 0 lines.
+- Source porting is complete; remaining blockers are live SSH/SFTP proof and visible GUI open/connect/list proof.
+
+Validation summary:
+- AST passed.
+- Clang build passed.
+- version-schema-audit --strict passed.
+- release-handoff-plan passed and wrote RELEASE_HANDOFF_PLAN.txt.
+- test_appcore passed with new handoff-plan coverage.
+- make check-core passed.
+- desktop/RPM/AppImage checks passed.
+- PE icon and .lnk tests passed.
+- GUI Python compile passed.
+
+Caveat:
+- Not live-proven against a real SSH/SFTP server in this container.

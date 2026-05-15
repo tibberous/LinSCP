@@ -1,0 +1,3 @@
+Removed: source/core/RemoteFiles.cpp and source/core/RemoteFiles.h
+
+Reason: LinSCP now has native remote file metadata preview, rights preview, remote path preview, remote operation commands, and remote-file-map. Keep future work backend-driven and Unix/Linux-native.

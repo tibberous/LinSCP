@@ -1,0 +1,18 @@
+LinSCP release evidence seal
+
+Command added in pass 184:
+  ./linscp release-evidence-seal build/release-evidence --write build/release-evidence/RELEASE_EVIDENCE_SEAL.txt
+
+Purpose:
+  Create a deterministic evidence-pack seal from the files in the release evidence folder.
+
+The seal records:
+- file count
+- total byte count
+- per-file FNV-1a 64-bit content digest
+- aggregate FNV-1a 64-bit chain over relative path, size, and per-file digest
+- proof state for live smoke, GUI smoke, certificate, signoff, and evidence summary
+
+This is not a cryptographic signing system. It is a fast release-handback guard so a later bot or human can see whether the evidence folder changed after indexing.
+
+Use --require-proof when the live SSH/SFTP and GUI proof logs exist and the seal should fail unless the evidence pack is signed off.

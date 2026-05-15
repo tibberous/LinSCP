@@ -1,0 +1,8 @@
+Pass 127 summary: removed remaining WinSCP Windows controller reference.
+
+Reason: SynchronizeController.* is a Windows/VCL GUI controller around synchronize workflows. LinSCP already has linux-native synchronize planning, queueing, run-queue, delete handling, include/exclude/filemask behavior, and script synchronize mapping. Future keep-up-to-date work should be built natively in LinSCP, not ported from this Windows controller.
+
+Deleted files:
+source/windows/README_KEEP_SYNC_CONTROLLER_ONLY.txt
+source/windows/SynchronizeController.cpp
+source/windows/SynchronizeController.h

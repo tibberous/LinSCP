@@ -1,0 +1,21 @@
+LinSCP Porting Pass 180 Status
+Version: 0.180.0
+Schema metadata: 180
+
+Source port status:
+- /porting/source remains fully retired: 0 files / 0 lines.
+- This pass does not invent more WinSCP source work.
+
+Added:
+- release-signoff
+- ship-signoff / final-release-signoff / ship-go-no-go / go-no-go aliases
+- GUI Release Signoff action
+
+Purpose:
+- Collapse the final proof gates into one go/no-go status.
+- Pass in pending mode when structure is ready but live proof is missing.
+- Fail with --require-proof until real SSH/SFTP and GUI proof logs exist.
+
+Known remaining blockers:
+- Real live SSH/SFTP proof on a disposable server.
+- Visible clean Linux GUI open/connect/list proof.

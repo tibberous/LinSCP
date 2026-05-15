@@ -1,0 +1,19 @@
+LinSCP release evidence index
+=============================
+
+Command added in pass 183:
+
+  ./linscp release-evidence-index build/release-evidence --write build/release-evidence/EVIDENCE_INDEX.txt
+
+Useful aliases:
+
+  evidence-index
+  ship-evidence-index
+  release-proof-index
+  evidence-pack-index
+
+Strict/final mode:
+
+  ./linscp release-evidence-index build/release-evidence --require-proof
+
+The final mode must remain non-zero until real live SSH/SFTP proof and visible GUI proof logs are present.

@@ -1,0 +1,37 @@
+LinSCP Porting Note: Removed WinSCP source/core/Queue.* reference
+
+Decision date: 2026-05-04
+Decision: kept-summary-only / already ported enough for current LinSCP queue architecture
+Original references removed:
+  - source/core/Queue.cpp
+  - source/core/Queue.h
+
+Why removed:
+WinSCP's Queue.* is a Windows/VCL-era terminal-thread transfer queue implementation. It manages terminal worker threads, queue item proxies, progress proxies, pending/done lists, user-action prompts, CPS/speed limits, pause/resume/delete/move operations, done-item retention, parallel transfer items, and upload/download/delete queue item subclasses.
+
+LinSCP should not port this implementation directly. The product now has a native SQLite-backed queue and CLI/GUI queue management flow, including queue export/import, doctor, summary, prune, search, checked run/preflight, clone, requeue, repair, plan, run-next/limit, priority, matching run, dedupe, export-one, bulk state changes, failures/diagnostics, queue order, and pass 126 reorder/move support.
+
+Useful behavior facts retained:
+  - Queue items have states roughly equivalent to pending/connecting/processing/prompt/query/error/paused/done.
+  - Waiting/pending items can be moved/reordered; active items are not simply reordered.
+  - There are operations for execute-now, delete, pause/resume, per-item CPS/speed limit, and file-list/progress updates.
+  - Done items may be retained briefly for status/history.
+  - Queue/status views distinguish done count, active count, active primary count, and active+pending primary count.
+  - Transfer queue items preserve operation side, source/destination, single-file/primary flags, group token, copy params, and target directory.
+  - User-action states can block queue execution until a query/prompt is answered.
+  - Parallel transfer behavior exists upstream, but LinSCP should design this natively if needed.
+
+Where to work now:
+  - /linscp/src/core/Queue.cpp
+  - /linscp/include/linscp/Queue.h
+  - /linscp/src/app/AppCore.cpp for CLI/GUI queue commands
+  - /linscp/tests/test_queue.cpp
+
+Do not recreate:
+  - TSignalThread / TSimpleThread Windows worker architecture
+  - TTerminalQueue VCL/terminal-thread coupling
+  - TQueueItemProxy GUI proxy model
+  - WinSCP's Windows event/HANDLE-based queue runtime
+
+Recovery:
+If an exact upstream behavior is needed later, re-upload WinSCP master and inspect source/core/Queue.* again. Do not keep the full old file in the cleaned /porting reference just to preserve a few behavior names.

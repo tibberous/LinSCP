@@ -1,0 +1,19 @@
+LinSCP pass 189 status
+
+Focus: flatten the handoff so the extracted repo root is runnable with one command.
+
+Changed:
+- Final zip extracts to linscp/ with Makefile directly inside that folder.
+- Removed the confusing linscp/linscp nested handoff shape from the package.
+- Plain make is the user entry point and launches the Fedora first-run helper.
+- Root clutter was reduced: older pass/audit notes moved under docs/release-history/.
+- release-package-audit now expects the flat-root single-Makefile layout.
+- Updated version/schema to 0.189.0 / 189.
+
+User command after extraction:
+  cd linscp
+  make
+
+Still not proven:
+- Real live SSH/SFTP server operations.
+- Visible Fedora GUI open/connect/list proof.

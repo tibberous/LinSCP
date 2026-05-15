@@ -1,0 +1,31 @@
+LinSCP pass 181 status
+Version: 0.181.0
+Schema metadata: 181
+
+What changed:
+- Added release-evidence-pack / ship-evidence-pack / final-evidence-pack / release-proof-pack / evidence-pack.
+- Added GUI Evidence Pack action.
+- Added an evidence output folder workflow that gathers proof bundle scripts, optional live/GUI proof logs, generated audits, certificate, manifest, checklist, and signoff into one release-evidence directory.
+- Updated final release/signoff audit output to pass 181 metadata.
+
+Port status:
+- /porting/source remains retired at 0 files / 0 lines.
+- Source porting is complete.
+
+Validation completed in this pass:
+- make ast passed.
+- Clang build passed after cached resumes.
+- version-schema-audit --strict passed.
+- ship-proof-bundle smoke passed.
+- release-evidence-pack passed in pending mode.
+- release-evidence-pack --require-proof correctly fails until real proof logs exist.
+- test_appcore passed with new evidence-pack coverage.
+- Focused core tests passed: sessionstore, sessiondata, sessioninfo, script, interface, remoterights, queue, filemasks, copyparam, fileoperationprogress, remotefiles, filebuffer, protocols, sshbackendintf.
+- desktop/RPM/AppImage checks passed.
+- PE icon and .lnk tests passed.
+- GUI/tools Python compile passed.
+
+Known caveats:
+- Full --self-test and make check-core were not claimed for this pass because the embedded long self-test timed out in this container.
+- Real live SSH/SFTP server proof is still not complete.
+- Visible clean Linux GUI open/connect/list proof is still not complete.

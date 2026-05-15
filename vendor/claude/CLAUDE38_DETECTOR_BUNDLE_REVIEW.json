@@ -1,0 +1,431 @@
+{
+  "generated": "2026-05-07T17:15:00Z",
+  "source": "claude(38).zip",
+  "policy": "Do not downgrade locally hardened detectors; add useful whitepapers and record decisions.",
+  "files": [
+    {
+      "file": "CUTIEPY_INI_DB_SYNC_WHITEPAPER_FOR_CHATGTP.md",
+      "incoming_size": 4791,
+      "incoming_md5": "e68e0e5e8df8fa7ac2093552e762440c",
+      "current_size": 4791,
+      "current_md5": "e68e0e5e8df8fa7ac2093552e762440c",
+      "action": "same"
+    },
+    {
+      "file": "DETECTORS_MANUAL.md",
+      "incoming_size": 18229,
+      "incoming_md5": "9ae1056e38f930f74ca133acc7aefc76",
+      "current_size": 18924,
+      "current_md5": "731355789ab5533cd6f58894ed97f8a8",
+      "action": "updated/added if non-regressive"
+    },
+    {
+      "file": "QT_WHITEPAPER.md",
+      "incoming_size": 4791,
+      "incoming_md5": "e68e0e5e8df8fa7ac2093552e762440c",
+      "current_size": 4791,
+      "current_md5": "e68e0e5e8df8fa7ac2093552e762440c",
+      "action": "same"
+    },
+    {
+      "file": "ast_scan.py",
+      "incoming_size": 2627,
+      "incoming_md5": "95e24776cf7de905d00ce23aa667eade",
+      "current_size": 2627,
+      "current_md5": "95e24776cf7de905d00ce23aa667eade",
+      "action": "same"
+    },
+    {
+      "file": "azure_chat_test.py",
+      "incoming_size": 3347,
+      "incoming_md5": "f10e3cd7997514c479ae0ff7aca86022",
+      "current_size": 3347,
+      "current_md5": "f10e3cd7997514c479ae0ff7aca86022",
+      "action": "same"
+    },
+    {
+      "file": "badcodedetector.py",
+      "incoming_size": 19214,
+      "incoming_md5": "006330792dbc2ff2219ca6f6766aaf9c",
+      "current_size": 19214,
+      "current_md5": "006330792dbc2ff2219ca6f6766aaf9c",
+      "action": "same"
+    },
+    {
+      "file": "broken_files_and_bad_imports.py",
+      "incoming_size": 14993,
+      "incoming_md5": "33cfaa9554dfb63aff7ad528c862c1ea",
+      "current_size": 14993,
+      "current_md5": "33cfaa9554dfb63aff7ad528c862c1ea",
+      "action": "same"
+    },
+    {
+      "file": "chart_builder.py",
+      "incoming_size": 11956,
+      "incoming_md5": "65b52f00227c25ceb1f625ae7898209c",
+      "current_size": 11956,
+      "current_md5": "65b52f00227c25ceb1f625ae7898209c",
+      "action": "same"
+    },
+    {
+      "file": "chat_sync.py",
+      "incoming_size": 13667,
+      "incoming_md5": "761d10d0e2ad604fda63f3b55c4efa8e",
+      "current_size": 13667,
+      "current_md5": "761d10d0e2ad604fda63f3b55c4efa8e",
+      "action": "same"
+    },
+    {
+      "file": "color.py",
+      "incoming_size": 12204,
+      "incoming_md5": "bfcc90498b6b7c61676698fbdee4914c",
+      "current_size": 12204,
+      "current_md5": "bfcc90498b6b7c61676698fbdee4914c",
+      "action": "same"
+    },
+    {
+      "file": "comport.py",
+      "incoming_size": 40149,
+      "incoming_md5": "54936f29c16e3ea84cf16c1fc4344279",
+      "current_size": 46434,
+      "current_md5": "47dcc9c8607b7d0862351d0b0d590551",
+      "action": "kept current"
+    },
+    {
+      "file": "dead_code.py",
+      "incoming_size": 6035,
+      "incoming_md5": "1bb35c1aadd50262d9355223619bcca0",
+      "current_size": 6035,
+      "current_md5": "1bb35c1aadd50262d9355223619bcca0",
+      "action": "same"
+    },
+    {
+      "file": "dead_window.txt",
+      "incoming_size": 20636,
+      "incoming_md5": "a18e2e1cddec303d192322a1c47c1d12",
+      "current_size": 20636,
+      "current_md5": "a18e2e1cddec303d192322a1c47c1d12",
+      "action": "same"
+    },
+    {
+      "file": "dead_window_startpy_implementation (1).txt",
+      "incoming_size": 29204,
+      "incoming_md5": "2fa58387044e37c794f2678df2849ab3",
+      "current_size": 29204,
+      "current_md5": "2fa58387044e37c794f2678df2849ab3",
+      "action": "same"
+    },
+    {
+      "file": "depcheckdetector.py",
+      "incoming_size": 12152,
+      "incoming_md5": "16d75d071ec61bde1449bdd0fda7f494",
+      "current_size": 12152,
+      "current_md5": "16d75d071ec61bde1449bdd0fda7f494",
+      "action": "same"
+    },
+    {
+      "file": "detector_base.py",
+      "incoming_size": 12945,
+      "incoming_md5": "04510105d77869cd9d271f0f0020e256",
+      "current_size": 12945,
+      "current_md5": "04510105d77869cd9d271f0f0020e256",
+      "action": "same"
+    },
+    {
+      "file": "detector_runner.py",
+      "incoming_size": 13330,
+      "incoming_md5": "529cc8afa50277ee3974c2c4a55bc558",
+      "current_size": 15631,
+      "current_md5": "b94fe31cf5e483db2aca88d8d0928ba0",
+      "action": "kept current"
+    },
+    {
+      "file": "detector_runner_simple.py",
+      "incoming_size": 5406,
+      "incoming_md5": "97687af9a3a8a8d6713722d648332902",
+      "current_size": 5406,
+      "current_md5": "97687af9a3a8a8d6713722d648332902",
+      "action": "same"
+    },
+    {
+      "file": "detector_runtime.py",
+      "incoming_size": 5565,
+      "incoming_md5": "43e85c94d805cb2ceb96f721b8e1003f",
+      "current_size": 5565,
+      "current_md5": "43e85c94d805cb2ceb96f721b8e1003f",
+      "action": "same"
+    },
+    {
+      "file": "discover.py",
+      "incoming_size": 16144,
+      "incoming_md5": "61d863c2b4d7b944de0cc01eb6ca9b9e",
+      "current_size": 16144,
+      "current_md5": "61d863c2b4d7b944de0cc01eb6ca9b9e",
+      "action": "same"
+    },
+    {
+      "file": "example_chart.xml",
+      "incoming_size": 322,
+      "incoming_md5": "6277456efa1dd24e065e52e30ce2d659",
+      "current_size": 322,
+      "current_md5": "6277456efa1dd24e065e52e30ce2d659",
+      "action": "same"
+    },
+    {
+      "file": "file_classes.zip",
+      "incoming_size": 16405,
+      "incoming_md5": "445304d3e503a127b47f84a71d993035",
+      "current_size": null,
+      "current_md5": null,
+      "action": "reviewed not copied as nested artifact"
+    },
+    {
+      "file": "fileiodetector.py",
+      "incoming_size": 5043,
+      "incoming_md5": "749609cc8654c719f42b05adc16e5613",
+      "current_size": 5043,
+      "current_md5": "749609cc8654c719f42b05adc16e5613",
+      "action": "same"
+    },
+    {
+      "file": "find_stubs.py",
+      "incoming_size": 5417,
+      "incoming_md5": "ac5cc8352938cc1c7883c0329128e27c",
+      "current_size": 5417,
+      "current_md5": "ac5cc8352938cc1c7883c0329128e27c",
+      "action": "same"
+    },
+    {
+      "file": "font_terminal.py",
+      "incoming_size": 18003,
+      "incoming_md5": "cd41744e84bb178653169fef5d621cce",
+      "current_size": 18003,
+      "current_md5": "cd41744e84bb178653169fef5d621cce",
+      "action": "same"
+    },
+    {
+      "file": "fuzzy_match.py",
+      "incoming_size": 7306,
+      "incoming_md5": "ec3f8c84139ba03ef7fcc7dced3d76b2",
+      "current_size": 7306,
+      "current_md5": "ec3f8c84139ba03ef7fcc7dced3d76b2",
+      "action": "same"
+    },
+    {
+      "file": "handbook.html",
+      "incoming_size": 2220,
+      "incoming_md5": "0883af7975fb05f6e8b5f3e4a34c21a9",
+      "current_size": 2220,
+      "current_md5": "0883af7975fb05f6e8b5f3e4a34c21a9",
+      "action": "same"
+    },
+    {
+      "file": "handbook.py",
+      "incoming_size": 5416,
+      "incoming_md5": "33146a2354da9c5d5f7ffc4d66a7af1b",
+      "current_size": 5416,
+      "current_md5": "33146a2354da9c5d5f7ffc4d66a7af1b",
+      "action": "same"
+    },
+    {
+      "file": "knownimports.txt",
+      "incoming_size": 8389,
+      "incoming_md5": "8c36f0feed3cf65e6f6e10c78983631a",
+      "current_size": 8462,
+      "current_md5": "129834b8b5e57fb6a87eba00514c1c3a",
+      "action": "updated/added if non-regressive"
+    },
+    {
+      "file": "lifecycle_phase_architecture_whitepaper.txt",
+      "incoming_size": 25593,
+      "incoming_md5": "8e7f3285713d0e28624bd48a3fdef021",
+      "current_size": 25593,
+      "current_md5": "8e7f3285713d0e28624bd48a3fdef021",
+      "action": "same"
+    },
+    {
+      "file": "lifecyclebypassdetector.py",
+      "incoming_size": 11307,
+      "incoming_md5": "ce3f91358226fd2322515309260a834f",
+      "current_size": 11307,
+      "current_md5": "ce3f91358226fd2322515309260a834f",
+      "action": "same"
+    },
+    {
+      "file": "link_spider.py",
+      "incoming_size": 8126,
+      "incoming_md5": "81489e609b6f0348d1a43ad4c7fe57c6",
+      "current_size": 8126,
+      "current_md5": "81489e609b6f0348d1a43ad4c7fe57c6",
+      "action": "same"
+    },
+    {
+      "file": "locked_file_process_cleanup_whitepaper.txt",
+      "incoming_size": 13482,
+      "incoming_md5": "64d05d269f89f63507f6bdec3f3e4af5",
+      "current_size": 13482,
+      "current_md5": "64d05d269f89f63507f6bdec3f3e4af5",
+      "action": "same"
+    },
+    {
+      "file": "monkey_patch_simple.py",
+      "incoming_size": 15395,
+      "incoming_md5": "00646695adc18678ddf26fdff2de7605",
+      "current_size": 15395,
+      "current_md5": "00646695adc18678ddf26fdff2de7605",
+      "action": "same"
+    },
+    {
+      "file": "monkeypatchdetect.py",
+      "incoming_size": 32618,
+      "incoming_md5": "fb537125374650cf4f97925a9400833e",
+      "current_size": 33709,
+      "current_md5": "6d445a95b649e193a069ef6e4a434f29",
+      "action": "kept current"
+    },
+    {
+      "file": "nonconformdetector.py",
+      "incoming_size": 33446,
+      "incoming_md5": "d3934ada8ca55a3649ffb55408875f30",
+      "current_size": 37508,
+      "current_md5": "db9264efb7ee7b7acfc9c7a179280dd6",
+      "action": "kept current"
+    },
+    {
+      "file": "nonstandard_pip_installs.txt",
+      "incoming_size": 2437,
+      "incoming_md5": "b646f584585650be486d5fe4feb71a6d",
+      "current_size": 2437,
+      "current_md5": "b646f584585650be486d5fe4feb71a6d",
+      "action": "same"
+    },
+    {
+      "file": "phasehooksdetector.py",
+      "incoming_size": 19538,
+      "incoming_md5": "d1f4dbdb35d0fab15cd7a64e22988829",
+      "current_size": 19538,
+      "current_md5": "d1f4dbdb35d0fab15cd7a64e22988829",
+      "action": "same"
+    },
+    {
+      "file": "phaseownershipdetector.py",
+      "incoming_size": 4724,
+      "incoming_md5": "d8435a544249bbf8c82bf0b93cffe48b",
+      "current_size": 4724,
+      "current_md5": "d8435a544249bbf8c82bf0b93cffe48b",
+      "action": "same"
+    },
+    {
+      "file": "print_audit.py",
+      "incoming_size": 5448,
+      "incoming_md5": "f2d55aca6594d3559a5b8a5f6c0f334c",
+      "current_size": 5448,
+      "current_md5": "f2d55aca6594d3559a5b8a5f6c0f334c",
+      "action": "same"
+    },
+    {
+      "file": "processfaultdetector.py",
+      "incoming_size": 3582,
+      "incoming_md5": "1a752dca2e34b47846c6f99bf679708e",
+      "current_size": 3582,
+      "current_md5": "1a752dca2e34b47846c6f99bf679708e",
+      "action": "same"
+    },
+    {
+      "file": "rawsqldetector.py",
+      "incoming_size": 4331,
+      "incoming_md5": "c75f9d76dc371c17a11b68bf1c8d4e0c",
+      "current_size": 4331,
+      "current_md5": "c75f9d76dc371c17a11b68bf1c8d4e0c",
+      "action": "same"
+    },
+    {
+      "file": "recursiondetector.py",
+      "incoming_size": 1875,
+      "incoming_md5": "61d765fcc57521a9149a7c1c0496d260",
+      "current_size": 1875,
+      "current_md5": "61d765fcc57521a9149a7c1c0496d260",
+      "action": "same"
+    },
+    {
+      "file": "redundant.py",
+      "incoming_size": 7272,
+      "incoming_md5": "0968f26075990e38c2622efbf2d314e1",
+      "current_size": 7997,
+      "current_md5": "fd74528a90afd9efca3f734062f4474e",
+      "action": "kept current"
+    },
+    {
+      "file": "string_audit.py",
+      "incoming_size": 3100,
+      "incoming_md5": "7698de83ce8b7a85f2243fadc2a4fa2b",
+      "current_size": 3100,
+      "current_md5": "7698de83ce8b7a85f2243fadc2a4fa2b",
+      "action": "same"
+    },
+    {
+      "file": "stubs_ignore.txt",
+      "incoming_size": 1412,
+      "incoming_md5": "8a3ce06b4ba53bf3c536c406218dfaa1",
+      "current_size": 1412,
+      "current_md5": "8a3ce06b4ba53bf3c536c406218dfaa1",
+      "action": "same"
+    },
+    {
+      "file": "swallowedexceptionsdetector.py",
+      "incoming_size": 10658,
+      "incoming_md5": "2b7ed5f8c3bc543e9ad671c39d021f77",
+      "current_size": 10658,
+      "current_md5": "2b7ed5f8c3bc543e9ad671c39d021f77",
+      "action": "same"
+    },
+    {
+      "file": "threaddetector.py",
+      "incoming_size": 28350,
+      "incoming_md5": "54d3fe73a7b6bff8fe529282c0ec9cd3",
+      "current_size": 28350,
+      "current_md5": "54d3fe73a7b6bff8fe529282c0ec9cd3",
+      "action": "same"
+    },
+    {
+      "file": "threadzero_process_whitepaper_friendly_letter.txt",
+      "incoming_size": 13347,
+      "incoming_md5": "042c4af70f4ada054d81e1d6ace74e50",
+      "current_size": 13347,
+      "current_md5": "042c4af70f4ada054d81e1d6ace74e50",
+      "action": "same"
+    },
+    {
+      "file": "triodesktop_threadzero_process_whitepaper_friendly_letter.txt",
+      "incoming_size": 13413,
+      "incoming_md5": "cf364c6e57be68b5e1ef6a4d7b15ee75",
+      "current_size": 13413,
+      "current_md5": "cf364c6e57be68b5e1ef6a4d7b15ee75",
+      "action": "same"
+    },
+    {
+      "file": "unlocalizeddetector.py",
+      "incoming_size": 4871,
+      "incoming_md5": "0a7d97253915ca8e35fb1da7a8b37057",
+      "current_size": 4871,
+      "current_md5": "0a7d97253915ca8e35fb1da7a8b37057",
+      "action": "same"
+    },
+    {
+      "file": "unrar.py",
+      "incoming_size": 2884,
+      "incoming_md5": "b1e780c7f14c963628775335f10deaac",
+      "current_size": 2884,
+      "current_md5": "b1e780c7f14c963628775335f10deaac",
+      "action": "same"
+    },
+    {
+      "file": "weird_imports.txt",
+      "incoming_size": 12203,
+      "incoming_md5": "a102025ec2f7253cac935cc1e3912316",
+      "current_size": 12203,
+      "current_md5": "a102025ec2f7253cac935cc1e3912316",
+      "action": "same"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+Pass 12 removed upstream WinSCP Terminal.* reference
+Date: 2026-05-04
+
+Removed:
+- source/core/Terminal.cpp
+- source/core/Terminal.h
+
+Why removed:
+WinSCP's TTerminal implementation is a large Windows/PuTTY/backend orchestration layer. It includes PuTTY headers/glue, WinAPI thread/UI assumptions, tunnel callback machinery, password encryption hooks, transfer retry loops, remote session lifecycle, and other behavior that should not be ported directly into LinSCP.
+
+What LinSCP already has instead:
+- Linux-native OpenSSH/curl protocol facade and backend commands.
+- remote-terminal and session-terminal commands from earlier LinSCP passes.
+- connection-test/session-test command paths.
+- queue-run/queue-order/queue-move native SQLite queue behavior.
+
+Possible ideas worth preserving without porting this file:
+- keep retry/error prompts user-visible and script-controllable
+- keep transfer progress lifecycle explicit
+- preserve host fingerprint and authentication diagnostics
+- map terminal/open/session operations into Linux-native subprocess commands only
+
+Do not port from this removed file:
+- PuTTY callback/thread model
+- WinAPI window/message handling
+- legacy password encryption/obfuscation hooks
+- C++Builder/VCL exception/UI routing

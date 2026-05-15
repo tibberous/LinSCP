@@ -1,0 +1,10 @@
+LinSCP Release Signoff
+
+Use:
+  ./linscp release-signoff --bundle build/ship-proof-bundle
+  ./linscp release-signoff --bundle build/ship-proof-bundle --require-proof --write build/LINSCP_RELEASE_SIGNOFF.txt
+
+Meaning:
+- pending-live-proof: source port, manifests, checklist, and proof bundle are ready, but real logs are missing.
+- signed-off: live proof logs and GUI proof logs are present and certified.
+- incomplete: one or more structural release gates failed.

@@ -1,0 +1,25 @@
+LinSCP pass 193 status
+
+Purpose:
+- Fix Fedora first-run dependency handling for sqlite3.h.
+
+Changes:
+- scripts/fedora-first-run.sh now probes sqlite3.h with the active C++ compiler before compiling LinSCP.
+- If sqlite3.h is missing, the helper attempts sqlite-devel first, then pkgconfig(sqlite3), then the /usr/include/sqlite3.h file provider.
+- Dependency checks now fail before compile with an explicit SQLite development-header warning instead of letting g++ crash later.
+- build.sh still delegates to the Fedora first-run helper, so ./build.sh and make use the same dependency/build/launch path.
+- Updated version/schema to 0.193.0 / 193.
+
+Fedora command:
+  cd linscp
+  make
+
+Fallback command if needed:
+  cd linscp
+  ./build.sh
+
+If the VM is very old and dnf metadata is stale:
+  sudo dnf clean all
+  sudo dnf makecache --refresh
+  sudo dnf install -y sqlite-devel
+  make

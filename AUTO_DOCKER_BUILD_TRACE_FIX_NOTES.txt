@@ -1,0 +1,6 @@
+LinSCP auto.ps1 Docker/build trace fix
+
+Fixes the PowerShell bug where a double-quoted here-string evaluated bash syntax like $(date -Is) before Docker started, producing:
+  A parameter cannot be found that matches parameter name 'Is'.
+
+Current auto.ps1 writes a real .auto_docker_inner.sh using a single-quoted here-string, logs a preview of that script, proves Docker with docker --version, logs docker rm/run argument-by-argument, runs ./build.sh inside Debian, and leaves the shell open.

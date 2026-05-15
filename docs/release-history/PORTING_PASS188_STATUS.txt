@@ -1,0 +1,16 @@
+LinSCP pass 188 status
+======================
+
+Focus: Fedora first-run / Makefile finish polish.
+
+Changes:
+- Plain `make` now defaults to `first-run` instead of the historical all/test target.
+- Added `scripts/fedora-first-run.sh`.
+- Added Makefile targets: first-run, fedora-first-run, fedora-launch, deps, deps-print, fedora-build-run, run-cli.
+- Changed `make run` to launch the GUI target; `make run-cli` keeps the old CLI status behavior.
+- Fedora helper installs/checks build/runtime packages, builds LinSCP, runs smoke checks, and launches GUI when DISPLAY is available.
+- Updated version/schema to 0.188.0 / 188.
+
+Still not proven here:
+- Real live SSH/SFTP upload/download/list/chmod/delete proof.
+- Visible Fedora desktop GUI connect/list proof.

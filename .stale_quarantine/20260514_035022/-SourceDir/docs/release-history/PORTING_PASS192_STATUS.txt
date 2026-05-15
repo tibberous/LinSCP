@@ -1,0 +1,21 @@
+LinSCP pass 192 status
+======================
+
+Purpose
+-------
+Fix first-run confusion from the Fedora VM handoff. The user should not have to
+manually run dnf install gcc-c++; root build.sh now delegates into the same
+dependency/build/smoke/launch path as make.
+
+Changes
+-------
+- Updated version/schema to 0.192.0 / 192.
+- Replaced root build.sh with a first-run launcher.
+- Updated RUN_ME_FIRST.txt and FEDORA_FIRST_RUN.txt to say make is primary and
+  ./build.sh is equivalent fallback.
+- Kept flat root layout: Makefile and build.sh are both at extracted folder root.
+
+Remaining external proof
+------------------------
+Live SSH/SFTP proof and visible Fedora GUI connect/list proof still require the
+user's Fedora VM or another real Linux desktop/server setup.

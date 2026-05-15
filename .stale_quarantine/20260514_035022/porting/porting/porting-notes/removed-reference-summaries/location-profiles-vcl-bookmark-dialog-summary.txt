@@ -1,0 +1,25 @@
+WinSCP LocationProfiles.* reference removed in porting cleanup pass 15
+======================================================================
+
+Removed files:
+- source/forms/LocationProfiles.cpp
+- source/forms/LocationProfiles.h
+
+Why this was removed:
+The upstream LocationProfiles dialog is a Windows/VCL bookmark/location-profile manager. It depends on VCL widgets, WinSCP TTerminal, WinConfiguration, GUI tools, shared/session bookmark tree views, drag/drop tree nodes, shortcuts, and help IDs. That code is not a good LinSCP implementation target.
+
+What behavior it represented:
+- Save a local/remote directory pair as a named location profile/bookmark.
+- Keep session-specific and shared bookmark groups.
+- Rename, delete, move, drag/drop, and shortcut bookmarks.
+- Switch local/remote directory fields.
+- Validate bookmark and folder names.
+
+Where LinSCP already implements the portable equivalent:
+- /linscp/src/app/AppCore.cpp bookmark-save / bookmark-list / bookmark-open / bookmark-delete.
+- /linscp/src/storage/SessionStore.cpp SQLite bookmarks table.
+- /linscp/src/core/Bookmarks.cpp native bookmark/list data structures.
+- Profile export/import/doctor/diff include bookmarks.
+
+Future LinSCP work, if desired:
+Add GUI polish around existing native bookmarks instead of porting this VCL dialog: bookmark groups/folders, drag/drop reorder, shortcut labels, and one-click open local/remote directory pairs.

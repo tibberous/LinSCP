@@ -1,0 +1,18 @@
+Removed WinSCP editor subsystem summary
+=======================================
+
+Deleted in pass 6 to avoid wasting LinSCP porting time on a Windows VCL internal editor.
+
+Relevant behavior to remember:
+1. User can edit a remote file.
+2. Application downloads a temporary local copy.
+3. An editor opens the copy.
+4. Application watches for save/close/change.
+5. On save, application uploads the changed file back to the remote path.
+6. Errors/conflicts should be surfaced clearly.
+
+Recommended LinSCP implementation later:
+- Use external editor first: $VISUAL, $EDITOR, xdg-open, sensible-editor, or configured command.
+- Keep remote-edit as a workflow around existing download/upload/queue primitives.
+- Add temp-file cleanup and conflict warnings.
+- Do not port VCL forms, toolbar actions, or Windows editor preferences.

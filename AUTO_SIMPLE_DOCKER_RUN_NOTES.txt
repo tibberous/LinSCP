@@ -1,0 +1,12 @@
+LinSCP simple auto-run pass
+
+This repo zip is intentionally simplified around auto.ps1:
+1. auto.ps1 finds/extracts a LinSCP zip into C:\LinSCP.
+2. It preserves the local [GitHub] section in config.ini without printing secrets.
+3. It quarantines stale wrong-project root files such as start.py/cutiepy.py so FlatLine/CutiePy cannot hijack this project folder.
+4. It deletes the exact zip it extracted after validating build.sh.
+5. It runs exactly the requested Docker flow:
+   docker rm -f nscp_box
+   docker run --rm -it --name nscp_box --mount "type=bind,source=C:\LinSCP,target=/work" -w /work debian:stable bash
+
+This script opens an interactive Debian shell in /work. It does not auto-run build.sh or linscp-gui.

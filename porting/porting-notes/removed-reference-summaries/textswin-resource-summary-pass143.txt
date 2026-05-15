@@ -1,0 +1,19 @@
+TextsWin resource summary - pass 143
+
+Removed files:
+- source/resource/TextsWin.h
+- source/resource/TextsWin1.rc
+
+Reason:
+These resources were mostly Windows UI, shell, updater, master-password, PuTTY, drag-extension, and VCL dialog text. The useful categories were mapped into LinSCP resource-map rows.
+
+Do not port:
+- Windows shell/shortcut resource behavior
+- PuTTY registry/site import resource behavior
+- WinSCP master-password resource behavior
+- Windows updater resource behavior
+
+Use instead:
+- ./linscp resource-map QUERY
+- ./linscp help-map QUERY
+- ./linscp query-preview QUERY

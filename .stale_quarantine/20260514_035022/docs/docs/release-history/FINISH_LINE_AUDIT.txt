@@ -1,0 +1,10 @@
+LinSCP finish-line audit
+version=LinSCP core runner 0.173.0
+porting-pass=173
+source-port=complete
+porting-source-files-left=0
+porting-source-lines-left=0
+live-proof=not-live-proven-yet
+ship-blocker-count=2
+ship-blocker.01=live SSH/SFTP proof pending
+ship-blocker.02=end-user GUI clean-install smoke pending

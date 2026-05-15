@@ -1,0 +1,14 @@
+# Removed reference summary: CopyParam.*
+
+Pass 155 retires upstream WinSCP `source/core/CopyParam.cpp` and `source/core/CopyParam.h` from the cleaned porting tree.
+
+LinSCP already owns native transfer-option behavior through:
+
+- `copy-param-preview` / `transfer-options-preview` for transfer mode, masks, resume, speed limit, preserve time, filename sanitizing, ASCII decisions, and sample allow/reject behavior.
+- `filemask-test` for include/exclude mask matching.
+- `rights-preview` / `remote-chmod` for chmod/permission behavior.
+- `file-buffer-preview` for BOM/Ctrl-Z/EOL conversion.
+- `progress-preview` and `progress-state-preview` for size/progress/accounting state.
+- `copy-param-map` / `transfer-option-map` added in pass 155 to map WinSCP CopyParam keys into LinSCP-native commands/policies.
+
+Do not re-port WinSCP CopyParam directly. Treat any future transfer-option gaps as backend/live-test edge cases and add them to LinSCP's native transfer/queue/sync option layer.

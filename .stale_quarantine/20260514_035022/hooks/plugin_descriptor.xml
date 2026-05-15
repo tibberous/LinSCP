@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<extension version="1.0" type="plugin" group="system">
+  <name>GTP Desktop Agent</name>
+  <author>ChatGPT</author>
+  <authorEmail>admin@fullpriceexit.com</authorEmail>
+  <authorUrl>https://github.com/TrentTompkins/gtp-desktop</authorUrl>
+  <creationDate>March 20, 2026</creationDate>
+  <version>0.1.0</version>
+  <description>GTP desktop agent with email, shell, and journaling capabilities</description>
+  <md5>{md5_hash_here}</md5>
+  <files>
+    <filename plugin="gtpdesktop">gtp_desktop.py</filename>
+    <filename>email_hook.py</filename>
+    <filename>README.md</filename>
+  </files>
+  <config>
+    <fields name="params">
+      <fieldset name="basic">
+        <field name="enable_autorun" type="radio" default="1" label="Enable autorun" description="Run agent continuously in background"/>
+      </fieldset>
+    </fields>
+  </config>
+</extension>

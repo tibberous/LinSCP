@@ -1,0 +1,17 @@
+LinSCP ship proof certificate command
+
+Command:
+  ./linscp ship-proof-certificate build/ship-proof-bundle --require-logs --write build/ship-proof-bundle/SHIP_PROOF_CERTIFICATE.txt
+
+Aliases:
+  proof-certificate
+  release-certificate
+  ship-certificate
+  final-proof-certificate
+
+States:
+  certified      Source port, schema/version, folder manifest, live proof, and GUI proof are all present and passing.
+  pending-proof  The proof bundle is structurally ready, but live/GUI proof logs are missing or incomplete.
+  incomplete     Required bundle files or structural audits failed.
+
+This command is a final gate. It does not replace running live SSH/SFTP proof or visible GUI proof.

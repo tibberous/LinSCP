@@ -1,0 +1,32 @@
+PORTING FINAL STATUS
+
+Current pass: 162
+Current state: WinSCP source reference porting is complete. /porting/source has 0 files and 0 lines left.
+
+Post-port focus:
+- Runtime proof and live protocol hardening.
+- Pass 163 added live-test-doctor / live-test-plan to bridge the completed port to real SSH/SFTP/FTP/WebDAV/S3 smoke testing.
+
+Do not re-add:
+- PuTTY source
+- FileZilla source
+- VCL forms
+- Windows installer/shell/registry code
+- Upstream WinSCP source files already retired into LinSCP-native maps/commands
+
+
+## Pass 163
+
+Added live-test-script/live-smoke-script. It generates a dry-run shell script for live proof without reintroducing any upstream porting source. /porting/source remains 0 files / 0 lines.
+
+
+Pass 164: added live-test-report/live-smoke-report to summarize captured live-smoke logs, count missing smoke steps, and separate dry-run from real-run proof.
+
+Pass 165: live-test-bundle creates the self-contained live-smoke directory used to run and report real connection proof.
+
+Pass 166: post-port live-test-env command added. /porting/source remains 0 files / 0 lines.
+
+Pass 167: LinSCP post-port hardening added live-test-checklist; /porting/source remains retired at 0 files / 0 lines.
+Pass 169 note: source porting remains complete; new live-test-status command summarizes real live-proof readiness and next commands.
+
+Pass 169: added version-schema-audit/release-audit and bumped schema metadata to 169 so app version, schema version, and post-port status can be checked from one command.

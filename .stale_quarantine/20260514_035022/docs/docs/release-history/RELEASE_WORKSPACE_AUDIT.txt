@@ -1,0 +1,19 @@
+LinSCP release workspace audit
+==============================
+
+Command added in pass 185:
+
+    ./linscp release-workspace-audit --root . --write build/RELEASE_WORKSPACE_AUDIT.txt
+
+Purpose
+-------
+This is the anti-churn handoff check. It records that /linscp/linscp is the active current working version and that future passes should edit it in place instead of repeatedly deleting, unzipping, and restaging the same repo.
+
+Expected workflow
+-----------------
+1. Keep /linscp/linscp open as the current working version.
+2. Edit and validate that tree directly.
+3. Rebuild one final zip from /linscp at handoff.
+4. Only restage if a new uploaded zip explicitly replaces the current working version.
+
+The command also checks the repo skeleton, confirms /porting/source is still retired, and warns about embedded zip/build clutter before release packaging.

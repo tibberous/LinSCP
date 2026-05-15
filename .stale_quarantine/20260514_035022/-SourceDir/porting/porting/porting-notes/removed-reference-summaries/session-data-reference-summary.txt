@@ -1,0 +1,3 @@
+Removed: source/core/SessionData.cpp and source/core/SessionData.h
+
+Reason: LinSCP now owns saved-session storage, URL parsing, defaults, diff, security auditing, import preview/plan/apply/verify, option mapping, and session-data-map. Do not directly port registry/PuTTY/secret storage internals.

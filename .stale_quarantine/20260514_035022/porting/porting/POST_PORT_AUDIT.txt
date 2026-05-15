@@ -1,0 +1,8 @@
+LinSCP post-port audit
+version=LinSCP core runner 0.171.0
+porting-pass=171
+porting-source-files-left=0
+porting-source-lines-left=0
+source-port-state=complete
+live-proof=not-live-proven-yet
+remaining-work=live-ssh-sftp-proof,gui-polish,release-packaging,end-user-install-smoke

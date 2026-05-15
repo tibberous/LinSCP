@@ -1,0 +1,21 @@
+# Removed reference summary: FileOperationProgress.*
+
+WinSCP FileOperationProgress tracked operation state, transfer totals, cancellation, batch overwrite behavior, CPS limiting, persistence, and progress callbacks for Windows/VCL UI flows.
+
+LinSCP replacement:
+
+- include/linscp/FileOperationProgress.h
+- src/core/FileOperationProgress.cpp
+- tests/test_fileoperationprogress.cpp
+- AppCore command: progress-preview
+- AppCore command: progress-state-preview
+- GUI actions: Progress and Progress State
+
+What not to port:
+
+- VCL dialog/progress callback assumptions
+- Windows critical section plumbing
+- Windows-specific UI cancel prompts
+- Any direct dependency on WinSCP's progress window architecture
+
+If future work needs progress behavior, extend LinSCP's native model and tests instead of restoring these upstream files.

@@ -1,0 +1,11 @@
+Removed in pass 156: source/core/FileMasks.cpp and source/core/FileMasks.h.
+
+Useful behavior preserved in LinSCP:
+- filemask-test explains include/exclude matches for files and directories.
+- filemask-map maps WinSCP mask concepts to LinSCP CLI/policy.
+- local-find and synchronize consume native mask syntax.
+- copy-param-preview reports per-sample mask and ASCII decisions.
+
+Deferred edge cases:
+- size/time mask constraints should be added only after live remote listing/sync metadata tests need them.
+- do not port upstream parser internals wholesale.

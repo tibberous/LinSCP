@@ -1,0 +1,23 @@
+PASS 9 SUMMARY: removed WinSCP QueueController VCL UI controller
+
+Files removed:
+- source/windows/QueueController.cpp
+- source/windows/QueueController.h
+
+Why removed:
+This file pair is a Windows/VCL ListView controller for queue UI actions, not a portable queue engine. LinSCP has already ported the useful queue behavior into its own SQLite-backed queue system through passes 99-126, including queue import/export, doctor/repair/summary/search/prune/clone/requeue/priority/order/move, priority-aware queue-run ordering, and GUI reorder controls.
+
+Useful behavior already ported or represented in LinSCP:
+- pending items can move up/down/top/bottom;
+- queue operations are gated by state/status;
+- queue rows can be paused/resumed/cancelled/retried/requeued;
+- queue diagnostics and run plans exist before execution;
+- execution order is explicit and previewable.
+
+Do not port directly:
+- VCL TListView wiring;
+- Windows custom draw handlers;
+- Windows accelerator/key handlers;
+- WinConfiguration/GUITools/CoreMain dependencies.
+
+If more queue semantics are needed later, use source/core/Queue.* as the remaining upstream behavior reference, not this removed UI controller.

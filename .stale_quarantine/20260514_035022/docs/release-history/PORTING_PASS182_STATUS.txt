@@ -1,0 +1,13 @@
+LinSCP pass 182 status
+Version: 0.182.0
+Schema metadata: 182
+
+Changed:
+- Added release-evidence-audit / evidence-audit / ship-evidence-audit / evidence-pack-audit.
+- Added GUI Evidence Audit action.
+- Added audit for generated release evidence folder structure, executable proof scripts, summary/certificate state, and optional live/GUI proof logs.
+- Updated version/schema metadata to pass 182.
+
+Porting state:
+- /porting/source remains retired: 0 files / 0 lines.
+- Remaining ship blockers are still real live SSH/SFTP proof and visible GUI open/connect/list proof.

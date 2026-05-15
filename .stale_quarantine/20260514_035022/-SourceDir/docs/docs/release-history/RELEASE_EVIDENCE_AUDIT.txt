@@ -1,0 +1,9 @@
+LinSCP release evidence audit
+
+Command: ./linscp release-evidence-audit build/release-evidence [--require-proof] [--write build/RELEASE_EVIDENCE_AUDIT.txt]
+
+Purpose:
+- Verifies that release-evidence-pack produced the expected evidence folder.
+- Checks scripts, reports, summary, certificate/signoff state, and optional live/GUI proof logs.
+- Passes in pending mode when source-port structure is complete but proof logs are missing.
+- Fails with --require-proof until real live SSH/SFTP and visible GUI smoke logs are present.

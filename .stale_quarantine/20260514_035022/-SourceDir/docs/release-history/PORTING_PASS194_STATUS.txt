@@ -1,0 +1,20 @@
+LinSCP pass 194 status
+======================
+
+Changed:
+- Ubuntu is now the primary first-run target.
+- Added scripts/first-run.sh distro dispatcher.
+- Added scripts/ubuntu-first-run.sh with apt dependency install/checks.
+- build.sh now calls scripts/first-run.sh instead of Fedora-only logic.
+- Makefile default build target now calls first-run instead of fedora-build-run.
+- Added ubuntu-first-run, ubuntu-build-run, ubuntu-launch, ubuntu-deps, ubuntu-deps-print targets.
+- Updated RUN_ME_FIRST.txt and added UBUNTU_FIRST_RUN.txt.
+- Updated version/schema to 0.194.0 / 194.
+
+User-facing command:
+
+  ./build.sh
+
+Equivalent:
+
+  make

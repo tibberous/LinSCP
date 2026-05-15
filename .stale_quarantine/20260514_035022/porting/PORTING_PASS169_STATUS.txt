@@ -1,0 +1,11 @@
+LinSCP pass 169 status
+
+Source porting remains complete: /porting/source has 0 files / 0 lines.
+Pass 169 is a post-port consistency hardening pass, not a new WinSCP source-port pass.
+
+Added:
+- version-schema-audit / schema-audit / release-audit / version-audit
+- schema metadata bump to 169
+- self-test and AppCore coverage for version/schema consistency
+
+Still not live-proven against a real SSH/SFTP server.

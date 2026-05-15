@@ -1,0 +1,1 @@
+pass172: finish-line-audit added; source port remains complete; final ship blockers are live SSH/SFTP proof and clean GUI install/connect smoke.

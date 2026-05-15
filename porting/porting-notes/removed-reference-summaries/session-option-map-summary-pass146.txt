@@ -1,0 +1,12 @@
+Pass 146 preserved the useful WinSCP SessionData/SessionInfo option vocabulary in LinSCP's native session-option-map command.
+
+The next bot should query ./linscp session-option-map <key> before attempting to port any old saved-site/raw setting behavior.
+
+Do not port:
+- PuTTY registry/raw setting internals
+- PuTTY proxy/tunnel implementation details
+- legacy encrypted password/passphrase storage
+- blind cipher/KEX/HostKey algorithm arrays
+- Windows/VCL session UI metadata
+
+Map through LinSCP-native OpenSSH/curl/session-store commands instead.
