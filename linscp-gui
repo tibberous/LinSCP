@@ -5969,20 +5969,51 @@ def main() -> int:
     remote_detail_tree.bind("<Double-1>", remote_detail_open)
     remote_detail_tree.bind("<Return>", remote_detail_open)
 
-    hidden_compat = ttk.Frame(outer)
-    local_tree = ttk.Treeview(hidden_compat, columns=("name", "type", "size", "path"), show=("tree", "headings"), height=1)
-    remote_tree = ttk.Treeview(hidden_compat, columns=("name", "type", "size", "path"), show=("tree", "headings"), height=1)
-    for tree in (local_tree, remote_tree):
-        tree.heading("#0", text="")
-        tree.column("#0", width=26, minwidth=24, stretch=False, anchor="center")
-        for col, label, width in (("name", "Name", 260), ("type", "Ext", 80), ("size", "Size", 95)):
-            tree.heading(col, text=label)
-            tree.column(col, width=width, anchor="w")
-        tree.heading("path", text="Changed")
-        tree.column("path", width=0, stretch=False)
+    # WinSCP Commander layout: local pane on the left, remote pane on the right
+    # of the same horizontal PanedWindow.  Previously the local tree lived in a
+    # hidden_compat frame and was never visible -- a major parity gap.  This
+    # surfaces local files as a real Treeview pane (name/ext/size columns)
+    # alongside the remote tree and file panels.
+    local_panel = ttk.Frame(explorer, padding=0, style="Classic.TFrame")
+    local_panel.rowconfigure(1, weight=1)
+    local_panel.columnconfigure(0, weight=1)
+    ttk.Label(local_panel, text="Local", style="Status.TLabel", padding=(4, 2)).grid(row=0, column=0, columnspan=2, sticky="ew")
+    local_tree = ttk.Treeview(local_panel, columns=("name", "type", "size", "path"), show=("tree", "headings"))
+    local_tree.heading("#0", text="")
+    local_tree.column("#0", width=26, minwidth=24, stretch=False, anchor="center")
+    local_tree.heading("name", text="Name"); local_tree.column("name", width=200, anchor="w")
+    local_tree.heading("type", text="Ext"); local_tree.column("type", width=60, anchor="w")
+    local_tree.heading("size", text="Size"); local_tree.column("size", width=80, anchor="e")
+    local_tree.heading("path", text="Changed"); local_tree.column("path", width=0, stretch=False)
+    local_tree.grid(row=1, column=0, sticky="nsew")
+    local_y = ttk.Scrollbar(local_panel, orient="vertical", command=local_tree.yview)
+    local_y.grid(row=1, column=1, sticky="ns")
+    local_tree.configure(yscrollcommand=local_y.set)
+    local_tree.bind("<Double-1>", local_open)
+    local_tree.bind("<Return>", local_open)
 
+    # Keep a hidden remote_tree so older code paths (context menus, queue actions)
+    # that still call into it don't crash.  The visible remote files use
+    # remote_icon_canvas / remote_detail_tree above; remote_tree is just a
+    # compatibility shim.
+    hidden_compat = ttk.Frame(outer)
+    remote_tree = ttk.Treeview(hidden_compat, columns=("name", "type", "size", "path"), show=("tree", "headings"), height=1)
+    remote_tree.heading("#0", text="")
+    remote_tree.column("#0", width=26, minwidth=24, stretch=False, anchor="center")
+    for col, label, width in (("name", "Name", 260), ("type", "Ext", 80), ("size", "Size", 95)):
+        remote_tree.heading(col, text=label)
+        remote_tree.column(col, width=width, anchor="w")
+    remote_tree.heading("path", text="Changed")
+    remote_tree.column("path", width=0, stretch=False)
+
+    explorer.add(local_panel, weight=1)
     explorer.add(tree_panel, weight=0)
     explorer.add(file_panel, weight=1)
+    # Initial local population now that local_tree is real and visible.
+    try:
+        refresh_local()
+    except Exception:
+        _write_log("Initial local refresh failed:\n" + traceback.format_exc())
 
     bottom_tabs = ttk.Notebook(outer)
     bottom_tabs.pack(fill="both", expand=False)
