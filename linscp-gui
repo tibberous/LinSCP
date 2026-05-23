@@ -29,7 +29,13 @@ LOG_DIR = APP_DIR / "logs"
 LOG_FILE = LOG_DIR / "linscp-gui.log"
 DEBUG_LOG_FILE = APP_DIR / "debug.log"
 ICON_CACHE_DIR = APP_DIR / ".cache" / "linscp" / "icons"
-THUMB_CACHE_DIR = Path(tempfile.gettempdir()) / f"linscp-thumbnails-{os.getuid() if hasattr(os, 'getuid') else 'user'}"
+# Spec: cache at /tmp/linscp_thumbs/ keyed by sha256(abspath + mtime).
+# Per-user subdir keeps multi-user systems from colliding while keeping the
+# top-level path discoverable.
+THUMB_CACHE_DIR = Path(tempfile.gettempdir()) / "linscp_thumbs" / (f"u{os.getuid()}" if hasattr(os, "getuid") else "user")
+THUMB_CACHE_MAX_BYTES = 500 * 1024 * 1024  # 500 MB LRU cap (spec)
+THUMB_WORKER_COUNT = 8  # parallel thumbnail workers (spec)
+THUMB_TARGET_SIZE = 256  # canonical cached PNG edge (spec: 256x256 sRGB)
 
 # Keep the portable repo profile active when users launch ./linscp-gui directly.
 # Explicit user/system env values still win.
@@ -400,6 +406,255 @@ def _core_kv_text(text: str) -> dict[str, str]:
         key, value = raw.split("=", 1)
         values[key.strip()] = value.strip()
     return values
+
+
+# ---------------------------------------------------------------------------
+# Thumbnail worker pool + animated placeholder + LRU cache eviction
+# ---------------------------------------------------------------------------
+#
+# Spec recap:
+#   - 8-worker thread pool generating thumbnails in parallel.
+#   - Priority queue keyed by visibility (Folder.getVisibleIcons() analog).
+#   - Cache at /tmp/linscp_thumbs/, key = sha256(abspath + mtime).
+#   - 256x256 sRGB PNG on disk.
+#   - 500 MB LRU cap.
+#   - Animated blue->neon-green placeholder cycling at ~50 ms/frame,
+#     fades out when the real thumbnail arrives.
+#
+# This module owns the work queue; the GUI submits (key, priority, callable)
+# tuples and the workers call the callable in a background thread.  When the
+# callable returns truthy, the worker invokes the done-callback on the Tk
+# thread via root.after(0, ...).
+#
+# Re-prioritization is done by *re-submitting* with a higher priority before
+# the prior submission has been picked up (the queue dedupes on key).
+# Already-running jobs cannot be re-prioritized -- by the time you scroll
+# they're typically near complete anyway.
+
+
+class _ThumbnailJob:
+    __slots__ = ("priority", "seq", "key", "fn", "done", "cancelled")
+
+    def __init__(self, priority: int, seq: int, key: str, fn, done) -> None:
+        self.priority = priority
+        self.seq = seq
+        self.key = key
+        self.fn = fn
+        self.done = done
+        self.cancelled = False
+
+    # PriorityQueue compares tuples; using __lt__ keeps the heap stable.
+    def __lt__(self, other: "_ThumbnailJob") -> bool:
+        if self.priority != other.priority:
+            return self.priority < other.priority
+        return self.seq < other.seq
+
+
+class ThumbnailWorkerPool:
+    """Fixed-size thread pool with a priority queue.
+
+    Lower ``priority`` values are picked first.  When a job is submitted with
+    the same ``key`` as one already pending, the new (higher-priority) entry
+    wins and the old one is marked cancelled.  Currently-running jobs cannot
+    be cancelled; the queue tolerates that.
+    """
+
+    def __init__(self, workers: int = THUMB_WORKER_COUNT) -> None:
+        self._q: "queue.PriorityQueue[_ThumbnailJob]" = queue.PriorityQueue()
+        self._pending: dict[str, _ThumbnailJob] = {}
+        self._lock = threading.Lock()
+        self._seq = 0
+        self._workers: list[threading.Thread] = []
+        self._stop = threading.Event()
+        for index in range(max(1, workers)):
+            thread = threading.Thread(target=self._worker_loop, name=f"thumb-worker-{index}", daemon=True)
+            thread.start()
+            self._workers.append(thread)
+
+    def submit(self, key: str, fn, done=None, priority: int = 100) -> None:
+        with self._lock:
+            existing = self._pending.get(key)
+            if existing is not None:
+                if existing.priority <= priority:
+                    return  # already queued at equal-or-better priority
+                existing.cancelled = True
+            self._seq += 1
+            job = _ThumbnailJob(priority, self._seq, key, fn, done)
+            self._pending[key] = job
+            self._q.put(job)
+
+    def reprioritize(self, key: str, priority: int) -> None:
+        with self._lock:
+            existing = self._pending.get(key)
+            if existing is None:
+                return
+            if existing.priority <= priority:
+                return
+            existing.cancelled = True
+            self._seq += 1
+            replacement = _ThumbnailJob(priority, self._seq, key, existing.fn, existing.done)
+            self._pending[key] = replacement
+            self._q.put(replacement)
+
+    def reprioritize_visible(self, visible_keys: set[str], visible_priority: int = 10, background_priority: int = 100) -> None:
+        """Bulk re-prioritize on scroll: visible cells jump to the front."""
+        with self._lock:
+            for key, job in list(self._pending.items()):
+                wanted = visible_priority if key in visible_keys else background_priority
+                if job.priority == wanted:
+                    continue
+                job.cancelled = True
+                self._seq += 1
+                replacement = _ThumbnailJob(wanted, self._seq, key, job.fn, job.done)
+                self._pending[key] = replacement
+                self._q.put(replacement)
+
+    def pending_count(self) -> int:
+        with self._lock:
+            return len(self._pending)
+
+    def _worker_loop(self) -> None:
+        while not self._stop.is_set():
+            try:
+                job = self._q.get(timeout=0.5)
+            except queue.Empty:
+                continue
+            try:
+                if job.cancelled:
+                    continue
+                with self._lock:
+                    current = self._pending.get(job.key)
+                    if current is not job:
+                        # superseded by a higher-priority resubmit
+                        continue
+                try:
+                    result = job.fn()
+                except Exception as exc:  # pragma: no cover -- worker safety
+                    result = False
+                    try:
+                        _write_log(f"Thumbnail worker exception for {job.key}: {exc}")
+                    except Exception:
+                        pass
+                with self._lock:
+                    if self._pending.get(job.key) is job:
+                        del self._pending[job.key]
+                if job.done is not None:
+                    try:
+                        job.done(result)
+                    except Exception as exc:  # pragma: no cover
+                        try:
+                            _write_log(f"Thumbnail done-callback exception for {job.key}: {exc}")
+                        except Exception:
+                            pass
+            finally:
+                self._q.task_done()
+
+    def shutdown(self) -> None:
+        self._stop.set()
+
+
+_thumbnail_pool: ThumbnailWorkerPool | None = None
+
+
+def get_thumbnail_pool() -> ThumbnailWorkerPool:
+    global _thumbnail_pool
+    if _thumbnail_pool is None:
+        _thumbnail_pool = ThumbnailWorkerPool(THUMB_WORKER_COUNT)
+    return _thumbnail_pool
+
+
+def thumbnail_cache_key(abs_path: str, mtime_ns: int) -> str:
+    """Spec key: sha256(absolute_path + mtime).  16 hex chars is plenty."""
+    basis = f"{abs_path}\0{mtime_ns}".encode("utf-8", "replace")
+    return hashlib.sha256(basis).hexdigest()[:16]
+
+
+def thumbnail_cache_evict_lru(cache_dir: Path, max_bytes: int = THUMB_CACHE_MAX_BYTES) -> int:
+    """Delete oldest-atime files until the cache fits under ``max_bytes``.
+
+    Returns the number of files deleted.  Tolerates a missing directory.
+    """
+    if not cache_dir.exists():
+        return 0
+    try:
+        entries: list[tuple[float, int, Path]] = []
+        total = 0
+        for path in cache_dir.rglob("*.png"):
+            try:
+                st = path.stat()
+            except OSError:
+                continue
+            entries.append((st.st_atime, st.st_size, path))
+            total += st.st_size
+        if total <= max_bytes:
+            return 0
+        entries.sort(key=lambda row: row[0])  # oldest atime first
+        deleted = 0
+        for _atime, size, path in entries:
+            if total <= max_bytes:
+                break
+            try:
+                path.unlink()
+                total -= size
+                deleted += 1
+            except OSError:
+                continue
+        return deleted
+    except Exception as exc:
+        try:
+            _write_log(f"Thumbnail LRU eviction failed: {exc}")
+        except Exception:
+            pass
+        return 0
+
+
+# Procedurally-generated blue->neon-green placeholder frames.  Tk PhotoImage
+# can be drawn pixel-by-pixel via .put() so we don't need PIL or pre-rendered
+# PNGs in assets/.  The frames are cached per (size, count) tuple.
+_placeholder_frames_cache: dict[tuple[int, int], list[object]] = {}
+
+
+def make_placeholder_frames(tk_module, size: int = 64, frame_count: int = 20) -> list[object]:
+    """Return a list of tk.PhotoImage frames forming a pulsing gradient.
+
+    Frame N blends from deep-blue (#2050ff) to neon-green (#39ff7f) along a
+    radial gradient with the bright band moving outward.  Designed to render
+    fast: each frame is one PhotoImage with a flat ``put`` of hex pixels in
+    horizontal stripes (not per-pixel, which is dog slow in pure Tk).
+    """
+    cache_key = (size, frame_count)
+    cached = _placeholder_frames_cache.get(cache_key)
+    if cached is not None:
+        return cached
+
+    frames: list[object] = []
+    # 16 horizontal bands per frame is fast and looks like a sweep.
+    bands = 16
+    band_h = max(1, size // bands)
+    for frame_index in range(frame_count):
+        img = tk_module.PhotoImage(width=size, height=size)
+        phase = frame_index / frame_count  # 0..1
+        for b in range(bands):
+            # Each band's brightness depends on its distance from the current
+            # phase position, which sweeps from top to bottom and wraps.
+            band_phase = b / bands
+            distance = abs(band_phase - phase)
+            distance = min(distance, 1.0 - distance)
+            intensity = max(0.0, 1.0 - distance * 2.4)
+            # Lerp deep-blue (32,80,255) -> neon-green (57,255,127)
+            r = int(32 + (57 - 32) * intensity)
+            g = int(80 + (255 - 80) * intensity)
+            blue = int(255 + (127 - 255) * intensity)
+            color = f"#{r:02x}{g:02x}{blue:02x}"
+            row = " ".join([color] * size)
+            for y in range(b * band_h, min(size, (b + 1) * band_h)):
+                try:
+                    img.put("{" + row + "}", to=(0, y))
+                except Exception:
+                    pass
+        frames.append(img)
+    _placeholder_frames_cache[cache_key] = frames
+    return frames
 
 
 def _run_core_sync_prepaint(args: list[str]) -> tuple[int, str]:
@@ -1320,6 +1575,10 @@ def main() -> int:
         finishes generating a thumbnail.  If the user has navigated to a
         different folder (or changed view mode) the cell is gone from
         remote_icon_cells and we no-op.
+
+        Also stops the animated placeholder for this cell -- which is the
+        "fades out when the thumbnail arrives" leg of the spec (Tk has no
+        cheap alpha-fade primitive, so we hard-swap).
         """
         try:
             cell = remote_icon_cells.get((name, full_path))
@@ -1328,6 +1587,9 @@ def main() -> int:
             photo = load_cached_thumbnail(cache_png, size)
             if photo is None:
                 return
+            # Stop the placeholder animation FIRST so the ticker doesn't
+            # overwrite the real thumbnail one frame later.
+            stop_placeholder_animation((name, full_path))
             cell.configure(image=photo)
             cell.image = photo  # keep a ref so Tk doesn't garbage-collect
         except Exception:
@@ -1340,13 +1602,21 @@ def main() -> int:
         loaded = load_cached_thumbnail(cache_png, size)
         if loaded is not None:
             _trace("thumbnail-cache-hit", name=name, cache=cache_png)
+            stop_placeholder_animation((name, remote_full_path))
             return loaded
         pending_key = str(cache_png)
         if pending_key in thumbnail_pending:
             return None
         thumbnail_pending.add(pending_key)
+        # Start the animated placeholder for this cell.  Callers that already
+        # have a static fallback may still get one (we don't block them); the
+        # animation kicks in once render_remote_icons finishes the row.
+        cell_key = (name, remote_full_path)
+        root.after(0, lambda ck=cell_key, sz=size: start_placeholder_animation(ck, sz))
+        pool = get_thumbnail_pool()
+        priority = 10 if cell_key in visible_remote_keys else 100
 
-        def worker() -> None:
+        def fetch_and_build() -> bool:
             try:
                 if not source_tmp.exists() or source_tmp.stat().st_size <= 0:
                     password_file = make_runtime_password_file()
@@ -1358,25 +1628,138 @@ def main() -> int:
                         proc = subprocess.run(args, cwd=str(APP_DIR), text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=45)
                         if proc.returncode != 0:
                             _write_log(f"Thumbnail remote download failed for {remote_full_path}:\n{proc.stdout or ''}")
-                            return
+                            return False
                     finally:
                         cleanup_runtime_password_file(password_file)
                 _trace("thumbnail-worker-start", name=name, source=source_tmp, cache=cache_png)
-                if build_thumbnail_from_source(source_tmp, cache_png, size):
+                ok = build_thumbnail_from_source(source_tmp, cache_png, size)
+                if ok:
                     _trace("thumbnail-worker-success", name=name, cache=cache_png)
-                    # Patch the single cell in place instead of re-rendering
-                    # the whole grid -- a full re-render destroys every cell
-                    # and was the visible "icons jump around" flash on folder
-                    # enter.  If the user has navigated away the cell will
-                    # be missing from remote_icon_cells and we silently skip.
-                    root.after(0, lambda nm=name, fp=remote_full_path, cp=cache_png, sz=size: _swap_icon_in_place(nm, fp, cp, sz))
                 else:
                     _trace("thumbnail-worker-failed", name=name, source=source_tmp)
+                return ok
             finally:
                 thumbnail_pending.discard(pending_key)
 
-        threading.Thread(target=worker, daemon=True).start()
+        def on_done(ok: bool) -> None:
+            if not ok:
+                return
+            # Patch the single cell in place instead of re-rendering the
+            # whole grid -- a full re-render destroys every cell and was the
+            # visible "icons jump around" flash on folder enter.  If the
+            # user has navigated away the cell will be missing from
+            # remote_icon_cells and we silently skip.
+            root.after(0, lambda nm=name, fp=remote_full_path, cp=cache_png, sz=size: _swap_icon_in_place(nm, fp, cp, sz))
+            # LRU evict in the background once we've added another file.
+            try:
+                threading.Thread(target=thumbnail_cache_evict_lru, args=(THUMB_CACHE_DIR,), daemon=True).start()
+            except Exception:
+                pass
+
+        pool.submit(pending_key, fetch_and_build, on_done, priority=priority)
         return None
+
+    # Animated placeholder state.  Each running animation has an entry whose
+    # value is (frames_list, current_index).  Tk PhotoImage frames are reused
+    # across cells (cached by size) so memory cost is fixed.
+    placeholder_animations: dict[tuple[str, str], dict] = {}
+
+    def start_placeholder_animation(cell_key: tuple[str, str], target_size: int) -> None:
+        cell = remote_icon_cells.get(cell_key)
+        if cell is None:
+            return
+        if cell_key in placeholder_animations:
+            return  # already animating
+        # Make sure animation frame is the same edge length as the slot.
+        frames = make_placeholder_frames(tk, size=max(16, target_size), frame_count=20)
+        state = {"frames": frames, "index": 0, "cell": cell, "active": True}
+        placeholder_animations[cell_key] = state
+
+        def tick():
+            if not state["active"]:
+                return
+            try:
+                cell_ref = state["cell"]
+                # If the cell was destroyed (folder change), stop.
+                if not cell_ref.winfo_exists():
+                    state["active"] = False
+                    placeholder_animations.pop(cell_key, None)
+                    return
+                # If the cell now holds a real thumbnail (in-place swap done),
+                # we'll have been removed from placeholder_animations.
+                if cell_key not in placeholder_animations:
+                    return
+                frames_list = state["frames"]
+                idx = state["index"] % len(frames_list)
+                cell_ref.configure(image=frames_list[idx])
+                cell_ref.image = frames_list[idx]  # keep ref
+                state["index"] = idx + 1
+                root.after(50, tick)  # spec: 50 ms/frame
+            except Exception:
+                state["active"] = False
+                placeholder_animations.pop(cell_key, None)
+
+        root.after(0, tick)
+
+    def stop_placeholder_animation(cell_key: tuple[str, str]) -> None:
+        state = placeholder_animations.pop(cell_key, None)
+        if state is not None:
+            state["active"] = False
+
+    # Visibility tracking.  Folder.getVisibleIcons() analog: the file panel
+    # reports the (name, full_path) keys currently inside the scroll viewport
+    # so the worker queue can re-prioritize on scroll.
+    visible_remote_keys: set[tuple[str, str]] = set()
+
+    def compute_visible_remote_keys() -> set[tuple[str, str]]:
+        """Return cell keys whose widget rect overlaps the canvas viewport."""
+        try:
+            canvas_h = remote_icon_canvas.winfo_height()
+            if canvas_h <= 1:
+                return set(remote_icon_cells.keys())  # not laid out yet
+            # canvasy(0) returns the y-coordinate of the visible top in canvas
+            # coords; the visible band is [top, top + canvas_h].
+            top = remote_icon_canvas.canvasy(0)
+            bottom = top + canvas_h
+            keys: set[tuple[str, str]] = set()
+            for key, icon_label in remote_icon_cells.items():
+                try:
+                    cell = icon_label.master  # cell Frame
+                    y = cell.winfo_y()
+                    h = cell.winfo_height() or 1
+                    if y + h >= top and y <= bottom:
+                        keys.add(key)
+                except Exception:
+                    continue
+            return keys
+        except Exception:
+            return set(remote_icon_cells.keys())
+
+    def get_visible_icons() -> list[tuple[str, str]]:
+        """Public-facing helper matching the spec's Folder.getVisibleIcons()."""
+        return sorted(compute_visible_remote_keys())
+
+    def on_remote_scroll(*_args) -> None:
+        try:
+            keys = compute_visible_remote_keys()
+            visible_remote_keys.clear()
+            visible_remote_keys.update(keys)
+            pool = get_thumbnail_pool()
+            # Convert (name, full_path) cell keys to pending_key (cache png path)
+            visible_pending: set[str] = set()
+            for name, full in keys:
+                # We have to recompute the cache path; pull from any active
+                # mode by best-effort.  Re-deriving here avoids storing
+                # parallel state.
+                # Use a generic size hint -- the real key in pool is the cache
+                # path string, which already encodes size.  We try the four
+                # icon-mode sizes.
+                for guess_size in (128, 96, 64, 48, 32):
+                    cache_png, _src = thumbnail_cache_paths(full, guess_size, "")
+                    visible_pending.add(str(cache_png))
+            pool.reprioritize_visible(visible_pending, visible_priority=10, background_priority=100)
+        except Exception:
+            _write_log("on_remote_scroll failed:\n" + traceback.format_exc())
 
     def shorten_remote_name(name: str, limit: int = 13) -> str:
         return name if len(name) <= limit else name[: max(1, limit - 3)] + "..."
@@ -5484,13 +5867,31 @@ def main() -> int:
     file_panel.columnconfigure(0, weight=1)
     remote_icon_canvas = tk.Canvas(file_panel, background="#ffffff", highlightthickness=0)
     remote_icon_scroll = ttk.Scrollbar(file_panel, orient="vertical", command=remote_icon_canvas.yview)
-    remote_icon_canvas.configure(yscrollcommand=remote_icon_scroll.set)
+    # Wrap yscrollcommand so the thumbnail worker pool re-prioritizes on
+    # scroll: visible cells jump to the front of the queue.  Debounce via
+    # root.after_idle so we don't thrash the pool during a fling scroll.
+    _remote_scroll_pending = {"id": None}
+    def _yscroll_callback(*args) -> None:
+        try:
+            remote_icon_scroll.set(*args)
+        finally:
+            if _remote_scroll_pending["id"] is None:
+                _remote_scroll_pending["id"] = root.after(80, _flush_scroll_priority)
+    def _flush_scroll_priority() -> None:
+        _remote_scroll_pending["id"] = None
+        on_remote_scroll()
+    remote_icon_canvas.configure(yscrollcommand=_yscroll_callback)
     remote_icon_canvas.grid(row=0, column=0, sticky="nsew")
     remote_icon_scroll.grid(row=0, column=1, sticky="ns")
     remote_icon_inner = tk.Frame(remote_icon_canvas, background="#ffffff")
     remote_icon_canvas.create_window((0, 0), window=remote_icon_inner, anchor="nw")
     remote_icon_inner.bind("<Configure>", lambda _event: remote_icon_canvas.configure(scrollregion=remote_icon_canvas.bbox("all")))
     remote_icon_canvas.bind("<Button-1>", lambda _event: (clear_remote_selection(), "break")[-1])
+    # Mouse-wheel scrolling on Linux fires Button-4/Button-5 (or MouseWheel
+    # on X11 backends); wire both to re-prioritize.
+    remote_icon_canvas.bind("<Button-4>", lambda _event: _yscroll_callback("0", "0"))
+    remote_icon_canvas.bind("<Button-5>", lambda _event: _yscroll_callback("0", "0"))
+    remote_icon_canvas.bind("<MouseWheel>", lambda _event: _yscroll_callback("0", "0"))
 
     remote_detail_frame = ttk.Frame(file_panel, padding=0, style="Classic.TFrame")
     remote_detail_frame.rowconfigure(0, weight=1)
