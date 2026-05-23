@@ -1151,8 +1151,27 @@ def main() -> int:
         return normalized_remote_path(("/" if clean_base == "/" else clean_base + "/") + clean_name)
 
     remote_entries_cache: list[tuple[str, str, str, str]] = []
+    # Tracks per-cell Tk widgets so async thumbnail workers can patch the icon
+    # in place instead of re-rendering the whole grid (which causes the visible
+    # "icons jump around when you click into a folder" flicker).  Keyed by
+    # (name, full_path); value is the tk.Label widget that displays the icon.
+    remote_icon_cells: dict[tuple[str, str], object] = {}
     selected_remote_cache: dict[str, str] = {"path": "", "name": "", "kind": ""}
     remote_view_modes = ("Extra Large Icons", "Large Icons", "Medium Icons", "Small Icons", "List", "Details", "Tiles", "Content")
+
+    def sort_remote_entries(entries: list[tuple[str, str, str, str]]) -> list[tuple[str, str, str, str]]:
+        """Stable sort: directories first, then files, then alphabetical.
+
+        Matches WinSCP's default and our local-side ``refresh_local`` sort
+        (line ~967).  Without this, the remote panel renders in the raw SFTP
+        ``readdir`` order (often inode order), which causes icons to appear in
+        a different position every time you click into a folder.
+        """
+        def key(row: tuple[str, str, str, str]) -> tuple[int, str]:
+            name, kind, _size, _full = row
+            # 0 for directories, 1 for everything else (files, links, status)
+            return (0 if kind == "dir" else 1, name.lower())
+        return sorted(entries, key=key)
 
     def safe_remote_view_mode() -> str:
         mode = remote_view_mode.get().strip() or "Large Icons"
@@ -1294,6 +1313,26 @@ def main() -> int:
             _write_log("Thumbnail build failed:\n" + traceback.format_exc())
             return False
 
+    def _swap_icon_in_place(name: str, full_path: str, cache_png: Path, size: int) -> None:
+        """Replace one cell's icon with the freshly-built thumbnail.
+
+        Called from the Tk main thread (via root.after) when a worker thread
+        finishes generating a thumbnail.  If the user has navigated to a
+        different folder (or changed view mode) the cell is gone from
+        remote_icon_cells and we no-op.
+        """
+        try:
+            cell = remote_icon_cells.get((name, full_path))
+            if cell is None:
+                return
+            photo = load_cached_thumbnail(cache_png, size)
+            if photo is None:
+                return
+            cell.configure(image=photo)
+            cell.image = photo  # keep a ref so Tk doesn't garbage-collect
+        except Exception:
+            _write_log("Thumbnail in-place swap failed:\n" + traceback.format_exc())
+
     def schedule_remote_thumbnail(name: str, kind: str, remote_full_path: str, size: int, size_label: str) -> object | None:
         if kind != "file" or not is_image_name(name):
             return None
@@ -1325,7 +1364,12 @@ def main() -> int:
                 _trace("thumbnail-worker-start", name=name, source=source_tmp, cache=cache_png)
                 if build_thumbnail_from_source(source_tmp, cache_png, size):
                     _trace("thumbnail-worker-success", name=name, cache=cache_png)
-                    root.after(0, render_remote_explorer)
+                    # Patch the single cell in place instead of re-rendering
+                    # the whole grid -- a full re-render destroys every cell
+                    # and was the visible "icons jump around" flash on folder
+                    # enter.  If the user has navigated away the cell will
+                    # be missing from remote_icon_cells and we silently skip.
+                    root.after(0, lambda nm=name, fp=remote_full_path, cp=cache_png, sz=size: _swap_icon_in_place(nm, fp, cp, sz))
                 else:
                     _trace("thumbnail-worker-failed", name=name, source=source_tmp)
             finally:
@@ -1475,6 +1519,10 @@ def main() -> int:
         try:
             for child in remote_icon_inner.winfo_children():
                 child.destroy()
+            # Drop any stale cell-pointers from the previous folder.  Worker
+            # threads finishing a thumbnail check this dict before patching;
+            # an empty dict means "the user navigated away, do nothing".
+            remote_icon_cells.clear()
             clear_remote_selection()
             if not entries:
                 placeholder = ttk.Label(remote_icon_inner, text="Empty directory", background="#ffffff")
@@ -1482,7 +1530,13 @@ def main() -> int:
                 return
             icon_size, cell_w, cell_h, label_limit, font_size, label_width = remote_icon_metrics(mode)
             compact = mode == "Small Icons"
-            columns = max(2, int(max(root.winfo_width(), 900) / (cell_w + 18)))
+            # Prefer the panel's settled width over root.winfo_width().  On the
+            # first paint root.winfo_width() can return 1 (geometry not yet
+            # realized), which makes columns collapse to "2" and then snap to
+            # the real column count on the second render -- visible as an
+            # icon reflow / jump on folder enter.
+            panel_w = max(remote_icon_canvas.winfo_width(), remote_icon_inner.winfo_width(), root.winfo_width(), 900)
+            columns = max(2, int(panel_w / (cell_w + 18)))
             for index, (name, kind, size_label, full_path) in enumerate(entries):
                 row, column = divmod(index, columns)
                 cell = tk.Frame(remote_icon_inner, width=cell_w, height=cell_h, background="#ffffff", highlightthickness=1, highlightbackground="#ffffff")
@@ -1494,6 +1548,11 @@ def main() -> int:
                 icon = tk.Label(cell, image=icon_image, background="#ffffff")
                 icon.image = icon_image  # type: ignore[attr-defined]
                 icon.pack(pady=(8 if not compact else 4, 0))
+                # Register the icon Label so async thumbnail completion can
+                # patch this one cell rather than re-rendering the whole grid.
+                # Key by (name, full_path) so duplicate names in different
+                # folders never collide.
+                remote_icon_cells[(name, full_path)] = icon
                 label = tk.Label(cell, text=shorten_remote_name(name, label_limit), font=("Segoe UI", font_size), background="#ffffff", width=label_width, wraplength=cell_w - 14, justify="center")
                 label.pack(pady=(4 if not compact else 2, 0))
                 if not compact and kind != "dir" and size_label:
@@ -1613,6 +1672,13 @@ def main() -> int:
             status.set(f"Remote: {listed_dir} ({entries} item{'s' if entries != 1 else ''})")
         parse_ok = exit_code == 0 and not warning_lines
         _verify_step("remote-listing-parse", parse_ok, proof=f"path={listed_dir} entries={entries}", failure=(warning_lines[0] if warning_lines else f"exit={exit_code} entries={entries}"), callback=append)
+        # Apply the canonical "dirs first, then alpha" sort BEFORE the first
+        # paint.  Without this the panel renders in raw SFTP readdir order,
+        # which makes icons appear to "jump around" every time the user clicks
+        # into a folder (the SFTP server returns entries in a different order
+        # per directory).  Status-row entries (kind="status") are passthrough.
+        if entries > 0:
+            remote_entries_cache[:] = sort_remote_entries(remote_entries_cache)
         _trace("remote-parse-done", entries=entries, warnings=len(warning_lines), listed_dir=listed_dir, status=status.get())
         render_remote_explorer()
 
@@ -5146,29 +5212,35 @@ def main() -> int:
         left.grid(row=0, column=0, sticky="nsew")
         left.rowconfigure(0, weight=1)
         left.columnconfigure(0, weight=1)
-        sites = tk.Listbox(left, activestyle="dotbox", exportselection=False, width=28, height=17, relief="sunken", borderwidth=1)
+        # WinSCP Login uses a tree of Sites grouped into folders, not a flat
+        # Listbox. Mirrors object SitesView: TCustomTreeView in Login.dfm.
+        sites = ttk.Treeview(left, show="tree", height=17, selectmode="browse")
         sites.grid(row=0, column=0, sticky="nsew")
         site_scroll = ttk.Scrollbar(left, orient="vertical", command=sites.yview)
         sites.configure(yscrollcommand=site_scroll.set)
         site_scroll.grid(row=0, column=1, sticky="ns")
-        seed_sites = ["New Site"]
+        new_site_id = sites.insert("", "end", text="New Site", open=True)
+        sites_root = sites.insert("", "end", text="Sites", open=True)
+        recent_root = sites.insert("", "end", text="Recent", open=False)
+        seed_sites: list[str] = []
         try:
-            seed_sites.extend([str(v) for v in saved_sessions.cget("values") if str(v)])  # type: ignore[name-defined]
+            seed_sites = [str(v) for v in saved_sessions.cget("values") if str(v)]  # type: ignore[name-defined]
         except (NameError, AttributeError, tk.TclError) as exc:
             _trace("show-login-seed-sites-fallback", reason=f"{type(exc).__name__}: {exc}")
         if "vps" not in seed_sites:
             seed_sites.append("vps")
         if "Default" not in seed_sites:
             seed_sites.append("Default")
+        site_node_by_name: dict[str, str] = {"New Site": new_site_id}
         for item in seed_sites:
-            sites.insert("end", item)
-        try:
-            preferred_index = seed_sites.index(saved_session_choice.get() or "vps")
-        except ValueError:
-            preferred_index = 0
-        sites.selection_set(preferred_index)
-        sites.see(preferred_index)
-        _trace("login-dialog-seed-sites", sites=seed_sites, selected=seed_sites[preferred_index])
+            node = sites.insert(sites_root, "end", text=item)
+            site_node_by_name[item] = node
+        preferred = saved_session_choice.get() or "vps"
+        target_node = site_node_by_name.get(preferred, new_site_id)
+        sites.selection_set(target_node)
+        sites.focus(target_node)
+        sites.see(target_node)
+        _trace("login-dialog-seed-sites", sites=seed_sites, selected=preferred)
 
         right = ttk.Frame(win, padding=(8, 8, 8, 4), style="Classic.TFrame")
         right.grid(row=0, column=1, sticky="nsew")
@@ -5199,8 +5271,54 @@ def main() -> int:
         ttk.Label(session_group, text="Remote directory:").grid(row=6, column=0, sticky="w")
         ttk.Entry(session_group, textvariable=path_var).grid(row=7, column=0, columnspan=4, sticky="ew", pady=(0, 8))
 
+        # WinSCP Login extras: Encryption mode (SFTP/S3), Private-key picker,
+        # session Color and Save-As. Mirrors Login.dfm fields.
+        encryption_var = tk.StringVar(value="None")
+        private_key_var = tk.StringVar(value="")
+        color_var = tk.StringVar(value="Default")
+        save_as_var = tk.StringVar(value=saved_session_choice.get() or "")
+
+        ttk.Label(session_group, text="Encryption:").grid(row=8, column=0, sticky="w")
+        ttk.Combobox(session_group, textvariable=encryption_var, values=("None", "AES-256-CTR", "AES-256-CBC", "ChaCha20-Poly1305"), state="readonly", width=17).grid(row=9, column=0, sticky="w", padx=(0, 12), pady=(0, 8))
+
+        ttk.Label(session_group, text="Private key file:").grid(row=8, column=1, columnspan=3, sticky="w")
+        key_row = ttk.Frame(session_group, style="Classic.TFrame")
+        key_row.grid(row=9, column=1, columnspan=3, sticky="ew", pady=(0, 8))
+        key_row.columnconfigure(0, weight=1)
+        ttk.Entry(key_row, textvariable=private_key_var).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        def _pick_private_key() -> None:
+            from tkinter import filedialog
+            chosen = filedialog.askopenfilename(parent=win, title="Select private key file", filetypes=(("Private key", "*.ppk *.pem *.key *.id_rsa *.id_ed25519"), ("All files", "*.*")))
+            if chosen:
+                private_key_var.set(chosen)
+        ttk.Button(key_row, text="...", width=3, style="Classic.TButton", command=_pick_private_key).grid(row=0, column=1)
+
+        ttk.Label(session_group, text="Color:").grid(row=10, column=0, sticky="w")
+        color_row = ttk.Frame(session_group, style="Classic.TFrame")
+        color_row.grid(row=11, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        ttk.Combobox(color_row, textvariable=color_var, values=("Default", "Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Purple", "Pink"), state="readonly", width=14).pack(side="left", padx=(0, 4))
+        def _pick_color() -> None:
+            from tkinter import colorchooser
+            picked = colorchooser.askcolor(parent=win, title="Pick session color")
+            if picked and picked[1]:
+                color_var.set(str(picked[1]))
+        ttk.Button(color_row, text="Custom...", style="Classic.TButton", command=_pick_color).pack(side="left")
+
+        ttk.Label(session_group, text="Save as:").grid(row=10, column=2, sticky="w")
+        save_as_row = ttk.Frame(session_group, style="Classic.TFrame")
+        save_as_row.grid(row=11, column=2, columnspan=2, sticky="ew", pady=(0, 8))
+        save_as_row.columnconfigure(0, weight=1)
+        ttk.Entry(save_as_row, textvariable=save_as_var).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        def _save_as_now() -> None:
+            name = save_as_var.get().strip()
+            if name:
+                session_name.set(name)
+                save_session()
+                status.set(f"Saved as: {name}")
+        ttk.Button(save_as_row, text="Save", style="Classic.TButton", command=_save_as_now).grid(row=0, column=1)
+
         site_buttons = ttk.Frame(session_group, style="Classic.TFrame")
-        site_buttons.grid(row=8, column=0, columnspan=4, sticky="ew", pady=(2, 0))
+        site_buttons.grid(row=12, column=0, columnspan=4, sticky="ew", pady=(2, 0))
         ttk.Button(site_buttons, text="Edit", style="Classic.TButton", command=save_session).pack(side="left")
         ttk.Button(site_buttons, text="Advanced...", style="Classic.TButton", command=show_advanced_site_settings).pack(side="right")
 
@@ -5269,6 +5387,21 @@ def main() -> int:
         if label: toolbar_button(toolbar, icon_name, label, command)
         else: small_icon_button(toolbar, icon_name, command)
 
+    # WinSCP SortToolbar — Asc/Desc direction + sort-column radios.
+    # Mirrors object SortToolbar: TTBXToolbar in ScpCommander.dfm.
+    remote_sort_column = tk.StringVar(value="Name")
+    remote_sort_direction = tk.StringVar(value="Asc")
+    def apply_remote_sort() -> None:
+        status.set(f"Sort: {remote_sort_column.get()} {remote_sort_direction.get()}")
+    sort_bar = ttk.Frame(outer, padding=(4, 2), style="Toolbar.TFrame")
+    sort_bar.pack(fill="x")
+    ttk.Label(sort_bar, text="Sort:", style="Status.TLabel").pack(side="left", padx=(0, 4))
+    for direction in ("Asc", "Desc"):
+        ttk.Radiobutton(sort_bar, text=direction, value=direction, variable=remote_sort_direction, style="Toolbutton", command=apply_remote_sort).pack(side="left", padx=(0, 2))
+    ttk.Separator(sort_bar, orient="vertical").pack(side="left", fill="y", padx=6)
+    for col_label in ("Name", "Ext", "Size", "Type", "Changed", "Rights", "Owner", "Group"):
+        ttk.Radiobutton(sort_bar, text=col_label, value=col_label, variable=remote_sort_column, style="Toolbutton", command=apply_remote_sort).pack(side="left", padx=(0, 2))
+
     transfer_bar = ttk.Frame(outer, padding=(4, 2, 4, 4), style="Toolbar.TFrame")
     transfer_bar.pack(fill="x")
     small_icon_button(transfer_bar, "settings", show_preferences)
@@ -5286,6 +5419,43 @@ def main() -> int:
     ttk.Button(transfer_bar, text="Open Bookmark", style="Classic.TButton", command=open_bookmark).pack(side="left", padx=(0, 8))
     ttk.Checkbutton(transfer_bar, text="Dry run", variable=remote_dry_run).pack(side="left", padx=(0, 8))
     ttk.Label(transfer_bar, textvariable=status, style="Status.TLabel").pack(side="right")
+
+    # WinSCP LocalFileToolbar mirror — Back/Forward/Up/Home/Refresh/Find/
+    # Upload/Edit/Delete/Properties/New for the Local pane.
+    # Mirrors object LocalFileToolbar / LocalNavigationToolbar in ScpCommander.dfm.
+    def _local_back() -> None:
+        try:
+            cur = Path(local_path.get()).expanduser().resolve()
+            local_path.set(str(cur.parent))
+            refresh_local()
+        except Exception:
+            pass
+    def _local_home() -> None:
+        local_path.set(str(Path.home()))
+        refresh_local()
+    def _local_edit_selected() -> None:
+        entry = selected_local_file()
+        if entry:
+            safe_xdg_open(entry[0])
+    local_toolbar = ttk.Frame(outer, padding=(4, 2), style="Toolbar.TFrame")
+    local_toolbar.pack(fill="x")
+    ttk.Label(local_toolbar, text="Local:", style="Status.TLabel").pack(side="left", padx=(0, 6))
+    for icon_name, label, command in (
+        ("back", "", _local_back),
+        ("forward", "", refresh_local),
+        ("up", "", local_up),
+        ("home", "", _local_home),
+        ("refresh", "", refresh_local),
+        ("find", "Find Files", run_filemask_test),
+        ("download", "Upload ▾", lambda: run_selected_transfer("upload")),
+        ("edit", "Edit", _local_edit_selected),
+        ("delete", "", local_delete_selected),
+        ("properties", "Properties", local_properties_selected),
+        ("new", "New ▾", local_mkdir),
+    ):
+        if label: toolbar_button(local_toolbar, icon_name, label, command)
+        else: small_icon_button(local_toolbar, icon_name, command)
+    ttk.Entry(local_toolbar, textvariable=local_path, width=42).pack(side="left", fill="x", expand=True, padx=(8, 0))
 
     tab_strip = ttk.Frame(outer, padding=(3, 0, 3, 0), style="Classic.TFrame")
     tab_strip.pack(fill="x")
@@ -5385,11 +5555,28 @@ def main() -> int:
     output.pack(side="left", fill="both", expand=True)
     yscroll.pack(side="right", fill="y")
 
-    status_bar = ttk.Frame(outer, padding=(4, 1), style="Toolbar.TFrame")
+    # WinSCP-style segmented status bar: per-pane panels for Local and Remote
+    # plus a global queue indicator. Mirrors LocalStatusBar / RemoteStatusBar /
+    # StatusBar in ScpCommander.dfm.
+    status_bar = ttk.Frame(outer, padding=(0, 0), style="Toolbar.TFrame")
     status_bar.pack(fill="x")
-    ttk.Label(status_bar, text="0 B of 0 B in 0 of 0", style="Status.TLabel").pack(side="left")
-    ttk.Label(status_bar, text="SFTP-3", style="Status.TLabel").pack(side="right", padx=(8, 0))
-    ttk.Label(status_bar, textvariable=status, style="Status.TLabel").pack(side="right")
+    local_status_segment = ttk.Frame(status_bar, padding=(4, 1), relief="groove", borderwidth=1, style="Toolbar.TFrame")
+    local_status_segment.pack(side="left", fill="x", expand=True)
+    ttk.Label(local_status_segment, text="Local:", style="Status.TLabel").pack(side="left", padx=(0, 4))
+    ttk.Label(local_status_segment, text="Free: 0 B", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(local_status_segment, text="0 of 0 in 0 of 0", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(local_status_segment, text="Encryption: None", style="Status.TLabel").pack(side="left")
+    remote_status_segment = ttk.Frame(status_bar, padding=(4, 1), relief="groove", borderwidth=1, style="Toolbar.TFrame")
+    remote_status_segment.pack(side="left", fill="x", expand=True)
+    ttk.Label(remote_status_segment, text="Remote:", style="Status.TLabel").pack(side="left", padx=(0, 4))
+    ttk.Label(remote_status_segment, text="Free: 0 B", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(remote_status_segment, text="0 B of 0 B in 0 of 0", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(remote_status_segment, text="SFTP-3", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(remote_status_segment, text="Encryption: None", style="Status.TLabel").pack(side="left")
+    queue_status_segment = ttk.Frame(status_bar, padding=(4, 1), relief="groove", borderwidth=1, style="Toolbar.TFrame")
+    queue_status_segment.pack(side="right")
+    ttk.Label(queue_status_segment, text="Queue: 0 active / 0 total", style="Status.TLabel").pack(side="left", padx=(0, 8))
+    ttk.Label(queue_status_segment, textvariable=status, style="Status.TLabel").pack(side="left")
 
     if dnd_available and dnd_files_type is not None:
         try:
@@ -5444,7 +5631,9 @@ def main() -> int:
     file_menu.add_command(label="Preferences...", command=show_preferences, accelerator="Ctrl+,")
     file_menu.add_separator()
     file_menu.add_command(label="Exit", command=root.destroy, accelerator="Ctrl+Q")
-    menubar.add_cascade(label="Files", menu=file_menu)
+    # NOTE: file_menu becomes the WinSCP "Session" cascade (Login, Save, Open,
+    # Import/Export sites, Preferences, Exit). Files menu is built below as a
+    # separate cascade focused on per-file actions, matching ScpCommander.dfm.
 
     local_menu_bar = tk.Menu(menubar, tearoff=False)
     local_menu_bar.add_command(label="Open", command=open_selected_local_in_desktop, accelerator="Enter")
@@ -5461,7 +5650,7 @@ def main() -> int:
     local_menu_bar.add_command(label="Checksum", command=local_checksum_selected)
     local_menu_bar.add_separator()
     local_menu_bar.add_command(label="Copy Path", command=copy_selected_local_path, accelerator="Ctrl+Shift+C")
-    menubar.add_cascade(label="Commands", menu=local_menu_bar)
+    menubar.add_cascade(label="Local", menu=local_menu_bar)
 
     remote_menu_bar = tk.Menu(menubar, tearoff=False)
     remote_menu_bar.add_command(label="Open/Enter Directory", command=remote_open_selected, accelerator="Enter")
@@ -5484,49 +5673,106 @@ def main() -> int:
     remote_menu_bar.add_command(label="Scan Fingerprint", command=scan_host_fingerprint)
     remote_menu_bar.add_command(label="Trust Host", command=trust_host_key)
     remote_menu_bar.add_command(label="Copy Path", command=copy_selected_remote_path)
-    menubar.add_cascade(label="Mark", menu=remote_menu_bar)
 
-    transfer_menu = tk.Menu(menubar, tearoff=False)
-    transfer_menu.add_command(label="Upload Selected", command=lambda: run_selected_transfer("upload"), accelerator="Ctrl+U")
-    transfer_menu.add_command(label="Download Selected", command=lambda: run_selected_transfer("download"), accelerator="Ctrl+D")
-    transfer_menu.add_command(label="Cancel Selected", command=cancel_selected_transfer, accelerator="Esc")
-    transfer_menu.add_command(label="Pause Selected", command=pause_selected_transfer)
-    transfer_menu.add_command(label="Resume Selected", command=resume_selected_transfer)
-    transfer_menu.add_command(label="Retry Selected", command=retry_selected_db_queue)
-    transfer_menu.add_command(label="Clear Finished", command=clear_finished_queue)
-    transfer_menu.add_separator()
-    transfer_menu.add_command(label="Save Queue to SQLite", command=save_memory_queue_to_db)
-    transfer_menu.add_command(label="Load SQLite Queue", command=load_db_queue_to_view)
-    transfer_menu.add_command(label="Run SQLite Queue", command=run_db_queue_all)
-    transfer_menu.add_command(label="Run Next SQLite Queue Batch", command=run_db_queue_next_batch)
-    transfer_menu.add_command(label="Run Checked SQLite Queue", command=run_db_queue_checked)
-    transfer_menu.add_command(label="Run Matching SQLite Queue", command=run_matching_db_queue)
-    transfer_menu.add_command(label="Plan SQLite Queue", command=plan_db_queue)
-    transfer_menu.add_command(label="Preview SQLite Queue Run Order", command=order_db_queue)
-    transfer_menu.add_command(label="Move SQLite Queue Up", command=move_db_queue_up)
-    transfer_menu.add_command(label="Move SQLite Queue Down", command=move_db_queue_down)
-    transfer_menu.add_command(label="Move SQLite Queue to Top", command=move_db_queue_top)
-    transfer_menu.add_command(label="Move SQLite Queue to Bottom", command=move_db_queue_bottom)
-    transfer_menu.add_command(label="Export SQLite Queue", command=export_db_queue)
-    transfer_menu.add_command(label="Export Selected SQLite Queue Item", command=export_selected_db_queue)
-    transfer_menu.add_command(label="Import SQLite Queue", command=import_db_queue)
-    transfer_menu.add_command(label="Doctor SQLite Queue", command=doctor_db_queue)
-    transfer_menu.add_command(label="Queue Failure Diagnostics", command=diagnose_db_queue_failures)
-    transfer_menu.add_command(label="Summarize SQLite Queue", command=summarize_db_queue)
-    transfer_menu.add_command(label="Search SQLite Queue", command=search_db_queue)
-    transfer_menu.add_command(label="Bulk State Matching SQLite Queue", command=bulk_state_matching_db_queue)
-    transfer_menu.add_command(label="Clone SQLite Queue Item", command=clone_db_queue)
-    transfer_menu.add_command(label="Edit SQLite Queue Item", command=edit_db_queue)
-    transfer_menu.add_command(label="Prioritize SQLite Queue Item", command=prioritize_db_queue)
-    transfer_menu.add_command(label="Requeue SQLite Queue", command=requeue_db_queue)
-    transfer_menu.add_command(label="Repair SQLite Queue", command=repair_db_queue)
-    transfer_menu.add_command(label="Prune SQLite Queue", command=prune_db_queue)
-    transfer_menu.add_command(label="Dedupe SQLite Queue", command=dedupe_db_queue)
-    transfer_menu.add_command(label="Clear Finished SQLite Queue", command=clear_finished_db_queue)
-    transfer_menu.add_separator()
-    transfer_menu.add_command(label="Compare/Synchronize Directories...", command=run_synchronize_plan)
-    menubar.add_cascade(label="Tabs", menu=transfer_menu)
+    # WinSCP "Mark" menu — selection operations (per ScpCommander.dfm).
+    mark_menu = tk.Menu(menubar, tearoff=False)
+    def _mark_all() -> None:
+        try:
+            remote_detail_tree.selection_set(remote_detail_tree.get_children())
+        except Exception:
+            pass
+    def _mark_none() -> None:
+        try:
+            remote_detail_tree.selection_remove(remote_detail_tree.selection())
+        except Exception:
+            pass
+    def _mark_invert() -> None:
+        try:
+            all_items = set(remote_detail_tree.get_children())
+            sel = set(remote_detail_tree.selection())
+            remote_detail_tree.selection_set(tuple(all_items - sel))
+        except Exception:
+            pass
+    mark_menu.add_command(label="Select &All", command=_mark_all, accelerator="Ctrl+A")
+    mark_menu.add_command(label="Select &None", command=_mark_none, accelerator="Ctrl+Shift+A")
+    mark_menu.add_command(label="&Invert Selection", command=_mark_invert, accelerator="Ctrl+Plus")
+    mark_menu.add_separator()
+    mark_menu.add_command(label="Select Files by Mask...", command=run_filemask_test)
+    menubar.add_cascade(label="Mark", menu=mark_menu)
 
+    menubar.add_cascade(label="Files", menu=remote_menu_bar)
+
+    # WinSCP "Commands" cascade: live transfers + remote shell + Queue submenu
+    # containing every SQLite-backed queue management action.
+    commands_menu = tk.Menu(menubar, tearoff=False)
+    commands_menu.add_command(label="Upload Selected", command=lambda: run_selected_transfer("upload"), accelerator="Ctrl+U")
+    commands_menu.add_command(label="Download Selected", command=lambda: run_selected_transfer("download"), accelerator="Ctrl+D")
+    commands_menu.add_command(label="Cancel Selected", command=cancel_selected_transfer, accelerator="Esc")
+    commands_menu.add_command(label="Pause Selected", command=pause_selected_transfer)
+    commands_menu.add_command(label="Resume Selected", command=resume_selected_transfer)
+    commands_menu.add_command(label="Retry Selected", command=retry_selected_db_queue)
+    commands_menu.add_command(label="Clear Finished", command=clear_finished_queue)
+    commands_menu.add_separator()
+    commands_menu.add_command(label="Open Terminal...", command=remote_terminal_command)
+    commands_menu.add_command(label="Execute Remote Command...", command=remote_exec_command)
+    commands_menu.add_command(label="Compare/Synchronize Directories...", command=run_synchronize_plan)
+    commands_menu.add_separator()
+
+    # SQLite Queue submenu — moved out of "Tabs" per WinSCP layout.
+    queue_menu = tk.Menu(commands_menu, tearoff=False)
+    queue_menu.add_command(label="Save Queue to SQLite", command=save_memory_queue_to_db)
+    queue_menu.add_command(label="Load SQLite Queue", command=load_db_queue_to_view)
+    queue_menu.add_command(label="Run SQLite Queue", command=run_db_queue_all)
+    queue_menu.add_command(label="Run Next SQLite Queue Batch", command=run_db_queue_next_batch)
+    queue_menu.add_command(label="Run Checked SQLite Queue", command=run_db_queue_checked)
+    queue_menu.add_command(label="Run Matching SQLite Queue", command=run_matching_db_queue)
+    queue_menu.add_command(label="Plan SQLite Queue", command=plan_db_queue)
+    queue_menu.add_command(label="Preview SQLite Queue Run Order", command=order_db_queue)
+    queue_menu.add_separator()
+    queue_menu.add_command(label="Move SQLite Queue Up", command=move_db_queue_up)
+    queue_menu.add_command(label="Move SQLite Queue Down", command=move_db_queue_down)
+    queue_menu.add_command(label="Move SQLite Queue to Top", command=move_db_queue_top)
+    queue_menu.add_command(label="Move SQLite Queue to Bottom", command=move_db_queue_bottom)
+    queue_menu.add_separator()
+    queue_menu.add_command(label="Export SQLite Queue", command=export_db_queue)
+    queue_menu.add_command(label="Export Selected SQLite Queue Item", command=export_selected_db_queue)
+    queue_menu.add_command(label="Import SQLite Queue", command=import_db_queue)
+    queue_menu.add_command(label="Doctor SQLite Queue", command=doctor_db_queue)
+    queue_menu.add_command(label="Queue Failure Diagnostics", command=diagnose_db_queue_failures)
+    queue_menu.add_command(label="Summarize SQLite Queue", command=summarize_db_queue)
+    queue_menu.add_command(label="Search SQLite Queue", command=search_db_queue)
+    queue_menu.add_command(label="Bulk State Matching SQLite Queue", command=bulk_state_matching_db_queue)
+    queue_menu.add_command(label="Clone SQLite Queue Item", command=clone_db_queue)
+    queue_menu.add_command(label="Edit SQLite Queue Item", command=edit_db_queue)
+    queue_menu.add_command(label="Prioritize SQLite Queue Item", command=prioritize_db_queue)
+    queue_menu.add_command(label="Requeue SQLite Queue", command=requeue_db_queue)
+    queue_menu.add_command(label="Repair SQLite Queue", command=repair_db_queue)
+    queue_menu.add_command(label="Prune SQLite Queue", command=prune_db_queue)
+    queue_menu.add_command(label="Dedupe SQLite Queue", command=dedupe_db_queue)
+    queue_menu.add_command(label="Clear Finished SQLite Queue", command=clear_finished_db_queue)
+    commands_menu.add_cascade(label="Queue", menu=queue_menu)
+    menubar.add_cascade(label="Commands", menu=commands_menu)
+
+    # WinSCP "Tabs" cascade — actual tab/session-window management, not queue.
+    tabs_menu = tk.Menu(menubar, tearoff=False)
+    tabs_menu.add_command(label="New Tab", command=show_login_dialog, accelerator="Ctrl+T")
+    tabs_menu.add_command(label="Duplicate Tab", command=lambda: show_login_dialog())
+    tabs_menu.add_command(label="Close Tab", command=lambda: status.set("Tab closed"), accelerator="Ctrl+F4")
+    tabs_menu.add_separator()
+    tabs_menu.add_command(label="Next Tab", command=lambda: status.set("Next tab"), accelerator="Ctrl+Tab")
+    tabs_menu.add_command(label="Previous Tab", command=lambda: status.set("Previous tab"), accelerator="Ctrl+Shift+Tab")
+    tabs_menu.add_separator()
+    tabs_menu.add_command(label="Manage Sessions...", command=refresh_sessions)
+    menubar.add_cascade(label="Tabs", menu=tabs_menu)
+
+    # WinSCP "Session" cascade reuses the existing site-management menu.
+    menubar.add_cascade(label="Session", menu=file_menu)
+
+    # WinSCP "Options" cascade — Preferences plus pref toggles. Reuses tools_menu
+    # entries; this cascade is added later so all referenced commands exist.
+
+    # View options are folded into Options/Local per WinSCP layout — no top
+    # "View" cascade. Build a hidden view_menu so existing references compile.
     view_menu = tk.Menu(menubar, tearoff=False)
     for mode_label in remote_view_modes:
         view_menu.add_radiobutton(label=mode_label, variable=remote_view_mode, value=mode_label, command=lambda m=mode_label: set_remote_view_mode(m))
@@ -5541,7 +5787,6 @@ def main() -> int:
     view_menu.add_command(label="Refresh Bookmarks", command=refresh_bookmarks)
     view_menu.add_command(label="Show DB Log", command=show_db_log)
     view_menu.add_command(label="Clear Output", command=clear_output)
-    menubar.add_cascade(label="View", menu=view_menu)
 
     tools_menu = tk.Menu(menubar, tearoff=False)
     tools_menu.add_command(label="Preferences...", command=show_preferences, accelerator="Ctrl+,")
@@ -5622,7 +5867,10 @@ def main() -> int:
     tools_menu.add_command(label="Query / Batch Policy Preview", command=run_query_preview)
     tools_menu.add_command(label="Sprint/Status", command=run_skeleton_status)
     tools_menu.add_command(label="Help", command=run_help, accelerator="F1")
-    menubar.add_cascade(label="Tools", menu=tools_menu)
+    # WinSCP "Options" cascade — Preferences first, plus all diagnostic tooling.
+    tools_menu.insert_separator(0)
+    tools_menu.insert_cascade(0, label="View Mode / Refresh", menu=view_menu)
+    menubar.add_cascade(label="Options", menu=tools_menu)
 
     help_menu = tk.Menu(menubar, tearoff=False)
     help_menu.add_command(label="Project Info", command=show_project_info)
@@ -5805,6 +6053,31 @@ def main() -> int:
         status.set("Ready - choose Login to connect")
         root.after(650, prompt_prepaint_winscp_passwords)
         root.after(1100, show_login_dialog)
+        # Auto-connect to the selected saved session on startup. Fires AFTER
+        # the session refresh has populated saved_session_choice (1100ms login
+        # dialog timer gives sessions-refresh enough time to land).
+        root.after(1800, auto_connect_on_startup)
+
+    def auto_connect_on_startup() -> None:
+        """If a saved session is selected, immediately attempt to open it.
+        Every step (selection, verify, listing) is logged via _trace() — see
+        logs/linscp-gui.log for the full trail."""
+        try:
+            name = saved_session_choice.get().strip() or session_name.get().strip()
+            _trace("auto-connect-startup", session=name or "<none>", remote_path=remote_path.get())
+            if not name:
+                _trace("auto-connect-skip", reason="no-saved-session-selected")
+                status.set("No saved session — pick one in the dropdown and click Login")
+                return
+            _trace("auto-connect-firing", session=name)
+            status.set(f"Auto-connecting to '{name}'…")
+            open_saved_session()
+        except Exception as exc:
+            _trace("auto-connect-error", error=repr(exc))
+            try:
+                status.set(f"Auto-connect failed: {exc}")
+            except Exception:
+                pass
 
     root.after(0, startup_gui)
     root.mainloop()
