@@ -37,3 +37,27 @@ auto.ps1.broken-*
 # Build / dist
 node_modules/
 dist/
+
+# Databases — never track (added 2026-05-23 per security audit)
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.mdb
+*.lastgood.db
+
+# Logs / caches / scratch — never track
+*.log
+_*.log
+logs/
+*.cache
+.cache/
+*.bak
+*.tmp
+*.console
+*.exit
+*.stderr
+*.stdout
+*.stderr.tmp
+*.stdout.tmp
